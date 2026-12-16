@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { concepts, derinlesMasteryCards, derinlesPlayableCards } from '../content';
-import { selectDerinles } from '../core/derinles';
+import { derinlesMeetsGoal, selectDerinles } from '../core/derinles';
 import { masteryMap } from '../core/mastery';
 import { isSessionActive } from '../core/session';
 import { useStore } from '../state/progress-context';
@@ -49,7 +49,8 @@ export default function Derinles() {
         </Text>
         <Text style={type.body}>
           Bir kavram seç; o kavramın derin sorularından en fazla 5 kartla çalışırsın. Seçtiğin kartların
-          hepsini cevaplamak günlük hedefi tamamlar, doğru olması şart değildir.
+          hepsini cevaplamak ve en az 3 kart çalışmış olmak günlük hedefi tamamlar; doğru olması şart değildir.
+          1–2 kartlık oturum da geçerlidir ve kaydedilir, ama tek başına günlük hedefi tamamlamaz.
         </Text>
       </View>
 
@@ -99,6 +100,7 @@ export default function Derinles() {
                     <Text style={type.bodyStrong}>{concept.name}</Text>
                     <Text style={type.small}>
                       {cardCount} Derinleş kartı; bu oturumda {size} kart
+                      {derinlesMeetsGoal(size) ? '' : ' (günlük hedefi tamamlamaz, en az 3 kart gerekir)'}
                     </Text>
                   </View>
                   <Button

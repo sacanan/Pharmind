@@ -177,17 +177,68 @@ describe('Derinleş girişi ve uygun kart sayısı', () => {
   });
 
   it('seçilen set tamamlanınca (yanlış cevaplarla da) gün bir kez yazılır; kayıtlar Derinleş türündedir', async () => {
-    setDeep(deep('x1', 2));
+    setDeep(deep('x1', 3));
     const r = await open();
     await settle(() => press(r, 'Derinleş'));
     await settle(() => press(r, 'Başla: Derin kavram X'));
+    await answerDeep(r, false);
     await answerDeep(r, false);
     expect(saved()?.completedDays ?? []).toEqual([]); // set bitmeden gün yok
     await answerDeep(r, false);
     expect(screenText(r)).toContain('Derinleş oturumu tamamlandı');
     expect(saved().completedDays).toEqual(['2026-11-12']);
-    expect(kinds()).toEqual(['derinles', 'derinles']);
+    expect(kinds()).toEqual(['derinles', 'derinles', 'derinles']);
     expect(saved().history.every((x: { correct: boolean }) => x.correct === false)).toBe(true);
+  });
+});
+
+describe('Derinleş günlük hedef eşiği: en az 3 tamamlanmış kart', () => {
+  it.each([1, 2])('%i kartlık tam oturum geçerlidir ve kaydedilir ama günlük hedefi/haftalık sayımı tamamlamaz', async (n) => {
+    setDeep(deep('x1', n));
+    const r = await open();
+    await settle(() => press(r, 'Derinleş'));
+    expect(screenText(r)).toContain('günlük hedefi tamamlamaz');
+    await settle(() => press(r, 'Başla: Derin kavram X'));
+    for (let i = 0; i < n; i++) await answerDeep(r);
+    expect(screenText(r)).toContain('Derinleş oturumu tamamlandı');
+    expect(screenText(r)).toContain('günlük hedefi tamamlamaz');
+    expect(screenText(r)).toContain('Bu hafta 0 / 5 oturum');
+    expect(kinds()).toHaveLength(n); // kayıt yazıldı
+    expect(saved().completedDays).toEqual([]);
+    await settle(() => press(r, 'Ana ekrana dön'));
+    await settle(() => press(r, 'Ana ekrana dön'));
+    expect(screenText(r)).toContain('Bu hafta 0 / 5 oturum');
+    expect(has(r, 'Oturumu başlat')).toBe(true); // Temel durumu etkilenmez
+    expect(screenText(r)).not.toContain('Bugünkü oturum tamam');
+  });
+
+  it('3 kartlık tam oturum günlük hedefi ve haftalık sayımı tamamlar; Temel durumu ayrı kalır', async () => {
+    setDeep(deep('x1', 3));
+    const r = await open();
+    await settle(() => press(r, 'Derinleş'));
+    await settle(() => press(r, 'Başla: Derin kavram X'));
+    for (let i = 0; i < 3; i++) await answerDeep(r);
+    expect(saved().completedDays).toEqual(['2026-11-12']);
+    await settle(() => press(r, 'Ana ekrana dön'));
+    await settle(() => press(r, 'Ana ekrana dön'));
+    expect(screenText(r)).toContain('Bu hafta 1 / 5 oturum');
+    expect(screenText(r)).not.toContain('Bugünkü oturum tamam');
+    expect(has(r, 'Oturumu başlat')).toBe(true);
+  });
+
+  it('1–2 kartlık iki ayrı oturum toplanmaz: hedef yine tamamlanmaz', async () => {
+    setDeep([...deep('x1', 2), ...deep('x2', 2)]);
+    const r = await open();
+    await settle(() => press(r, 'Derinleş'));
+    await settle(() => press(r, 'Başla: Derin kavram X'));
+    await answerDeep(r);
+    await answerDeep(r);
+    await settle(() => press(r, 'Ana ekrana dön'));
+    await settle(() => press(r, 'Başla: Derin kavram Y'));
+    await answerDeep(r);
+    await answerDeep(r);
+    expect(kinds()).toHaveLength(4);
+    expect(saved().completedDays).toEqual([]);
   });
 });
 
@@ -217,20 +268,22 @@ describe('iki oturum türü bir arada', () => {
   });
 
   it('Derinleş günlük hedefi tamamlar; yarım Temel sürdürülür ve tamamlanmış gibi gösterilmez; gün tek kez yazılır', async () => {
-    setDeep(deep('x1', 1));
+    setDeep(deep('x1', 3));
     const r = await open();
     await settle(() => press(r, 'Oturumu başlat'));
     await answerTemel(r); // Temel 1/5
     await settle(() => press(r, 'Kapat'));
     await settle(() => press(r, 'Derinleş'));
     await settle(() => press(r, 'Başla: Derin kavram X'));
-    await answerDeep(r); // Derinleş tamam
+    await answerDeep(r);
+    await answerDeep(r);
+    await answerDeep(r); // Derinleş tamam (3 kart)
     expect(saved().completedDays).toEqual(['2026-11-12']);
     await settle(() => press(r, 'Ana ekrana dön')); // oturum ekranından derinles ekranına
     await settle(() => press(r, 'Ana ekrana dön'));
 
     expect(screenText(r)).not.toContain('Bugünkü oturum tamam');
-    expect(screenText(r)).toContain('Günlük hedef Derinleş ile tamamlandı');
+    expect(screenText(r)).toContain('Günlük hedef tamamlandı');
     expect(has(r, 'Oturuma devam et')).toBe(true);
     await settle(() => press(r, 'Oturuma devam et'));
     for (let i = 1; i < TOTAL; i++) await answerTemel(r);
@@ -263,17 +316,18 @@ describe('iki oturum türü bir arada', () => {
   });
 
   it('yeniden açılışta Temel blister ve tamamlanma yalnızca Temel kayıtlardan kurulur; Derinleş kayıtları karışmaz', async () => {
-    setDeep(deep('x1', 2));
+    setDeep(deep('x1', 3));
     const r = await open();
     await settle(() => press(r, 'Derinleş'));
     await settle(() => press(r, 'Başla: Derin kavram X'));
+    await answerDeep(r);
     await answerDeep(r);
     await answerDeep(r); // hedef Derinleş ile tamam, Temel hiç başlamadı
     await act(async () => renderer?.unmount());
     renderer = null;
 
     const first = await open();
-    expect(kinds()).toEqual(['derinles', 'derinles']);
+    expect(kinds()).toEqual(['derinles', 'derinles', 'derinles']);
     expect(blisterLabel(first)).toContain(`0 doğru`);
     expect(blisterLabel(first)).toContain(`${TOTAL} bekliyor`); // Derinleş kayıtları Temel blister'ına girmedi
     expect(screenText(first)).not.toContain('Bugünkü oturum tamam');
@@ -285,10 +339,12 @@ describe('iki oturum türü bir arada', () => {
     renderer = null;
 
     const second = await open();
-    expect(kinds()).toEqual(['derinles', 'derinles', ...Array(TOTAL).fill('temel')]);
-    expect(blisterLabel(second)).toContain(`${TOTAL} doğru`); // yalnızca Temel kayıtlar (7 değil)
-    expect(blisterLabel(second)).toContain('0 bekliyor');
-    expect(screenText(second)).toContain('Bugünkü oturum tamam');
+    expect(kinds()).toEqual(['derinles', 'derinles', 'derinles', ...Array(TOTAL).fill('temel')]);
+    // Bilinen güvenli sınır: hedef ≥3 Derinleş kaydıyla da yazılmış olabileceği ve kayıtlarda oturum kimliği
+    // olmadığı için, yeniden açılışta Temel tamamlanması geçmişten kesinleştirilmez; Temel yeniden sunulur.
+    expect(screenText(second)).not.toContain('Bugünkü oturum tamam');
+    expect(has(second, 'Oturumu başlat')).toBe(true);
+    expect(blisterLabel(second)).toContain('0 doğru'); // Derinleş kayıtları Temel blister'ına karışmadı
     expect(saved().completedDays).toEqual(['2026-11-12']);
   });
 });
@@ -310,7 +366,7 @@ describe('çift dokunuş ve gece yarısı (Derinleş)', () => {
 
   it('gece yarısını geçen Derinleş oturumu bitiş gününe yazılır ve devam eder', async () => {
     jest.setSystemTime(at(12, 23, 58));
-    setDeep(deep('x1', 2));
+    setDeep(deep('x1', 3));
     const r = await open();
     await settle(() => press(r, 'Derinleş'));
     await settle(() => press(r, 'Başla: Derin kavram X'));
@@ -320,6 +376,48 @@ describe('çift dokunuş ve gece yarısı (Derinleş)', () => {
     expect(screenText(r)).toContain('Devam eden oturum: Derin kavram X'); // kaybolmadı
     await settle(() => press(r, 'Oturuma devam et'));
     await answerDeep(r);
+    await answerDeep(r);
     expect(saved().completedDays).toEqual(['2026-11-13']);
+  });
+});
+
+describe('Temel: terk edilmiş yarım oturumlar ve yeniden açılış (P1)', () => {
+  it('aynı günde terk edilen yarım Temel oturumların cevapları tamamlanmış oturum sayılmaz', async () => {
+    const r = await open();
+    await settle(() => press(r, 'Oturumu başlat'));
+    await answerTemel(r);
+    await answerTemel(r); // 2/5, terk
+    await act(async () => renderer?.unmount());
+    renderer = null;
+
+    const second = await open(); // bellekte oturum yok
+    await settle(() => press(second, 'Oturumu başlat')); // yeni oturum (yeniden başlatma)
+    await answerTemel(second);
+    await answerTemel(second);
+    await answerTemel(second); // 3/5: toplam 5 kayıt, hiçbir oturum bitmedi
+    expect(saved().history).toHaveLength(5);
+    expect(saved().completedDays ?? []).toEqual([]);
+    await act(async () => renderer?.unmount());
+    renderer = null;
+
+    const third = await open();
+    expect(screenText(third)).not.toContain('Bugünkü oturum tamam');
+    expect(has(third, 'Oturumu başlat')).toBe(true);
+  });
+
+  it('gerçekten tamamlanan Temel oturum yeniden açılışta tamam görünür; tarih değişince görünmez', async () => {
+    const r = await open();
+    await settle(() => press(r, 'Oturumu başlat'));
+    for (let i = 0; i < TOTAL; i++) await answerTemel(r);
+    await act(async () => renderer?.unmount());
+    renderer = null;
+    const again = await open();
+    expect(screenText(again)).toContain('Bugünkü oturum tamam');
+    await act(async () => renderer?.unmount());
+    renderer = null;
+    jest.setSystemTime(at(13, 9, 0));
+    const next = await open();
+    expect(screenText(next)).not.toContain('Bugünkü oturum tamam');
+    expect(has(next, 'Oturumu başlat')).toBe(true);
   });
 });
