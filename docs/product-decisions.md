@@ -13,7 +13,7 @@ Bu belge geliştirme sürecinin **bağlayıcı ürün ilkelerini** kaydeder. Tek
 5. İlk oynanabilir sürüm soru bankası gibi hissettirmez; farklı mini oyunlar gerçekten oynanır.
 6. İlk prototip magnezyum temalı **demo** içerikle yapılır. Bu içerik onaysız/test içeriğidir, gerçek kullanıcıya yayınlanmaz ve üretim öğrenme kayıtlarını değiştirmez.
 7. Güven bildirimi zorunlu değildir; kullanıcı isteğe bağlı olarak tahmin ettiğini belirtebilir. **Bildirim yokluğu otomatik `sure` sayılmaz.**
-8. Daily 5 **veya** anlamlı biçimde tamamlanmış bir Derinleş oturumu günlük hedefi tamamlar. Aynı günde ikisi günlük tamamlanmayı iki kez işletmez.
+8. Daily 5 **veya** anlamlı biçimde tamamlanmış (en az 3 kartlık) bir Derinleş oturumu günlük hedefi tamamlar. Aynı günde ikisi günlük tamamlanmayı iki kez işletmez.
 9. Temel bilgi ve Derinleş mastery ölçümleri ayrıdır. Arayüzde sade göstergeler ve ustalık unvanlarıyla sunulur.
 10. XP katılım ile küçük bir doğruluk bonusunu birlikte ödüllendirir. Hız bonusu yoktur; tekrar oynayarak sınırsız XP toplanamaz. XP bilgi mastery ölçümünü etkilemez.
 
@@ -87,11 +87,11 @@ Bu belge geliştirme sürecinin **bağlayıcı ürün ilkelerini** kaydeder. Tek
 
 ## M2-4: Derinleş oturumu
 
-**Ürün tercihleri (kullanıcı kararı; bilimsel olarak doğrulanmış ölçüt DEĞİL):** Derinleş girişi her zaman görünür ve tıklanabilir (kilit/zorunluluk yok); içerik yoksa açıklayıcı boş durum. Kavramı kullanıcı seçer (otomatik öneri yok). Oturum, seçilen kavramın Derinleş kartlarından en fazla 5 farklı kart (1–4 kart varsa eldeki kartlarla; sayı başlamadan gösterilir; 0 kartta oturum açılmaz, gün tamamlanmaz). Seçilen setin tamamını cevaplamak günlük hedefi karşılar; doğruluk şartı yoktur. Seçim `selectDaily` mantığını yeniden kullanır (`core/derinles.ts`).
+**Ürün tercihleri (kullanıcı kararı; bilimsel olarak doğrulanmış ölçüt DEĞİL):** Derinleş girişi her zaman görünür ve tıklanabilir (kilit/zorunluluk yok); içerik yoksa açıklayıcı boş durum. Kavramı kullanıcı seçer (otomatik öneri yok). Oturum, seçilen kavramın Derinleş kartlarından en fazla 5 farklı kart (1–4 kart varsa eldeki kartlarla; sayı başlamadan gösterilir; 0 kartta oturum açılmaz, gün tamamlanmaz). Seçilen setin tamamını cevaplamak VE en az 3 kart (`DERINLES_GOAL_MIN`) çalışmış olmak günlük hedefi karşılar; doğruluk şartı yoktur. 1–2 kartlık oturum geçerlidir ve kaydedilir ama tek başına günlük hedefi/haftalık sayımı tamamlamaz (oturumlar toplanmaz). Bu eşik ürün tercihidir, bilimsel ölçüt değildir. Seçim `selectDaily` mantığını yeniden kullanır (`core/derinles.ts`).
 
 **Oturumlar:** Temel ve Derinleş oturumları bellekte AYRI tutulur (`progress-context.tsx`): biri diğerini silmez. Aynı türde başka kavrama geçmek yarım Derinleş oturumunu sessizce silmez; kullanıcı "devam et", "vazgeç" veya "yeni oturumu başlat, yarım oturum silinsin" seçer. Kalıcı oturum saklama yok (uygulama yeniden açılınca yarım oturumlar kaybolur; önceki sınır aynen sürer).
 
-**Günlük hedef ≠ Temel oturum durumu:** İki tür de aynı `markSessionComplete` ile günü yazar; aynı gün tek giriş kalır. Derinleş ile hedef tamamlanınca yarım Temel oturum sürdürülebilir ve "tamam" gösterilmez (`temelCompletedToday`, `core/session.ts`).
+**Günlük hedef ≠ Temel oturum durumu:** İki tür de aynı `markSessionComplete` ile günü yazar; aynı gün tek giriş kalır. Derinleş ile hedef tamamlanınca yarım Temel oturum sürdürülebilir ve "tamam" gösterilmez (`temelCompletedToday`, `core/session.ts`). Kayıtlarda oturum kimliği yoktur; bu yüzden Temel tamamlanması geçmiş kayıt SAYISINDAN türetilmez (terk edilmiş yarım oturumlar tamamlanmış sayılmasın). Yeniden açılışta yalnızca: bugün hedef yazılmış + bugün Temel kaydı var + bugünkü Derinleş kaydı < 3 ise Temel tamam sayılır; hedef ≥3 Derinleş kaydıyla birlikte yazılmışsa kaynak belirsiz olduğundan Temel yeniden sunulur (güvenli sınır). `answer()` etkin ilgili oturum yoksa ya da kart sıradaki kart değilse hiçbir şey yazmaz.
 
 **Kayıt türü:** Yeni V2 kayıtlara `sessionKind: 'temel' | 'derinles'` yazılır. **Okuma kuralı:** `sessionKind` yoksa Temel kabul edilir (V1 ve türsüz V2); eski kayıtlara alan eklenmez, anlamları değişmez (`recordKind`, `core/records.ts`). Geçersiz tür değerli kayıt atlanır. 500 kayıt sınırı aynıdır. Yeniden açılışta Temel blister ve Temel tamamlanma yalnızca Temel kayıtlardan türetilir.
 
