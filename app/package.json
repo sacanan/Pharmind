@@ -39,7 +39,8 @@
     "lint": "eslint .",
     "export:web": "node scripts/export-web.mjs --out dist",
     "export:lab": "node scripts/export-web.mjs --lab --out dist-lab",
-    "verify:lab-build": "node scripts/verify-lab-build.mjs"
+    "verify:lab-build": "node scripts/verify-lab-build.mjs",
+    "audit:sources": "node scripts/source-audit.mjs"
   },
   "private": true,
   "jest": {

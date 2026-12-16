@@ -779,6 +779,31 @@ export function packWarnings(pack: ContentPack): string[] {
         );
       }
     }
+    // Serbest metin kesinlik taraması: sınırlı/çelişkili iddiaya bağlı kart ve kararların KENDİ metinleri
+    // (açıklama, gerekçe, sonuç) de taranır. Yalnızca UYARI; bilimsel doğruluk denetlenmez.
+    const cmap = claimsMapOf(pack.claims);
+    const weakLinked = (ids: string[] | undefined): Claim | undefined =>
+      (ids ?? []).map((id) => cmap.get(id)).find((c) => c?.certainty === 'sinirli' || c?.certainty === 'celiskili');
+    const warnOverconfidentText = (label: string, ids: string[] | undefined, texts: string[]): void => {
+      const weak = weakLinked(ids);
+      if (weak && texts.some((t) => OVERCONFIDENT.test(t))) {
+        w.push(
+          `${label}: "${weak.certainty}" kesinlikteki iddiaya (${weak.id}) bağlı ama kendi metninde kesinlik bildiren sözcük var ` +
+            '(sözcük taraması; yanlış alarm olabilir, insan incelemesi gerekir)',
+        );
+      }
+    };
+    const decisionTexts = (d: CaseDecision): string[] => [
+      d.prompt,
+      ...d.options.flatMap((o) => [o.text, o.rationale, o.consequence]),
+    ];
+    for (const card of pack.cards) warnOverconfidentText(`kart ${card.id}`, card.claimIds, [card.prompt, card.explanation, ...card.options]);
+    for (const cs of pack.cases) {
+      for (const d of cs.decisions) warnOverconfidentText(`vaka ${cs.id}, karar ${d.id}`, d.claimIds, decisionTexts(d));
+      if (cs.followUp) {
+        warnOverconfidentText(`geri dönüş (${cs.id})`, cs.followUp.decision.claimIds, decisionTexts(cs.followUp.decision));
+      }
+    }
     const missingObjective = (label: string, o: unknown): void => {
       if (o === undefined) w.push(`${label}: öğrenme hedefi (learningObjective) yok`);
     };
