@@ -148,6 +148,23 @@ Yalnızca şema + doğrulayıcı + test. `Progress`, depolama, UI, `registeredPa
 - *Onaylı içerikte `learningObjective`, `certainty` ve (doz iddiasında) `dose` zorunlu olsun mu?* Öneri: ilk onaylı paket (2A-3 magnezyum pilotu) öncesi zorunlu yap; şimdi uyarı, çünkü onaylı içerik yok ve geriye uyumluluk korunuyor.
 - *Doz birimleri kapalı kümesi* (mg, g, mcg, mmol, mEq): öneri yeterli; IU/mL gibi birimler gerekirse eklenir.
 
+## Stage 2A-2: kaynak denetimi ve eczacı inceleme raporu
+
+Kullanım: [`docs/stage2a2-source-audit.md`](stage2a2-source-audit.md). Yalnızca araç + test + doküman; `release-lock.json`, `registeredPacks` (boş), `Progress`, UI, depolama, workflow ve bağımlılıklar değişmedi. Gerçek içerik ve eczacı kaydı yok.
+
+**2A-1 açık risklerinin değerlendirmesi:**
+- *Serbest metin kesinlik denetimi yalnızca uyarı:* kalıyor (regex ile bilimsel kesinlik bilinemez; engelleyici yapmak yanlış alarmla içeriği kilitler). Güvenli iyileştirme yapıldı: `sinirli`/`celiskili` iddiaya bağlı **kart ve karar metinleri** de (açıklama, gerekçe, sonuç) sözcük taramasına girdi; yine yalnızca uyarı, hash/kilit etkilenmez.
+- *`uygunDegil` için seçenek↔iddia eşlemesi yok:* şema değişikliği (seçeneğe `claimIds`) hash kapsamını ve onay akışını etkiler; **kodlanmadı, karar bekliyor.** Rapor her `uygunDegil` seçeneğini ve karar düzeyindeki bağlı iddiaları ayrı listeler ve "eşleme şemada yok" der.
+- *`learningObjective` / `certainty` / `dose` eski içerikte isteğe bağlı:* onay kapısına **zorunlu eklenmedi** (2A-1 kararıyla aynı: ilk onaylı paketten önce). Rapor eksik her alanı "belirtilmemiş" diye açıkça listeler; böylece 2A-3'te zorunlu hâle getirmeden önce eksikler görünür.
+
+**Raporun üç ayrı durumu (birbirinin yerine geçmez):** (1) kayıt biçimi/kaynak kaydı uygun, (2) kaynak metni eşleşmesi: araç kaynağa erişmediği için HER ZAMAN `doğrulanmadı`, (3) eczacı onay kaydı: verilmedi / kayıt var ve özet eşleşiyor / kayıt var ama içerik değişmiş. Rapor hiçbir yerde "onaylandı" demez. `autoCheck: 'kaynak-eslesti'` pakette yazılı bir iddiadır; rapor onu doğrulamaz.
+
+**Kullanıcı kararı bekleyen noktalar:**
+- *Seçenek bazlı iddia eşlemesi* (`option.claimIds`): öneri: 2A-3'ten önce, şema sürümü kararıyla birlikte. Alternatif: karar düzeyinde kalıp eczacı incelemesine bırak (şimdiki durum).
+- *Onaylı içerikte `learningObjective`/`certainty`/doz iddiasında `dose` zorunlu:* öneri: 2A-3 başında aç (rapordaki "belirtilmemiş" listesi hazırlık işi görür).
+- *Kaynak türü genişletmesi* (meta-analiz vb.): hâlâ eklenmedi; 2A-3 kaynak seçimine bağlı.
+- *Kaynak metni bağımsız doğrulama kaydı* (kim, ne zaman, hangi sürümü okudu): şu an şemada yok; araç `doğrulandı` durumunu bilerek üretmiyor. Öneri: 2A-3'te eczacı doğrulamasını `review` kaydından ayrı, insan eliyle girilen bir alan olarak tasarla.
+
 ## Eski: FSRS değerlendirme politikası notu (M0)
 
 Güven bildirimi olmadan doğru/yanlış ve eşleştirme hatalarından `Hard/Good/Again` üretmenin güvenilir olduğu **kanıtlanmış kabul edilmez**. Politika sürümlü, girdileriyle birlikte kaydedilen bir öneri olarak ele alınır; M1 prototipi FSRS'e hiçbir şey yazmaz.
