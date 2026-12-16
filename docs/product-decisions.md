@@ -117,6 +117,37 @@ Bu belge geliştirme sürecinin **bağlayıcı ürün ilkelerini** kaydeder. Tek
 - **Gece yarısı:** M2-2'de kararlaştırıldı ve uygulandı (yukarıya bakın).
 - **Yarım oturumun kalıcılaştırılması** M2-1 dışındadır.
 
+## Stage 2A-1: bilimsel kesinlik, doz ve öğrenme hedefi şeması
+
+Yalnızca şema + doğrulayıcı + test. `Progress`, depolama, UI, `registeredPacks`, `release-lock.json` ve gerçek içerik değişmedi; `schemaVersion` hâlâ 1 (yeni alanların hepsi isteğe bağlı). Gerçek eczacı onayı veya klinik içerik eklenmedi.
+
+**Yeni alanlar (hepsi isteğe bağlı):**
+- `Claim.certainty` (`yerlesik` / `sinirli` / `celiskili`) + `certaintyRationale` (sinirli/celiskili için zorunlu). **`evidence`ten ayrıdır:** `evidence` kanıtın TÜRÜDÜR (etiket, kılavuz...), `certainty` bilginin ne kadar oturmuş olduğu, `risk` yanlışın zararıdır. Birbirinden türetilmez. Alan yoksa "bilinmiyor" demektir; "yerleşik" sayılmaz.
+- `Claim.dose` (yalnızca `kind: 'doz'`): `amount` (>0), `unit` (mg/g/mcg/mmol/mEq), `population`, `basis` (`tuz` / `elementel` / `uygulanmaz`), `substance` (tuz/elementel için zorunlu), `frequency?`. Amaç: "400 mg magnezyum sitrat" ile "400 mg elementel magnezyum" karışmasın.
+- `Card.learningObjective`, `CaseDecision.learningObjective` (boş olamaz; yoksa yalnızca uyarı).
+
+**Hash kapsamı (testle kilitli, `scientific-schema.test.ts`):**
+- Onay özeti (`claimHash`/`contentHash`): yeni alanların TAMAMI girer (öğe/iddia gövdesi olduğu gibi özetlenir). Değişirse yeniden onay gerekir.
+- Çekirdek (`coreHash`, öğrenme kimliği): yalnızca `dose` girer (miktar/birim/dayanak değişirse bilgi değişir → yeni kimlik). `certainty`, `certaintyRationale` ve `learningObjective` çekirdeğe GİRMEZ: bunlar bilginin kendisi değil, onun üst verisi/amacıdır; değişince yeniden onay gerekir ama ilerleme kimliği korunur. **Karar bekliyor (aşağıya bakın).**
+- Eski içerik: yeni alanlar yoksa hiçbir özet değişmez (2A-1 öncesi özetler testte sabit). Mevcut kilit boş olduğundan ve değişmediğinden `compare-lock` etkilenmez.
+
+**`uygunDegil` kuralı (onay aşaması, hata):** `uygunDegil` seçeneği olan her onaylı karar için bağlı iddialardan en az biri `certainty: 'yerlesik'` VE `evidence` ∈ {etiket, kılavuz} olmalı; bağlı hiçbir iddia `celiskili` olmamalı. Kesinlik alanı olmayan eski iddia dayanak sayılmaz. Taslakta yalnızca uyarı. Mevcut `risk`/onay kuralları (yüksek risk için birincil kaynak + alıntı, `autoCheck`, insan `review`) aynen sürer; bu kural onlara EK bir koşuldur.
+
+**Ek onay kuralı:** `evidence: 'uzman'` olan iddia `yerlesik` olarak onaylanamaz.
+
+**Sınırlar (bilerek):**
+1. **Metnin bilimsel doğruluğu hiçbir kuralla denetlenmez.** "Belirsiz iddia kesin dille yazılmış mı" için yalnızca bir SÖZCÜK TARAMASI vardır (`asla`, `kesinlikle`, `mutlaka`, `kanıtlanmıştır`...) ve yalnızca UYARI üretir, hiçbir şeyi engellemez. Yanlış pozitif ve yanlış negatif beklenir; asıl denetim eczacı incelemesidir.
+2. `uygunDegil` kuralı KARAR düzeyindedir: seçenek→iddia eşlemesi şemada yoktur. Karardaki herhangi bir güçlü iddia yeterlidir; "doğru iddia doğru seçeneğe bağlı mı" insan incelemesindedir.
+3. Doz tutarlılığı (ör. metindeki sayı ile `dose.amount` aynı mı) denetlenmez; yapılandırılmış doz yalnızca yapı olarak doğrulanır.
+4. Doz iddiasında `dose` yok, kesinlik yok veya öğrenme hedefi yok: şimdilik uyarı (eski içeriği kırmamak için).
+
+**Kullanıcı kararı bekleyen noktalar (öneri + alternatif):**
+- *Kaynak türü genişletmesi* (`SourceType`'a ör. `meta-analiz`, `sistematik-derleme`): **eklenmedi.** Öneri: 2A-2'de kaynak denetimiyle birlikte karara bağla. Alternatif: şimdi ekle (geri alınması zordur, çünkü hash/kilit kapsamında).
+- *Şema sürümü* (`schemaVersion` 2): **yükseltilmedi.** Öneri: isteğe bağlı alanlarla 1'de kal; alanlar zorunlu olacağı zaman yükselt. Alternatif: şimdi 2'ye geç (tüm paket ve yükleyici değişir).
+- *`certainty` çekirdekte mi?* Öneri: hayır (yukarıdaki gerekçe). Alternatif: evet; kesinlik değişikliği yeni öğrenme kimliği gerektirir (daha katı, ilerleme yetim kalır).
+- *Onaylı içerikte `learningObjective`, `certainty` ve (doz iddiasında) `dose` zorunlu olsun mu?* Öneri: ilk onaylı paket (2A-3 magnezyum pilotu) öncesi zorunlu yap; şimdi uyarı, çünkü onaylı içerik yok ve geriye uyumluluk korunuyor.
+- *Doz birimleri kapalı kümesi* (mg, g, mcg, mmol, mEq): öneri yeterli; IU/mL gibi birimler gerekirse eklenir.
+
 ## Eski: FSRS değerlendirme politikası notu (M0)
 
 Güven bildirimi olmadan doğru/yanlış ve eşleştirme hatalarından `Hard/Good/Again` üretmenin güvenilir olduğu **kanıtlanmış kabul edilmez**. Politika sürümlü, girdileriyle birlikte kaydedilen bir öneri olarak ele alınır; M1 prototipi FSRS'e hiçbir şey yazmaz.

@@ -37,8 +37,12 @@ import type {
  *      (hasta sunumu, soru bütçesi, soruların kimliği/metni/cevabı/`critical` alanı);
  *    - geri dönüş: karar çekirdeği + üç anlatım (iyi/karışık/zayıf) + ANA VAKANIN bağlamı (sunum,
  *      soru bütçesi, sorular; karar çekirdeğiyle aynı bağlam);
- *    - bağlı iddialar: kimlik, `kind`, `risk`, `text`, `severity`, `action`.
- *    Kapsam dışı (cila): açıklama, gerekçe, sonuç notu, kaynak etiketi, durum, seçenek sırası,
+ *    - bağlı iddialar: kimlik, `kind`, `risk`, `text`, `severity`, `action` ve (varsa) yapılandırılmış `dose`.
+ *    2A-1 alanları: `Claim.dose` çekirdeğe girer (yalnızca varsa; yoksa eski özet değişmez).
+    `Claim.certainty`, `certaintyRationale`, `Card/CaseDecision.learningObjective` YALNIZCA onay
+    bütünlüğündedir (çekirdek değil): değişirse yeniden onay gerekir ama öğrenme kimliği değişmez.
+    Üçü de yoksa (eski içerik) hiçbir özet değişmez (testle kilitli).
+    Kapsam dışı (cila): açıklama, gerekçe, sonuç notu, kaynak etiketi, durum, seçenek sırası,
  *    iddianın `evidence`/`sourceRefs`'i, vakanın başlığı ve kapanış metni, KAVRAM ADI.
  *    Kavram adı çekirdek değildir. Bir kavramın ANLAMI değişiyorsa (yalnızca adı değil) kavrama
  *    YENİ KAVRAM KİMLİĞİ verilir ve bağlı öğeler yeni kimliğe taşınır; `conceptIds` çekirdekte
@@ -130,7 +134,17 @@ export function claimHash(claim: Claim, ctx: HashContext): string {
 function claimCore(id: string, claims: ClaimsById): unknown {
   const c = claims.get(id);
   return c
-    ? { id, kind: c.kind, risk: c.risk, text: c.text, severity: c.severity, action: c.action }
+    ? {
+        id,
+        kind: c.kind,
+        risk: c.risk,
+        text: c.text,
+        severity: c.severity,
+        action: c.action,
+        // Yapılandırılmış doz bilimsel çekirdektir (miktar/birim/dayanak değişirse bilgi değişir).
+        // Yalnızca varsa yazılır: dozsuz iddiaların çekirdeği eski özetle AYNIDIR.
+        ...(c.dose !== undefined ? { dose: c.dose } : {}),
+      }
     : { id, missing: true };
 }
 

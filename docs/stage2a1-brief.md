@@ -16,3 +16,6 @@ Mevcut M2-5 yayın kapısını bozmayarak gerçek magnezyum içeriği hazırlanm
 2. Yeni alanların onay/çekirdek hash kapsamı belgelenir ve regression testleriyle korunur; eski kilit bozulmaz.
 3. Eski testlerin tümü, TypeScript, lint, `quality`, `compare-lock`, `lab-build` geçer.
 4. Hiçbir PR otomatik birleştirilmez; kullanıcıya Türkçe, anlaşılır şekilde hangi kararların gerekli olduğu bildirilir.
+
+## Uygulama durumu
+Şema, doğrulayıcılar, hash kapsamı ve kararlar `docs/product-decisions.md` içindeki "Stage 2A-1" bölümünde; testler `app/src/core/__tests__/scientific-schema.test.ts`.

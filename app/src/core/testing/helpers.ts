@@ -73,7 +73,20 @@ export function approvedPack(): ContentPack {
   });
   pack.claims.forEach((c) => {
     c.autoCheck = 'kaynak-eslesti';
+    // 2A-1: `uygunDegil` seçenekleri yalnızca açıkça yerleşik + etiket/kılavuz kanıtlı iddiayla desteklenir.
+    if (c.evidence === 'etiket' || c.evidence === 'kilavuz') c.certainty = 'yerlesik';
     c.review = { by: SYNTHETIC_REVIEWER, on: APPROVAL_DATE, contentHash: '' };
+  });
+  // `uygunDegil` içeren kararlara (taslakta zayıf bir iddiaya bağlı olabilir) güçlü, yerleşik bir iddia ekle.
+  const strong = pack.claims.find((c) => c.certainty === 'yerlesik' && c.evidence === 'etiket')?.id;
+  const reinforce = (d: PatientCase['decisions'][number]): void => {
+    if (strong && d.options.some((o) => o.rating === 'uygunDegil') && !(d.claimIds ?? []).includes(strong)) {
+      d.claimIds = [...(d.claimIds ?? []), strong];
+    }
+  };
+  pack.cases.forEach((c) => {
+    c.decisions.forEach(reinforce);
+    if (c.followUp) reinforce(c.followUp.decision);
   });
   pack.cards.forEach((c) => {
     c.status = 'onaylı';
