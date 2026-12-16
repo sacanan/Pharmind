@@ -2,6 +2,7 @@ import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { playableCards } from '../content';
+import { derinlesMeetsGoal } from '../core/derinles';
 import { sessionCells, summarize } from '../core/session';
 import type { SelfReport, SessionKind } from '../core/types';
 import { weeklyProgress } from '../core/weekly';
@@ -58,6 +59,11 @@ export default function SessionScreen() {
             <Text style={type.body}>{summary.shaky} doğru cevabı tahmin olarak işaretledin.</Text>
           ) : null}
         </View>
+        {kind === 'derinles' && !derinlesMeetsGoal(summary.total) ? (
+          <Text style={[type.small, styles.block]}>
+            Bu oturum kaydedildi, ama günlük hedefi tamamlamaz: hedef için en az 3 Derinleş kartı gerekir.
+          </Text>
+        ) : null}
         <Text style={[type.heading, styles.block]}>
           Bu hafta {week.done} / {week.goal} oturum
         </Text>

@@ -1,4 +1,4 @@
-import { DERINLES_SIZE, selectDerinles } from '../derinles';
+import { DERINLES_GOAL_MIN, DERINLES_SIZE, derinlesMeetsGoal, selectDerinles } from '../derinles';
 import { masteryMap } from '../mastery';
 import { parseRecord, recordKind } from '../records';
 import { emptyProgress, reviewCard } from '../scheduling';
@@ -105,17 +105,58 @@ describe('Temel blister ve tamamlanma türe göre ayrılır', () => {
     expect(todaysCells(p, NOW, 3, 'derinles')).toEqual(['wrong', 'pending', 'pending']);
   });
 
-  it('temelCompletedToday: hedef Derinleş ile tamamlandıysa Temel tamam sayılmaz', () => {
-    const p: Progress = { ...emptyProgress(), completedDays: ['2026-11-12'], history: [rec('derinles', true, day(1)), rec('temel', true, day(2))] };
-    expect(temelCompletedToday(null, p, NOW, 5)).toBe(false);
+  const dRecs = (n: number) => Array.from({ length: n }, (_, i) => rec('derinles', true, day(20 + i)));
+  const tRecs = (n: number) => Array.from({ length: n }, (_, i) => rec('temel', true, day(i)));
+
+  it('temelCompletedToday: hedef ≥3 Derinleş kaydıyla yazıldıysa kaynak belirsizdir; Temel tamam sayılmaz', () => {
+    const p: Progress = { ...emptyProgress(), completedDays: ['2026-11-12'], history: [...dRecs(3), ...tRecs(1)] };
+    expect(temelCompletedToday(null, p, NOW)).toBe(false);
   });
 
-  it('temelCompletedToday: boyuta ulaşan Temel kayıtları veya Derinleş\'siz tamamlanmış gün (eski veri) tamam sayılır', () => {
-    const five: Progress = { ...emptyProgress(), history: [1, 2, 3, 4, 5].map((m) => rec('temel', true, day(m))) };
-    expect(temelCompletedToday(null, five, NOW, 5)).toBe(true);
+  it('temelCompletedToday (P1): hedef yazılmadan 5+ Temel kaydı (terk edilmiş yarım oturumlar) tamamlanmış sayılmaz', () => {
+    const fragments: Progress = { ...emptyProgress(), history: tRecs(5) }; // örn. 2 + 3 cevap, hiçbiri bitmedi
+    expect(temelCompletedToday(null, fragments, NOW)).toBe(false);
+    const many: Progress = { ...emptyProgress(), history: tRecs(12) };
+    expect(temelCompletedToday(null, many, NOW)).toBe(false);
+  });
+
+  it('temelCompletedToday: hedef yazılmış + Temel kaydı + yetersiz Derinleş (0–2) = Temel tamam; eski veri aynı', () => {
+    for (const n of [0, 1, 2]) {
+      const p: Progress = { ...emptyProgress(), completedDays: ['2026-11-12'], history: [...tRecs(1), ...dRecs(n)] };
+      expect(temelCompletedToday(null, p, NOW)).toBe(true);
+    }
     const legacy: Progress = { ...emptyProgress(), completedDays: ['2026-11-12'], history: [rec(undefined, true, day(1))] };
-    expect(temelCompletedToday(null, legacy, NOW, 5)).toBe(true);
-    expect(temelCompletedToday(null, emptyProgress(), NOW, 5)).toBe(false);
+    expect(temelCompletedToday(null, legacy, NOW)).toBe(true);
+    expect(temelCompletedToday(null, emptyProgress(), NOW)).toBe(false);
+  });
+
+  it('temelCompletedToday: hedef var ama bugün Temel kaydı yoksa tamam değil; dünün hedefi bugüne taşınmaz', () => {
+    const noTemel: Progress = { ...emptyProgress(), completedDays: ['2026-11-12'], history: dRecs(3) };
+    expect(temelCompletedToday(null, noTemel, NOW)).toBe(false);
+    const yesterday: Progress = {
+      ...emptyProgress(),
+      completedDays: ['2026-11-11'],
+      history: [rec('temel', true, new Date(2026, 10, 11, 9, 0))],
+    };
+    expect(temelCompletedToday(null, yesterday, NOW)).toBe(false);
+    expect(temelCompletedToday(null, yesterday, new Date(2026, 10, 11, 23, 0))).toBe(true);
+  });
+
+  it('temelCompletedToday: bellekteki Temel oturum yalnızca bugün tamamlandıysa kesin evet; dünkü tamamlanma bugüne taşınmaz', () => {
+    const s = { cardIds: ['a'], results: [{ cardId: 'a', correct: true, selfReport: 'none' as const }], completedDay: '2026-11-12' };
+    expect(temelCompletedToday(s, emptyProgress(), NOW)).toBe(true);
+    expect(temelCompletedToday({ ...s, completedDay: '2026-11-11' }, emptyProgress(), NOW)).toBe(false);
+  });
+
+  it.each([
+    [0, false],
+    [1, false],
+    [2, false],
+    [3, true],
+    [5, true],
+  ])('Derinleş günlük hedef eşiği: %i kart → %s', (n, expected) => {
+    expect(DERINLES_GOAL_MIN).toBe(3);
+    expect(derinlesMeetsGoal(n)).toBe(expected);
   });
 });
 

@@ -32,7 +32,7 @@ export default function Home() {
   const total = Math.min(DAILY_SIZE, temelPlayableCards.length);
   const inProgress = !!session && isSessionActive(session);
   // Günlük HEDEF (done) ile Temel oturumun durumu ayrıdır: hedef Derinleş ile de tamamlanabilir.
-  const temelDone = temelCompletedToday(session, progress, now, total);
+  const temelDone = temelCompletedToday(session, progress, now);
   const cells = homeCells(session, progress, now, total || DAILY_SIZE, temelDone);
 
   const week = weeklyProgress(progress, now);
@@ -78,7 +78,7 @@ export default function Home() {
                 : `${total} kart, yaklaşık 3 dakika.`}
         </Text>
         {done && !temelDone ? (
-          <Text style={type.small}>Günlük hedef Derinleş ile tamamlandı. Temel oturum henüz tamamlanmadı.</Text>
+          <Text style={type.small}>Günlük hedef tamamlandı. Bu Temel oturum henüz tamamlanmadı.</Text>
         ) : null}
       </View>
 
@@ -97,7 +97,7 @@ export default function Home() {
             derinlesSession && isSessionActive(derinlesSession)
               ? `Yarım oturum var: ${derinlesSession.results.length} / ${derinlesSession.cardIds.length} kart`
               : derinlesPlayableCards.length > 0
-                ? 'Bir kavram seç, en fazla 5 derin soruyla çalış'
+                ? 'Bir kavram seç, en fazla 5 derin soruyla çalış; günlük hedef için en az 3 kart'
                 : 'Henüz içerik yok; bölüm açık'
           }
           action={{ label: 'Derinleş', onPress: () => router.push('/derinles') }}

@@ -10,7 +10,7 @@ import {
   type ReactNode,
 } from 'react';
 import { derinlesMasteryCards, derinlesPlayableCards, temelMasteryCards, temelPlayableCards } from '../content';
-import { selectDerinles } from '../core/derinles';
+import { derinlesMeetsGoal, selectDerinles } from '../core/derinles';
 import { applyCase, applyFollowUp } from '../core/case';
 import { DAILY_SIZE, selectDaily } from '../core/daily';
 import { emptyProgress, reviewCard } from '../core/scheduling';
@@ -56,8 +56,9 @@ interface Store {
    */
   startDerinlesSession: (conceptId: string) => boolean;
   /**
-   * Oturumdaki sıradaki kartın cevabını işler. Sıradaki kart dışındaki (örn. aynı kartın hızlı çift
-   * dokunuşuyla gelen ikinci) çağrılar yok sayılır: aynı cevap iki kez kaydedilmez.
+   * Oturumdaki sıradaki kartın cevabını işler. Verilen türde ETKİN (tamamlanmamış) oturum yoksa ya da
+   * kart oturumun sıradaki kartı değilse (örn. aynı kartın hızlı çift dokunuşuyla gelen ikinci, oturum
+   * dışı kart, tamamlanmış oturuma geç cevap) çağrı yok sayılır: history'ye hiçbir şey yazılmaz.
    */
   answer: (card: Card, correct: boolean, selfReport: SelfReport, kind?: SessionKind) => void;
   /** Vakayı tamamlar: karar kalitesi ilgili kavramların mastery'sine işlenir. */
@@ -153,15 +154,22 @@ export function ProgressProvider({ children, paused = false }: { children: React
     (card: Card, correct: boolean, selfReport: SelfReport, kind: SessionKind = 'temel') => {
       const now = new Date();
       const current = sessionsRef.current[kind];
-      // Senkron kontrol (ref): iki hızlı dokunuş aynı render'da gelse bile ikincisi sıradaki kart olmaktan çıkmıştır.
-      if (current && current.cardIds[current.results.length] !== card.id) return;
+      // Senkron kontrol (ref). Etkin ilgili oturum yoksa HİÇBİR ŞEY yazılmaz; sıradaki kart dışındaki
+      // (çift dokunuş, beklenmeyen kart, yanlış tür, tamamlanmış oturum) çağrılar da yok sayılır.
+      if (!current || current.kind !== kind) return;
+      if (current.results.length >= current.cardIds.length) return;
+      if (current.cardIds[current.results.length] !== card.id) return;
       let next = reviewCard(latest.current, card, correct, selfReport, now, kind);
-      const updated = current
-        ? { ...current, results: [...current.results, { cardId: card.id, correct, selfReport }] }
-        : current;
+      const updated: Session = {
+        ...current,
+        results: [...current.results, { cardId: card.id, correct, selfReport }],
+      };
       let nextSession = updated;
-      if (updated && updated.cardIds.length > 0 && updated.results.length >= updated.cardIds.length) {
-        next = markSessionComplete(next, now);
+      if (updated.results.length >= updated.cardIds.length) {
+        // Oturum tamamlandı. Günlük hedef: Temel her zaman; Derinleş yalnızca en az DERINLES_GOAL_MIN kartla.
+        if (kind === 'temel' || derinlesMeetsGoal(updated.results.length)) {
+          next = markSessionComplete(next, now);
+        }
         nextSession = { ...updated, completedDay: dayKey(now) };
       }
       commit(next);
