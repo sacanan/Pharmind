@@ -15,7 +15,7 @@ V1'in konu alanı **vitaminler, mineraller ve seçilmiş takviye edici gıdalar*
 - **Kart:** bir veya birkaç kavramı test eden soru
 - **Vaka:** birkaç kavramı birleştiren, karar noktalı senaryo
 
-Paketlerin bu klasörde mi başka yerde mi duracağı ve uygulamaya nasıl yükleneceği henüz kararlaştırılmadı (paket yükleyicisi ayrı bir aşamadır). Paketler şu an uygulamaya yüklenmez.
+Paket dosyaları `app/src/content/packs/<paket-kimliği>.json` olarak durur ve `app/src/content/packs/index.ts` listesine açıkça eklenir. Yükleyici (`app/src/content/loader.ts`) her paketi yayın kapısından geçirir: tek bir sorun paketin tamamını reddeder, yalnızca `onaylı` öğeler oynanır. Kayıtlı paketlerin kapıdan geçtiği CI'da test edilir. Şu an kayıtlı paket yoktur.
 
 ## Her içeriğin taşıması gerekenler
 
