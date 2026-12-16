@@ -282,7 +282,7 @@ interface ItemSource {
   status: string;
   learningObjective: string | undefined;
   claimIds: string[];
-  unsuitable: string[];
+  unsuitable: { text: string; claimIds: string[] | undefined }[];
 }
 
 function collectItems(pack: ContentPack): ItemSource[] {
@@ -299,7 +299,7 @@ function collectItems(pack: ContentPack): ItemSource[] {
     status,
     learningObjective: d.learningObjective,
     claimIds: d.claimIds ?? [],
-    unsuitable: d.options.filter((o) => o.rating === 'uygunDegil').map((o) => o.text),
+    unsuitable: d.options.filter((o) => o.rating === 'uygunDegil').map((o) => ({ text: o.text, claimIds: o.claimIds })),
   });
   for (const c of pack.cards) {
     out.push({ kind: 'kart', id: c.id, label: `kart ${c.id}`, status: c.status, learningObjective: c.learningObjective, claimIds: c.claimIds ?? [], unsuitable: [] });
@@ -427,15 +427,28 @@ function build(pack: ContentPack): AuditReport {
     }
     if (it.claimIds.length === 0) issues.push(issue('uyari', 'oge-iddia-yok', `${it.label}: hiçbir bilimsel iddiaya bağlı değil`));
     const linkedClaims = it.claimIds.map((id) => ctx.claims.get(id)).filter((c): c is Claim => c !== undefined);
-    const unsuitableOptions = it.unsuitable.map<AuditUnsuitableOption>((option) => ({
-      option,
-      linkedClaimIds: it.claimIds,
-      note: 'Seçenek→iddia eşlemesi şemada yok: bağlı iddialar KARAR düzeyindedir. Bu seçeneğin hangi iddiaya dayandığını eczacı doğrulamalıdır (karar bekliyor).',
+    const unsuitableOptions = it.unsuitable.map<AuditUnsuitableOption>((o) => ({
+      option: o.text,
+      linkedClaimIds: o.claimIds ?? it.claimIds,
+      note:
+        o.claimIds === undefined
+          ? 'Seçenek→iddia eşlemesi şemada yok: bağlı iddialar KARAR düzeyindedir. Bu seçeneğin hangi iddiaya dayandığını eczacı doğrulamalıdır (karar bekliyor).'
+          : 'Seçenek kendi iddialarına bağlanmış (option.claimIds). Bağlantı üst veridir; iddianın bu seçeneği gerçekten desteklediğini eczacı doğrulamalıdır.',
     }));
     if (unsuitableOptions.length > 0) {
-      issues.push(issue('bilgi', 'uygundegil-karar-duzeyi', `${it.label}: "uygunDegil" seçeneği karar düzeyindeki iddialara dayanıyor; seçenek bazlı eşleme araçla denetlenemez`));
+      const unmapped = it.unsuitable.filter((o) => o.claimIds === undefined);
+      if (unmapped.length > 0) {
+        issues.push(issue('bilgi', 'uygundegil-karar-duzeyi', `${it.label}: "uygunDegil" seçeneği karar düzeyindeki iddialara dayanıyor; seçenek bazlı eşleme araçla denetlenemez`));
+      }
       if (!linkedClaims.some(supportsUnsuitableRating)) {
         issues.push(issue('uyari', 'uygundegil-zayif-dayanak', `${it.label}: "uygunDegil" seçeneği olan karara yerleşik kesinlikte ve etiket/kılavuz kanıtlı hiçbir iddia bağlı değil (onayda hata olur); seçeneğin dayanağını inceleyin`));
+      }
+      for (const o of it.unsuitable) {
+        if (o.claimIds === undefined) continue;
+        const own = o.claimIds.map((id) => ctx.claims.get(id)).filter((c): c is Claim => c !== undefined);
+        if (!own.some(supportsUnsuitableRating)) {
+          issues.push(issue('uyari', 'uygundegil-secenek-zayif-dayanak', `${it.label}: "uygunDegil" seçeneğinin kendi iddialarında yerleşik kesinlikte etiket/kılavuz kanıtlı iddia yok (onayda hata olur)`));
+        }
       }
     }
     return {

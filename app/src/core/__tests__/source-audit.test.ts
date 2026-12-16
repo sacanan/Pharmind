@@ -133,6 +133,16 @@ describe('2A-2: kaynak denetimi, sentetik OLUMLU durumlar', () => {
     expect(item?.unsuitableOptions[0].note).toContain('eşlemesi şemada yok');
     expect(item?.issues.map((i) => i.code)).toEqual(expect.arrayContaining(['uygundegil-karar-duzeyi', 'uygundegil-zayif-dayanak']));
   });
+
+  it('seçenek bazlı eşleme (option.claimIds) raporda seçeneğin kendi iddialarıyla görünür', () => {
+    const p = draftPack();
+    const d = p.cases[0].decisions[0];
+    d.options.find((o) => o.rating === 'uygunDegil')!.claimIds = ['syn-c-001'];
+    const item = buildAuditReport(p).items.find((i) => i.label === 'vaka syn-v-001, karar d1');
+    expect(item?.unsuitableOptions[0].linkedClaimIds).toEqual(['syn-c-001']);
+    expect(item?.unsuitableOptions[0].note).toContain('option.claimIds');
+    expect(item?.issues.map((i) => i.code)).toContain('uygundegil-secenek-zayif-dayanak');
+  });
 });
 
 describe('2A-2: kaynak denetimi, sentetik OLUMSUZ durumlar', () => {
