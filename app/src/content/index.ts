@@ -1,9 +1,14 @@
 import type { Card, Concept, ContentStatus, PatientCase } from '../core/types';
 import { decisionCards } from '../core/case';
 import { cardsOfLevel } from '../core/level';
+import { learningIdList } from '../core/contentHash';
 import { validateCard, validateCase, validateFollowUp } from '../core/validate';
+import type { ReleaseLock } from '../core/validate-pack';
 import { demoCards, demoConcepts } from './demo';
 import { demoCase } from './demo-case';
+import { loadPacks, type LoadedContent } from './loader';
+import { registeredPacks } from './packs';
+import releaseLock from './release-lock.json';
 
 /**
  * Gerçek içerik gelene kadar demo kartları göstermek için true.
@@ -11,8 +16,18 @@ import { demoCase } from './demo-case';
  */
 export const ALLOW_DEMO_CONTENT = true;
 
-export const concepts: Concept[] = [...demoConcepts];
-export const allCards: Card[] = [...demoCards];
+/**
+ * Kayıtlı paketlerin yayın kapısından geçmiş içeriği (bkz. content/loader.ts). Demo içerikle
+ * kimlik veya kavram çakışan paket reddedilir. Reddedilen paketler `packLoad.rejected` içinde
+ * listelenir; uygulama çalışırken sessizce dışarıda kalır, CI testi yüksek sesle düşer.
+ */
+export const packLoad: LoadedContent = loadPacks(registeredPacks, releaseLock as ReleaseLock, {
+  learningIds: learningIdList({ cards: demoCards, cases: [demoCase] }),
+  conceptIds: demoConcepts.map((c) => c.id),
+});
+
+export const concepts: Concept[] = [...demoConcepts, ...packLoad.concepts];
+export const allCards: Card[] = [...demoCards, ...packLoad.cards];
 
 /** Kullanıcıya gösterilebilecek kartlar: onaylı, ve izin varsa demo. Taslak asla gösterilmez. */
 export function playable<T extends { status: ContentStatus }>(
@@ -29,7 +44,7 @@ export function playable<T extends { status: ContentStatus }>(
  */
 export const playableCards: Card[] = playable(allCards).filter((c) => validateCard(c).length === 0);
 
-export const allCases: PatientCase[] = [demoCase];
+export const allCases: PatientCase[] = [demoCase, ...packLoad.cases];
 /**
  * Bir vakanın oynanabilir görünümü: vaka izinli durumda ve geçerli değilse null. Geri dönüş
  * ("Hasta geri geldi") ayrıca onaylanır; onaysız (taslak) veya bozuk geri dönüş yalnızca

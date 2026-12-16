@@ -23,7 +23,7 @@ Uygulama iskeleti çalışıyor; **içerik henüz yok** (kartlar ve vaka tıbbi 
 
 İçerik altyapısı: konudan bağımsız içerik paketi şeması, doğrulayıcılar ve yayın kilidi hazır (Stage 1); paketler henüz uygulamaya yüklenmiyor ve uygulamada oynanamaz.
 
-Eksikler: gerçek içerik (ilk konu magnezyum), paket yükleyicisi, kapalı beta, bildirimler, ACT/BUILD katmanları.
+Eksikler: gerçek içerik (ilk konu magnezyum), kapalı beta, bildirimler, ACT/BUILD katmanları.
 
 ## Yol haritası (V1)
 

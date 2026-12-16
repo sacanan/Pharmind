@@ -77,7 +77,7 @@ Not: Supplement Builder (bir **araç**) V1 dışıdır; takviye **içeriği** (k
 ## 9. Açık sorular
 
 - ~~İçerik şeması~~ Stage 1'de konudan bağımsız olarak tanımlandı ("İçerik paketleri ve yayın kilidi" bölümü). Excel kartlarına bağlı değildir.
-- `[?]` Paket dosyalarının depodaki konumu ve uygulamaya yüklenme biçimi (paket yükleyicisi, ayrı aşama)
+- ~~Paket dosyalarının depodaki konumu ve uygulamaya yüklenme biçimi~~ M2-5'te uygulandı: `app/src/content/packs/`, açık kayıt listesi, kapalı hatalı yayın kapısı (bkz. `docs/product-decisions.md`).
 - `[?]` Konular arasında ortak kavramların tekrar kullanımı
 - `[?]` Yüksek riskli iddialar için ikinci bir eczacı onaycısı gerekir mi
 - `[?]` Mobil teknoloji: Expo mu Flutter mı (öneri: Expo)

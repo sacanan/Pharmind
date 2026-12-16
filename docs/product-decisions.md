@@ -97,6 +97,18 @@ Bu belge geliştirme sürecinin **bağlayıcı ürün ilkelerini** kaydeder. Tek
 
 **Bilinen sınırlar:** (1) Yeniden açılışta, aynı gün hem Derinleş hem Temel kaydı varsa ve Temel kayıtları günlük oturum boyutuna (5) ulaşmadıysa Temel "tamamlanmamış" sayılır ve yeniden sunulur (gece yarısını geçen Temel oturum + aynı gün Derinleş bileşimi; bilinçli, muhafazakâr seçim). (2) Derinleş mastery yalnızca Derinleş kartlarından hesaplanır; ustalık unvanı eşikleri ve XP yok. (3) Üretim içeriğinde henüz Derinleş kartı yok: ana ekranda sahte ilerleme gösterilmez, sentetik kartlar yalnızca testlerdedir.
 
+## M2-5: içerik paketi yükleyicisi ve yayın kapısı
+
+**Konum ve kayıt:** paket dosyaları `app/src/content/packs/<paket-kimliği>.json` olarak durur ve `app/src/content/packs/index.ts` içindeki `registeredPacks` listesine **açıkça** eklenir (klasör taraması yok; hangi paketin uygulamaya girdiği kod incelemesinde görünür). Liste şu an **boştur**: eczacı onayından geçmiş gerçek içerik yoktur, uygulamanın davranışı değişmedi.
+
+**Yayın kapısı (`content/loader.ts`, `loadPacks`):** her paket `validatePackForRelease` (şekil + eczacı onay kaydı + `release-lock.json`) ve paketler arası kimlik denetiminden geçer. **Kapalı hata:** tek bir sorun paketin **tamamını** reddeder; paketten parça parça içerik alınmaz. Kabul edilen paketten yalnızca `onaylı` kart ve vakalar alınır, taslak asla; onaysız geri dönüş düşürülür, vaka kalır. Yükleyici istisna fırlatmaz: uygulama çalışırken reddedilen paket sessizce dışarıda kalır (`packLoad.rejected`), **CI'da ise kayıtlı her paketin kapıdan temiz geçtiği test edilir** (`pack-loader.test.ts`), yani bozuk veya kilitsiz paket depoya sessizce giremez.
+
+**Çakışmalar:** paketler kayıt sırasıyla işlenir; öğrenme kimliği, `idPrefix`, paket kimliği veya kavram kimliği daha önce kabul edilen bir paketle ya da demo içerikle çakışan paket reddedilir (ilk gelen kazanır, sessiz birleştirme yok). **Ortak kavram kullanımı** (`[?]` açık soru) karara bağlanana kadar kavram çakışması reddedilir.
+
+**Değişmeyenler:** `Progress` yapısı, kayıt türleri ve `release-lock.json` değişmedi. Kimlik ad alanı Stage 1'deki `idPrefix` kuralıdır; yeni bir ad alanı kuralı eklenmedi.
+
+**Açık (kullanıcı kararı bekliyor):** `ALLOW_DEMO_CONTENT` hâlâ `true`; ilk onaylı paket eklendiğinde demo içeriğin kapatılması gerekir (M0 notu).
+
 ### Sonraki M2 PR'ları için kararlar (kodlanmadı)
 
 - **`Card.level`:** M2-3'te uygulandı; kimlik ve yeniden sınıflandırma tanımı yukarıda.
