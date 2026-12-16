@@ -32,7 +32,21 @@ export interface Review {
   contentHash: string;
 }
 
-export type SourceType = 'etiket' | 'kilavuz' | 'monograf' | 'derleme' | 'calisma' | 'mevzuat';
+/**
+ * Kaynak türü. 'sistematik-derleme' ve 'meta-analiz' (2A-3A) türleri YALNIZCA kaynağın biçimini
+ * tanımlar; kanıt kalitesi, güncellik veya kesinlik GARANTİSİ DEĞİLDİR (kötü yürütülmüş bir meta-analiz
+ * veya çelişkili çalışmaları birleştiren bir derleme zayıf olabilir). Bu türler birincil kaynak
+ * sayılmaz: yüksek riskli iddia yine etiket/kılavuz/monograf kaynağına alıntıyla dayanmak zorundadır.
+ */
+export type SourceType =
+  | 'etiket'
+  | 'kilavuz'
+  | 'monograf'
+  | 'derleme'
+  | 'sistematik-derleme'
+  | 'meta-analiz'
+  | 'calisma'
+  | 'mevzuat';
 
 /** Kaynak kayıt defterindeki bir kaynak. İddialar kaynaklara `sourceRefs` ile bağlanır. */
 export interface Source {
@@ -44,6 +58,27 @@ export interface Source {
   url?: string;
   /** Kaynağa en son erişilen tarih, YYYY-MM-DD. Onaylı içerikte zorunlu. */
   accessedAt?: string;
+}
+
+/**
+ * Bir kaynağın metninin İNSAN tarafından ayrıca incelendiğinin kaydı (2A-3A). Bu kayıt:
+ * - eczacının bilimsel iddia onayı (`Claim.review`) DEĞİLDİR ve onun yerine geçmez; ikisi ayrı durumdur,
+ * - otomatik denetimin (`Claim.autoCheck`) sonucu DEĞİLDİR ve onu değiştirmez,
+ * - kaynağa ağdan erişildiğini veya alıntının birebir eşleştiğini araçla "doğrulamış" saymaz.
+ * Kaydı yalnızca insan elle ekler (model çıktısında reddedilir); gerçek bir insandan geldiğini araç
+ * kanıtlayamaz (bkz. Review uyarısı). `reviewedHash`, incelenen kaynak künyesine ve ona dayanan
+ * konum/alıntılara bağlıdır; bunlar sonradan değişirse kayıt "eskimiş" olur.
+ */
+export interface SourceReview {
+  sourceId: string;
+  /** İnceleyen kişi */
+  by: string;
+  /** İnceleme tarihi, YYYY-MM-DD */
+  on: string;
+  /** Kaynağın nerede/nasıl incelendiği (örn. "yayıncı sitesindeki PDF, bölüm 4"). */
+  location: string;
+  /** `sourceReviewHash` değeri (künye + bağlı konum/alıntılar). */
+  reviewedHash: string;
 }
 
 /** Bir iddianın dayandığı kaynak parçası. */
@@ -160,6 +195,8 @@ export interface ContentPack {
   claims: Claim[];
   cards: Card[];
   cases: PatientCase[];
+  /** 2A-3A: kaynak metni incelemesi kayıtları (insan eliyle eklenir; bkz. SourceReview). */
+  sourceReviews?: SourceReview[];
 }
 
 /** Çoktan seçmeli kart. İleride diğer kart türleri eklenebilir. */
@@ -275,6 +312,12 @@ export interface CaseOption {
   rationale: string;
   /** Seçimden sonra hastanın durumunda ne değiştiği (tek-iki cümle) */
   consequence: string;
+  /**
+   * 2A-3A: bu SEÇENEĞİN derecelendirmesinin dayandığı iddialar. Karardaki `claimIds` alt kümesi olmak
+   * zorundadır. Yoksa (eski içerik) seçenek için eşleme yoktur ve otomatik yeterlilik iddia edilmez.
+   * Bir kararda herhangi bir seçenek eşlenmişse, o kararın her `uygunDegil` seçeneği eşlenmiş olmalıdır.
+   */
+  claimIds?: string[];
 }
 
 export interface CaseDecision {

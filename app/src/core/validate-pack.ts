@@ -11,6 +11,7 @@ import {
   type CaseContext,
   type HashContext,
 } from './contentHash';
+import { sourceReviewHash } from './source-review';
 import { filled, validDate, validateCard, validateCase } from './validate';
 import type {
   AutoCheck,
@@ -18,6 +19,7 @@ import type {
   Certainty,
   CaseDecision,
   CaseFollowUp,
+  CaseOption,
   Claim,
   ClaimKind,
   ContentPack,
@@ -53,7 +55,16 @@ import type {
  * Bu dosya ürün kodundan çağrılmaz; yalnızca testler ve ileride araçlar kullanır.
  */
 
-const SOURCE_TYPES: SourceType[] = ['etiket', 'kilavuz', 'monograf', 'derleme', 'calisma', 'mevzuat'];
+const SOURCE_TYPES: SourceType[] = [
+  'etiket',
+  'kilavuz',
+  'monograf',
+  'derleme',
+  'sistematik-derleme',
+  'meta-analiz',
+  'calisma',
+  'mevzuat',
+];
 const CLAIM_KINDS: ClaimKind[] = [
   'mekanizma',
   'endikasyon',
@@ -90,7 +101,8 @@ export function supportsUnsuitableRating(c: Claim): boolean {
 
 /** Paket biçimi kapalıdır: burada olmayan bir alan (örn. "verified", "eczaciOnayi") reddedilir. */
 const ALLOWED_KEYS = {
-  pack: ['schemaVersion', 'id', 'idPrefix', 'topic', 'title', 'concepts', 'sources', 'claims', 'cards', 'cases'],
+  pack: ['schemaVersion', 'id', 'idPrefix', 'topic', 'title', 'concepts', 'sources', 'claims', 'cards', 'cases', 'sourceReviews'],
+  sourceReview: ['sourceId', 'by', 'on', 'location', 'reviewedHash'],
   concept: ['id', 'name'],
   source: ['id', 'type', 'title', 'publisher', 'year', 'url', 'accessedAt'],
   sourceRef: ['sourceId', 'locator', 'quote'],
@@ -144,7 +156,7 @@ const ALLOWED_KEYS = {
   ],
   question: ['id', 'ask', 'reply', 'critical'],
   decision: ['id', 'prompt', 'conceptIds', 'options', 'learningObjective', 'claimIds'],
-  option: ['text', 'rating', 'rationale', 'consequence'],
+  option: ['text', 'rating', 'rationale', 'consequence', 'claimIds'],
   followUp: ['returns', 'decision', 'source', 'reviewedAt', 'status', 'contentVersion', 'review'],
   returns: ['iyi', 'karisik', 'zayif'],
 } as const;
@@ -259,9 +271,10 @@ export function shapeProblems(pack: unknown): string[] {
     }
     strings(`${label}.conceptIds`, value.conceptIds, true);
     strings(`${label}.claimIds`, value.claimIds, false);
-    objects(`${label}.options`, value.options);
+    objects(`${label}.options`, value.options, (o, ol) => strings(`${ol}.claimIds`, o.claimIds, false));
   };
 
+  if (pack.sourceReviews !== undefined) objects('sourceReviews', pack.sourceReviews);
   objects('concepts', pack.concepts);
   objects('sources', pack.sources);
   objects('claims', pack.claims, (c, l) => {
@@ -416,6 +429,50 @@ function claimRefs(label: string, ids: string[] | undefined, claimIds: ReadonlyS
   return (ids ?? []).filter((id) => !claimIds.has(id)).map((id) => `${label}: bilinmeyen iddia "${id}"`);
 }
 
+/**
+ * Seçenek bazlı iddia eşlemesi (yapısal): bilinen iddia, tekrarsız ve KARARIN iddialarının alt kümesi
+ * (kararın iddiaları onay özetine zaten girdiği için seçenek dayanağı da özetle kapsanır). Boş liste
+ * ("eşlendi ama dayanak yok") geçersizdir; eşleme yoksa alanı hiç yazmayın.
+ */
+function optionClaimProblems(label: string, o: CaseOption, d: CaseDecision, known: ReadonlySet<string>): string[] {
+  if (o.claimIds === undefined) return [];
+  const p = claimRefs(label, o.claimIds, known);
+  if (o.claimIds.length === 0) p.push(`${label}: claimIds boş olamaz (eşleme yoksa alanı yazmayın)`);
+  for (const id of dupes(o.claimIds)) p.push(`${label}: claimIds içinde tekrar eden iddia "${id}"`);
+  const decisionIds = new Set(idListOf(d.claimIds));
+  for (const id of o.claimIds) {
+    if (known.has(id) && !decisionIds.has(id)) {
+      p.push(`${label}: iddia "${id}" kararın claimIds listesinde yok (seçenek iddiası kararın alt kümesi olmalı)`);
+    }
+  }
+  return p;
+}
+
+const SOURCE_REVIEW_PLACEHOLDER_FIELDS = ['by', 'location'] as const;
+
+/** Kaynak incelemesi kayıtlarının YAPISI (eskimişlik burada hata değildir; bkz. packWarnings ve pilot kapısı). */
+function sourceReviewProblems(pack: ContentPack): string[] {
+  if (pack.sourceReviews === undefined) return [];
+  const p: string[] = [];
+  const ids = new Set(listOf<Source>(pack.sources).map((s) => s.id));
+  const recs = listOf<Record<string, unknown>>(pack.sourceReviews);
+  recs.forEach((r, i) => {
+    const l = `kaynak incelemesi ${typeof r.sourceId === 'string' ? r.sourceId : `[${i}]`}`;
+    p.push(...unknownKeys(r, ALLOWED_KEYS.sourceReview, l));
+    if (typeof r.sourceId !== 'string' || !ids.has(r.sourceId)) p.push(`${l}: bilinmeyen kaynak`);
+    for (const f of SOURCE_REVIEW_PLACEHOLDER_FIELDS) {
+      if (!filled(r[f])) p.push(`${l}: ${f} boş`);
+      else if (hasPlaceholder(r[f])) p.push(`${l}: ${f} yer tutucu içeriyor`);
+    }
+    if (!validDate(r.on)) p.push(`${l}: on YYYY-AA-GG değil`);
+    if (typeof r.reviewedHash !== 'string' || !HASH_FORMAT.test(r.reviewedHash)) {
+      p.push(`${l}: reviewedHash biçimi geçersiz (h1: + 16 küçük harfli onaltılık hane olmalı)`);
+    }
+  });
+  for (const id of dupes(recs.map((r) => String(r.sourceId)))) p.push(`kaynak incelemesi tekrar ediyor: "${id}"`);
+  return p;
+}
+
 function conceptRefs(label: string, ids: string[], conceptIds: ReadonlySet<string>): string[] {
   return ids.filter((id) => !conceptIds.has(id)).map((id) => `${label}: bilinmeyen kavram "${id}"`);
 }
@@ -502,11 +559,17 @@ function checkPack(pack: ContentPack): string[] {
 
   const checkDecision = (label: string, d: PatientCase['decisions'][number]): void => {
     p.push(...unknownKeys(d, ALLOWED_KEYS.decision, label));
-    d.options.forEach((o, i) => p.push(...unknownKeys(o, ALLOWED_KEYS.option, `${label}, seçenek ${i + 1}`)));
+    d.options.forEach((o, i) => {
+      const ol = `${label}, seçenek ${i + 1}`;
+      p.push(...unknownKeys(o, ALLOWED_KEYS.option, ol));
+      p.push(...optionClaimProblems(ol, o, d, claimIds));
+    });
     p.push(...objectiveProblems(label, d.learningObjective));
     p.push(...claimRefs(label, d.claimIds, claimIds));
     p.push(...conceptRefs(label, d.conceptIds, conceptIds));
   };
+
+  p.push(...sourceReviewProblems(pack));
 
   cases.forEach((c) => {
     const label = `vaka ${c.id}`;
@@ -629,15 +692,25 @@ function approvedItemProblems(
 
 /**
  * THINK karar noktalarında `uygunDegil` seçeneği ("önerilmez") yalnızca açıkça desteklenirse kabul
- * edilir: karara bağlı en az bir iddia `supportsUnsuitableRating` koşulunu sağlamalı ve bağlı hiçbir
- * iddia `celiskili` olmamalıdır. SINIR: seçenek→iddia eşlemesi şemada yoktur; denetim KARAR düzeyindedir
- * (karardaki herhangi bir güçlü iddia yeterli sayılır). Yani "doğru iddia doğru seçeneğe bağlandı mı"
- * insan incelemesindedir; bu kural yalnızca zayıf/belirsiz dayanakla `uygunDegil` verilmesini engeller.
+ * edilir.
+ *
+ * KARAR DÜZEYİ (eski içerik, geriye uyumlu): karara bağlı en az bir iddia `supportsUnsuitableRating`
+ * koşulunu sağlamalı ve bağlı hiçbir iddia `celiskili` olmamalıdır. Seçenek eşlemesi yoksa yalnızca
+ * bu kural çalışır; yani karardaki herhangi bir güçlü iddia yeterli sayılır (zayıf seçenek, başka
+ * bir güçlü iddiaya yaslanabilir). Bu SINIR, eşleme kullanılmayan kararlarda sürer ve insan
+ * incelemesindedir.
+ *
+ * SEÇENEK DÜZEYİ (2A-3A, `option.claimIds`): kararın herhangi bir seçeneği eşlenmişse, o kararın HER
+ * `uygunDegil` seçeneği eşlenmiş olmalı ve KENDİ iddialarından en az biri güçlü olmalıdır; kendi
+ * iddialarından hiçbiri `celiskili` olamaz. Başka bir seçeneğin veya kararın güçlü iddiası bu
+ * seçeneği kurtarmaz. Bu yalnızca üst veriyi okur; iddianın o seçeneği gerçekten desteklediğini
+ * KANITLAMAZ (eczacı incelemesi gerekir). Eşlemeyi ZORUNLU kılmak pilot kapısındadır (pilot-readiness.ts).
  */
 function unsuitableSupportProblems(label: string, decisions: CaseDecision[], ctx: HashContext): string[] {
   const p: string[] = [];
   for (const d of decisions) {
-    if (!listOf<CaseDecision['options'][number]>(d.options).some((o) => o.rating === 'uygunDegil')) continue;
+    const opts = listOf<CaseOption>(d.options);
+    if (!opts.some((o) => o.rating === 'uygunDegil')) continue;
     const linked = idListOf(d.claimIds).map((id) => ctx.claims.get(id)).filter((c): c is Claim => c !== undefined);
     const dl = `${label}, karar ${d.id}`;
     if (!linked.some(supportsUnsuitableRating)) {
@@ -646,6 +719,25 @@ function unsuitableSupportProblems(label: string, decisions: CaseDecision[], ctx
     for (const c of linked) {
       if (c.certainty === 'celiskili') p.push(`${dl}: çelişkili iddia (${c.id}) üzerine "uygunDegil" derecelendirmesi kurulamaz`);
     }
+    if (!opts.some((o) => o.claimIds !== undefined)) continue;
+    const decisionIds = new Set(idListOf(d.claimIds));
+    opts.forEach((o, i) => {
+      if (o.rating !== 'uygunDegil') return;
+      const ol = `${dl}, seçenek ${i + 1}`;
+      const ids = idListOf(o.claimIds);
+      if (o.claimIds === undefined || ids.length === 0) {
+        p.push(`${ol}: "uygunDegil" seçeneğinin kendi iddiası yok (option.claimIds); kararın başka seçenekleri eşlendiği için karar düzeyindeki iddia yeterli sayılmaz`);
+        return;
+      }
+      const own = ids.filter((id) => decisionIds.has(id)).map((id) => ctx.claims.get(id)).filter((c): c is Claim => c !== undefined);
+      if (own.length !== ids.length) p.push(`${ol}: seçenek iddiası bilinmiyor veya kararın claimIds listesinde değil`);
+      if (!own.some(supportsUnsuitableRating)) {
+        p.push(`${ol}: "uygunDegil" seçeneğinin KENDİ iddiaları arasında yerleşik kesinlikte ve etiket/kılavuz kanıtlı iddia yok (kararın başka iddiası bu seçeneği kurtarmaz)`);
+      }
+      for (const c of own) {
+        if (c.certainty === 'celiskili') p.push(`${ol}: çelişkili iddia (${c.id}) üzerine "uygunDegil" derecelendirmesi kurulamaz`);
+      }
+    });
   }
   return p;
 }
@@ -727,6 +819,11 @@ export function validateDraftPack(pack: ContentPack): string[] {
       forbid(`vaka ${c.id}`, c);
       if (c.followUp) forbid(`geri dönüş (${c.id})`, c.followUp);
     });
+    if (Array.isArray(pack.sourceReviews) && pack.sourceReviews.length > 0) {
+      p.push('paket: model çıktısında kaynak incelemesi (sourceReviews) olamaz; yalnızca insan ekler');
+    } else if (pack.sourceReviews !== undefined) {
+      p.push('paket: model çıktısında sourceReviews alanı bulunamaz');
+    }
     pack.claims.forEach((c) => {
       if (c.review !== undefined) p.push(`iddia ${c.id}: model çıktısında review kaydı olamaz`);
       if (c.autoCheck !== 'beklemede') {
@@ -817,6 +914,11 @@ export function packWarnings(pack: ContentPack): string[] {
       const cm = claimsMapOf(pack.claims);
       for (const d of decisions) {
         if (!d.options.some((o) => o.rating === 'uygunDegil')) continue;
+        d.options.forEach((o, i) => {
+          if (o.rating === 'uygunDegil' && o.claimIds === undefined) {
+            w.push(`${label}, karar ${d.id}, seçenek ${i + 1}: "uygunDegil" seçeneği için seçenek bazlı iddia (option.claimIds) yok; dayanak yalnızca karar düzeyinde`);
+          }
+        });
         const linked = (d.claimIds ?? []).map((id) => cm.get(id)).filter((c): c is Claim => c !== undefined);
         if (!linked.some(supportsUnsuitableRating)) {
           w.push(`${label}, karar ${d.id}: "uygunDegil" seçeneğini destekleyen yerleşik kesinlikte kılavuz/etiket iddiası yok`);
@@ -826,6 +928,14 @@ export function packWarnings(pack: ContentPack): string[] {
     for (const cs of pack.cases) {
       warnUnsuitable(`vaka ${cs.id}`, cs.decisions);
       if (cs.followUp) warnUnsuitable(`geri dönüş (${cs.id})`, [cs.followUp.decision]);
+    }
+    // Kaynak incelemesi (insan kaydı) yok veya eskimiş: bilimsel onayın yerine geçmez, yalnızca bilgi.
+    for (const s of pack.sources) {
+      const rec = (pack.sourceReviews ?? []).find((r) => r.sourceId === s.id);
+      if (!rec) w.push(`kaynak ${s.id}: insan kaynak incelemesi kaydı yok`);
+      else if (rec.reviewedHash !== sourceReviewHash(s, pack)) {
+        w.push(`kaynak ${s.id}: kaynak incelemesi eskimiş (künye veya bağlı alıntı/konum incelemeden sonra değişmiş)`);
+      }
     }
     for (const card of pack.cards) {
       if (ABSOLUTE.test(card.explanation ?? '')) {
