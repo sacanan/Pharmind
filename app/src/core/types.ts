@@ -71,6 +71,43 @@ export type EvidenceLevel = 'etiket' | 'kilavuz' | 'derleme' | 'calisma' | 'uzma
 
 export type RiskTier = 'normal' | 'yuksek';
 
+/**
+ * İddianın BİLİMSEL KESİNLİĞİ (literatürde ne kadar oturmuş). `evidence` (kanıtın TÜRÜ: etiket, kılavuz,
+ * çalışma...) ile aynı şey DEĞİLDİR ve birbirinden türetilmez: kılavuzdaki bir öneri `sinirli`
+ * olabilir, bir derleme `yerlesik` bir bilgiyi aktarabilir. `risk` ise yanlışın verebileceği zarardır.
+ * - yerlesik: tutarlı, geniş kabul gören bilgi
+ * - sinirli: kanıt zayıf, dar veya tek kaynaklı; dil temkinli olmalı
+ * - celiskili: kaynaklar birbirini tutmuyor; dil kesin olmamalı
+ * Alan isteğe bağlıdır (eski iddialarda yoktur; yokluk "bilinmiyor" demektir, "yerleşik" değil).
+ */
+export type Certainty = 'yerlesik' | 'sinirli' | 'celiskili';
+
+/** Doz miktarının birimi (kapalı küme; yeni birim ürün sahibi kararıyla eklenir). */
+export type DoseUnit = 'mg' | 'g' | 'mcg' | 'mmol' | 'mEq';
+
+/**
+ * Dozun ifade dayanağı. Magnezyum gibi tuz bileşikleri için kritik: "400 mg magnezyum sitrat" ile
+ * "400 mg elementel magnezyum" aynı doz değildir.
+ * - tuz: miktar tuzun/bileşiğin kendi kütlesidir; `substance` (örn. tuzun adı) zorunlu
+ * - elementel: miktar etkin elementin kütlesidir; `substance` (element adı) zorunlu
+ * - uygulanmaz: tuz/element ayrımı bu doz için anlamsız (örn. tek bileşenli ilaç)
+ */
+export type DoseBasis = 'tuz' | 'elementel' | 'uygulanmaz';
+
+/** Yapılandırılmış doz bilgisi; serbest metindeki doz anlatımının yerini almaz, onu açıkça tanımlar. */
+export interface DoseSpec {
+  /** Pozitif sayı */
+  amount: number;
+  unit: DoseUnit;
+  /** Hangi popülasyon için (örn. "yetişkin", "gebelik"); boş olamaz. */
+  population: string;
+  basis: DoseBasis;
+  /** `basis` 'tuz' veya 'elementel' ise zorunlu: tuzun veya elementin adı. */
+  substance?: string;
+  /** İsteğe bağlı sıklık/süre notu (örn. "günde 1 kez") */
+  frequency?: string;
+}
+
 export type Severity = 'hafif' | 'orta' | 'ciddi';
 
 /**
@@ -92,6 +129,12 @@ export interface Claim {
   /** Etkileşim iddialarında zorunlu: ne yapılmalı */
   action?: string;
   sourceRefs: SourceRef[];
+  /** Bilimsel kesinlik (bkz. Certainty); `evidence`ten ayrıdır. Yoksa bilinmiyor. */
+  certainty?: Certainty;
+  /** Kesinlik düzeyinin gerekçesi. `sinirli` ve `celiskili` için zorunlu. */
+  certaintyRationale?: string;
+  /** Yapılandırılmış doz; yalnızca `kind: 'doz'` iddialarında. */
+  dose?: DoseSpec;
   autoCheck: AutoCheck;
   /** İnsan (eczacı) bilimsel onayı. */
   review?: Review;
@@ -138,6 +181,8 @@ export interface Card {
   options: string[];
   correctIndex: number;
   explanation: string;
+  /** Kartın açık eğitim hedefi (öğrenen bu karttan sonra ne yapabilmeli?). İsteğe bağlı; onay hash'ine girer. */
+  learningObjective?: string;
   /** Her içeriğin kaynağı olmalı (CLAUDE.md içerik kuralları). */
   source: string;
   /** Son gözden geçirme tarihi, YYYY-MM-DD. */
@@ -238,6 +283,8 @@ export interface CaseDecision {
   /** Karar kalitesi bu kavramların mastery'sini etkiler. */
   conceptIds: string[];
   options: CaseOption[];
+  /** Kararın açık eğitim hedefi. İsteğe bağlı; onay hash'ine girer. */
+  learningObjective?: string;
   /** Paket içeriğinde: bu kararın gerekçelerinin dayandığı iddialar (Claim.id). */
   claimIds?: string[];
 }

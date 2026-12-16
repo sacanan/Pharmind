@@ -15,10 +15,15 @@ import { filled, validDate, validateCard, validateCase } from './validate';
 import type {
   AutoCheck,
   Card,
+  Certainty,
+  CaseDecision,
   CaseFollowUp,
   Claim,
   ClaimKind,
   ContentPack,
+  DoseBasis,
+  DoseSpec,
+  DoseUnit,
   EvidenceLevel,
   PatientCase,
   Review,
@@ -62,6 +67,9 @@ const CLAIM_KINDS: ClaimKind[] = [
 ];
 const EVIDENCE: EvidenceLevel[] = ['etiket', 'kilavuz', 'derleme', 'calisma', 'uzman'];
 const SEVERITIES: Severity[] = ['hafif', 'orta', 'ciddi'];
+const CERTAINTIES: Certainty[] = ['yerlesik', 'sinirli', 'celiskili'];
+const DOSE_UNITS: DoseUnit[] = ['mg', 'g', 'mcg', 'mmol', 'mEq'];
+const DOSE_BASES: DoseBasis[] = ['tuz', 'elementel', 'uygulanmaz'];
 const AUTO_CHECKS: AutoCheck[] = ['beklemede', 'kaynak-eslesti', 'itirazli'];
 
 /** Bu türdeki iddialar her zaman yüksek risklidir; düşük işaretlenemez. */
@@ -71,13 +79,37 @@ export const PRIMARY_SOURCE_TYPES: SourceType[] = ['etiket', 'kilavuz', 'monogra
 /** Yüksek riskli iddianın kanıt düzeyi bunlardan biri olmalıdır. */
 export const PRIMARY_EVIDENCE: EvidenceLevel[] = ['etiket', 'kilavuz'];
 
+/**
+ * `uygunDegil` seçeneğine DAYANAK olabilen iddia: açıkça `yerlesik` kesinlikte VE kanıt düzeyi etiket
+ * veya kılavuz. Kesinlik alanı olmayan (eski) iddia dayanak SAYILMAZ: yokluk "yerleşik" demek değildir.
+ * Bu yalnızca iddianın kendi üst verisini okur; metnin doğru olduğunu kanıtlamaz.
+ */
+export function supportsUnsuitableRating(c: Claim): boolean {
+  return c.certainty === 'yerlesik' && PRIMARY_EVIDENCE.includes(c.evidence);
+}
+
 /** Paket biçimi kapalıdır: burada olmayan bir alan (örn. "verified", "eczaciOnayi") reddedilir. */
 const ALLOWED_KEYS = {
   pack: ['schemaVersion', 'id', 'idPrefix', 'topic', 'title', 'concepts', 'sources', 'claims', 'cards', 'cases'],
   concept: ['id', 'name'],
   source: ['id', 'type', 'title', 'publisher', 'year', 'url', 'accessedAt'],
   sourceRef: ['sourceId', 'locator', 'quote'],
-  claim: ['id', 'kind', 'text', 'evidence', 'risk', 'severity', 'action', 'sourceRefs', 'autoCheck', 'review'],
+  claim: [
+    'id',
+    'kind',
+    'text',
+    'evidence',
+    'risk',
+    'severity',
+    'action',
+    'sourceRefs',
+    'certainty',
+    'certaintyRationale',
+    'dose',
+    'autoCheck',
+    'review',
+  ],
+  dose: ['amount', 'unit', 'population', 'basis', 'substance', 'frequency'],
   review: ['by', 'on', 'contentHash'],
   card: [
     'id',
@@ -86,6 +118,7 @@ const ALLOWED_KEYS = {
     'options',
     'correctIndex',
     'explanation',
+    'learningObjective',
     'source',
     'reviewedAt',
     'status',
@@ -110,7 +143,7 @@ const ALLOWED_KEYS = {
     'review',
   ],
   question: ['id', 'ask', 'reply', 'critical'],
-  decision: ['id', 'prompt', 'conceptIds', 'options', 'claimIds'],
+  decision: ['id', 'prompt', 'conceptIds', 'options', 'learningObjective', 'claimIds'],
   option: ['text', 'rating', 'rationale', 'consequence'],
   followUp: ['returns', 'decision', 'source', 'reviewedAt', 'status', 'contentVersion', 'review'],
   returns: ['iyi', 'karisik', 'zayif'],
@@ -231,7 +264,10 @@ export function shapeProblems(pack: unknown): string[] {
 
   objects('concepts', pack.concepts);
   objects('sources', pack.sources);
-  objects('claims', pack.claims, (c, l) => objects(`${l}.sourceRefs`, c.sourceRefs));
+  objects('claims', pack.claims, (c, l) => {
+    objects(`${l}.sourceRefs`, c.sourceRefs);
+    if (c.dose !== undefined && !isObject(c.dose)) p.push(`${l}.dose: nesne olmalı`);
+  });
   objects('cards', pack.cards, (c, l) => {
     strings(`${l}.conceptIds`, c.conceptIds, true);
     strings(`${l}.options`, c.options, true);
@@ -310,8 +346,57 @@ function validateClaim(c: Claim, sourceIds: ReadonlySet<string>): string[] {
     if (r.locator !== undefined && !filled(r.locator)) p.push(`${label}: konum boş bırakılmış`);
     if (r.quote !== undefined && !filled(r.quote)) p.push(`${label}: alıntı boş bırakılmış`);
   });
+  p.push(...certaintyProblems(label, c));
+  p.push(...doseProblems(label, c));
   p.push(...reviewShape(label, c.review));
   return p;
+}
+
+/**
+ * Kesinlik alanları (yapısal). `sinirli`/`celiskili` için gerekçe zorunlu; gerekçe kesinlik olmadan
+ * tek başına olamaz. Burada metnin bilimsel doğruluğu DENETLENMEZ, yalnızca alanların tutarlılığı.
+ */
+function certaintyProblems(label: string, c: Claim): string[] {
+  const p: string[] = [];
+  if (c.certainty !== undefined && !CERTAINTIES.includes(c.certainty)) {
+    p.push(`${label}: kesinlik (certainty) geçersiz`);
+  }
+  if (c.certaintyRationale !== undefined && !filled(c.certaintyRationale)) {
+    p.push(`${label}: kesinlik gerekçesi boş bırakılmış`);
+  }
+  if (c.certainty === undefined && c.certaintyRationale !== undefined) {
+    p.push(`${label}: kesinlik gerekçesi var ama certainty yok`);
+  }
+  if ((c.certainty === 'sinirli' || c.certainty === 'celiskili') && !filled(c.certaintyRationale)) {
+    p.push(`${label}: "${c.certainty}" kesinlik için gerekçe (certaintyRationale) zorunlu`);
+  }
+  return p;
+}
+
+/** Yapılandırılmış doz (yapısal). Yalnızca `kind: 'doz'` iddialarında bulunabilir. */
+function doseProblems(label: string, c: Claim): string[] {
+  const d = c.dose as DoseSpec | undefined;
+  if (d === undefined) return [];
+  const p = unknownKeys(d, ALLOWED_KEYS.dose, `${label} doz`);
+  if (c.kind !== 'doz') p.push(`${label}: yapılandırılmış doz yalnızca "doz" türü iddiada olabilir`);
+  if (typeof d.amount !== 'number' || !Number.isFinite(d.amount) || d.amount <= 0) {
+    p.push(`${label}: doz miktarı sonlu ve pozitif bir sayı olmalı`);
+  }
+  if (!DOSE_UNITS.includes(d.unit)) p.push(`${label}: doz birimi geçersiz`);
+  if (!filled(d.population)) p.push(`${label}: doz için popülasyon boş`);
+  if (!DOSE_BASES.includes(d.basis)) {
+    p.push(`${label}: doz dayanağı (basis) "tuz", "elementel" veya "uygulanmaz" olmalı`);
+  } else if ((d.basis === 'tuz' || d.basis === 'elementel') && !filled(d.substance)) {
+    p.push(`${label}: "${d.basis}" dozda madde adı (substance) zorunlu`);
+  }
+  if (d.substance !== undefined && !filled(d.substance)) p.push(`${label}: doz madde adı boş bırakılmış`);
+  if (d.frequency !== undefined && !filled(d.frequency)) p.push(`${label}: doz sıklığı boş bırakılmış`);
+  return p;
+}
+
+function objectiveProblems(label: string, objective: unknown): string[] {
+  if (objective === undefined) return [];
+  return filled(objective) ? [] : [`${label}: öğrenme hedefi (learningObjective) boş bırakılmış`];
 }
 
 function itemMeta(label: string, item: Card | PatientCase | CaseFollowUp): string[] {
@@ -410,6 +495,7 @@ function checkPack(pack: ContentPack): string[] {
     p.push(...unknownKeys(card, ALLOWED_KEYS.card, label));
     p.push(...validateCard(card).map((m) => `${label}: ${m}`));
     p.push(...itemMeta(label, card));
+    p.push(...objectiveProblems(label, card.learningObjective));
     p.push(...claimRefs(label, card.claimIds, claimIds));
     p.push(...conceptRefs(label, card.conceptIds, conceptIds));
   });
@@ -417,6 +503,7 @@ function checkPack(pack: ContentPack): string[] {
   const checkDecision = (label: string, d: PatientCase['decisions'][number]): void => {
     p.push(...unknownKeys(d, ALLOWED_KEYS.decision, label));
     d.options.forEach((o, i) => p.push(...unknownKeys(o, ALLOWED_KEYS.option, `${label}, seçenek ${i + 1}`)));
+    p.push(...objectiveProblems(label, d.learningObjective));
     p.push(...claimRefs(label, d.claimIds, claimIds));
     p.push(...conceptRefs(label, d.conceptIds, conceptIds));
   };
@@ -501,6 +588,10 @@ function claimApprovalProblems(c: Claim, ctx: HashContext): string[] {
       p.push(`${label}: yüksek riskli iddia, alıntılı bir birincil kaynağa (etiket, kılavuz, monograf) dayanmalı`);
     }
   }
+  if (c.certainty === 'yerlesik' && c.evidence === 'uzman') {
+    p.push(`${label}: kanıt düzeyi "uzman" olan iddia "yerlesik" kesinlikte onaylanamaz (kesinliği daha düşük işaretleyin veya kılavuz/etiket kaynağı ekleyin)`);
+  }
+  if (hasPlaceholder(c.certaintyRationale)) p.push(`${label}: kesinlik gerekçesi yer tutucu içeriyor`);
   if (c.kind === 'etkilesim') {
     if (!c.severity) p.push(`${label}: etkileşimde şiddet derecesi zorunlu`);
     if (!filled(c.action)) p.push(`${label}: etkileşimde ne yapılacağı (eylem) zorunlu`);
@@ -536,6 +627,31 @@ function approvedItemProblems(
   return p;
 }
 
+/**
+ * THINK karar noktalarında `uygunDegil` seçeneği ("önerilmez") yalnızca açıkça desteklenirse kabul
+ * edilir: karara bağlı en az bir iddia `supportsUnsuitableRating` koşulunu sağlamalı ve bağlı hiçbir
+ * iddia `celiskili` olmamalıdır. SINIR: seçenek→iddia eşlemesi şemada yoktur; denetim KARAR düzeyindedir
+ * (karardaki herhangi bir güçlü iddia yeterli sayılır). Yani "doğru iddia doğru seçeneğe bağlandı mı"
+ * insan incelemesindedir; bu kural yalnızca zayıf/belirsiz dayanakla `uygunDegil` verilmesini engeller.
+ */
+function unsuitableSupportProblems(label: string, decisions: CaseDecision[], ctx: HashContext): string[] {
+  const p: string[] = [];
+  for (const d of decisions) {
+    if (!listOf<CaseDecision['options'][number]>(d.options).some((o) => o.rating === 'uygunDegil')) continue;
+    const linked = idListOf(d.claimIds).map((id) => ctx.claims.get(id)).filter((c): c is Claim => c !== undefined);
+    const dl = `${label}, karar ${d.id}`;
+    if (!linked.some(supportsUnsuitableRating)) {
+      p.push(`${dl}: "uygunDegil" seçeneği için yerleşik kesinlikte ve etiket/kılavuz kanıtlı en az bir iddia gerekli`);
+    }
+    for (const c of linked) {
+      if (c.certainty === 'celiskili') p.push(`${dl}: çelişkili iddia (${c.id}) üzerine "uygunDegil" derecelendirmesi kurulamaz`);
+    }
+  }
+  return p;
+}
+
+const idListOf = (v: unknown): string[] => (Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : []);
+
 function checkApprovals(pack: ContentPack): string[] {
   const ctx = hashContext(pack);
   const checked = new Set<string>();
@@ -556,6 +672,7 @@ function checkApprovals(pack: ContentPack): string[] {
           ctx,
           checked,
         ),
+        ...unsuitableSupportProblems(`vaka ${c.id}`, c.decisions, ctx),
       );
     }
     if (c.followUp && c.followUp.status === 'onaylı') {
@@ -568,6 +685,7 @@ function checkApprovals(pack: ContentPack): string[] {
           checked,
           caseContextOf(c), // ana vakanın sunumu, bütçesi ve soruları geri dönüş onayına dahildir
         ),
+        ...unsuitableSupportProblems(`geri dönüş (${c.id})`, [c.followUp.decision], ctx),
       );
     }
   }
@@ -625,6 +743,17 @@ export function validateDraftPack(pack: ContentPack): string[] {
 
 const ABSOLUTE = /(^|[^\p{L}])(asla|kesinlikle|her zaman|hiçbir zaman)([^\p{L}]|$)/iu;
 
+/**
+ * Kesinlik bildiren sözcükler (ABSOLUTE'a ek). YALNIZCA UYARI üretir, asla engellemez: serbest metnin
+ * bilimsel doğruluğunu veya "kesin" iddia edip etmediğini regex ile bilmek mümkün değildir. Yanlış
+ * pozitif (örn. "kanıtlanmamıştır" gibi olumsuz kullanım) ve yanlış negatif (başka sözcüklerle kesinlik)
+ * beklenir; bu yüzden onay kapısında kullanılmaz.
+ */
+const OVERCONFIDENT =
+  /(^|[^\p{L}])(asla|kesinlikle|her zaman|hiçbir zaman|mutlaka|şüphesiz|kanıtlanmıştır|tartışmasız|hatasız|%100)([^\p{L}]|$)/iu;
+const claimWords = (c: Claim): string => `${c.text} ${c.action ?? ''}`;
+const claimsMapOf = (claims: Claim[]): Map<string, Claim> => new Map(claims.map((c) => [c.id, c]));
+
 /** Engelleyici olmayan öneriler: tek kaynaklı yüksek risk, mutlak dil, kullanılmayan iddia/kavram. */
 export function packWarnings(pack: ContentPack): string[] {
   if (shapeProblems(pack).length > 0) return [];
@@ -637,6 +766,41 @@ export function packWarnings(pack: ContentPack): string[] {
       if (ABSOLUTE.test(`${c.text} ${c.action ?? ''}`)) {
         w.push(`iddia ${c.id}: mutlak ifade ("asla", "kesinlikle"...) var; şiddet derecesi ve eylemle anlatın`);
       }
+    }
+    for (const c of pack.claims) {
+      if (c.kind === 'doz' && c.dose === undefined) {
+        w.push(`iddia ${c.id}: doz iddiasında yapılandırılmış doz (dose) yok`);
+      }
+      if (c.certainty === undefined) w.push(`iddia ${c.id}: bilimsel kesinlik (certainty) belirtilmemiş`);
+      if ((c.certainty === 'sinirli' || c.certainty === 'celiskili') && OVERCONFIDENT.test(claimWords(c))) {
+        w.push(
+          `iddia ${c.id}: "${c.certainty}" kesinlikte ama metinde kesinlik bildiren sözcük var (sözcük taraması; ` +
+            'bilimsel doğruluğu kanıtlamaz, yanlış alarm olabilir, insan incelemesi gerekir)',
+        );
+      }
+    }
+    const missingObjective = (label: string, o: unknown): void => {
+      if (o === undefined) w.push(`${label}: öğrenme hedefi (learningObjective) yok`);
+    };
+    for (const card of pack.cards) missingObjective(`kart ${card.id}`, card.learningObjective);
+    for (const cs of pack.cases) {
+      cs.decisions.forEach((d) => missingObjective(`vaka ${cs.id}, karar ${d.id}`, d.learningObjective));
+      if (cs.followUp) missingObjective(`geri dönüş (${cs.id})`, cs.followUp.decision.learningObjective);
+    }
+    // Taslakta da erken uyarı: onayda bu bir HATA olur (unsuitableSupportProblems).
+    const warnUnsuitable = (label: string, decisions: CaseDecision[]): void => {
+      const cm = claimsMapOf(pack.claims);
+      for (const d of decisions) {
+        if (!d.options.some((o) => o.rating === 'uygunDegil')) continue;
+        const linked = (d.claimIds ?? []).map((id) => cm.get(id)).filter((c): c is Claim => c !== undefined);
+        if (!linked.some(supportsUnsuitableRating)) {
+          w.push(`${label}, karar ${d.id}: "uygunDegil" seçeneğini destekleyen yerleşik kesinlikte kılavuz/etiket iddiası yok`);
+        }
+      }
+    };
+    for (const cs of pack.cases) {
+      warnUnsuitable(`vaka ${cs.id}`, cs.decisions);
+      if (cs.followUp) warnUnsuitable(`geri dönüş (${cs.id})`, [cs.followUp.decision]);
     }
     for (const card of pack.cards) {
       if (ABSOLUTE.test(card.explanation ?? '')) {
