@@ -21,7 +21,16 @@ export interface PilotReadiness {
   warnings: string[];
 }
 
-export function pilotReadiness(pack: ContentPack): PilotReadiness {
+export interface PilotOptions {
+  /** Doz iddiasında `dose.basis='uygulanmaz'` engelleyici olsun (magnezyum pilotu). Yoksa paket konusundan türetilir. */
+  strictDoseBasis?: boolean;
+}
+
+/** Magnezyum pilotu (ürün sahibi kararı, 2A-3B): tuz mu elementel mi açıkça kayıtlı olmalı. */
+export const isMagnesiumPack = (pack: ContentPack): boolean => /magnez/i.test(pack.topic);
+
+export function pilotReadiness(pack: ContentPack, options: PilotOptions = {}): PilotReadiness {
+  const strictDose = options.strictDoseBasis ?? isMagnesiumPack(pack);
   const problems: string[] = [];
   const warnings: string[] = [];
   const structural = validatePack(pack);
@@ -39,6 +48,8 @@ export function pilotReadiness(pack: ContentPack): PilotReadiness {
     if (c.kind === 'doz') {
       if (c.dose === undefined) {
         problems.push(`${l}: doz iddiasında yapılandırılmış doz (miktar, birim, popülasyon, tuz/elementel dayanak) zorunlu`);
+      } else if (c.dose.basis === 'uygulanmaz' && strictDose) {
+        problems.push(`${l}: magnezyum pilotunda doz dayanağı "uygulanmaz" olamaz; tuz mu elementel mi açıkça kaydedilmeli`);
       } else if (c.dose.basis === 'uygulanmaz') {
         warnings.push(`${l}: doz dayanağı "uygulanmaz"; tuz/elementel ayrımının gerçekten anlamsız olduğunu eczacı doğrulamalı (karar bekliyor)`);
       }

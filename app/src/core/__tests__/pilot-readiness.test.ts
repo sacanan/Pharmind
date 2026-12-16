@@ -276,6 +276,14 @@ describe('2A-3A: pilot kapısı (opt-in; schemaVersion 1 korunur)', () => {
     expect(joined(pilotReadiness(p).problems)).not.toContain('yapılandırılmış doz');
     p.claims[0].dose.basis = 'uygulanmaz';
     expect(joined(pilotReadiness(p).warnings)).toContain('"uygulanmaz"');
+    // 2A-3B: magnezyum pilotunda "uygulanmaz" engelleyicidir (yalnızca pilot kapısı)
+    expect(joined(pilotReadiness(p, { strictDoseBasis: true }).problems)).toContain('"uygulanmaz" olamaz');
+    p.topic = 'Magnezyum takviyesi';
+    expect(joined(pilotReadiness(p).problems)).toContain('"uygulanmaz" olamaz');
+    p.claims[0].dose.basis = 'elementel';
+    expect(joined(pilotReadiness(p).problems)).not.toContain('"uygulanmaz" olamaz');
+    p.claims[0].dose.basis = 'uygulanmaz';
+    p.topic = 'sentetik';
     // yapısal doz kuralları (miktar/birim/popülasyon/madde) mevcut doğrulayıcıdadır
     p.claims[0].dose = { amount: 0, unit: 'mg', population: '', basis: 'tuz' };
     expect(joined(validatePack(p))).toEqual(expect.stringContaining('doz miktarı'));

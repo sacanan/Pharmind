@@ -188,3 +188,9 @@ Güven bildirimi olmadan doğru/yanlış ve eşleştirme hatalarından `Hard/Goo
 ### Önizleme derlemesi
 
 `npm run export:lab` (bayraklı) ve `npm run export:web` (bayraksız) `scripts/export-web.mjs` üzerinden çalışır; **`--clear` her zaman verilir**. Statik çıktı tek sayfa (`web.output: single`) olduğundan `/lab` yolunu `index.html`'e düşüren bir sunucu gerekir.
+
+## Stage 2A-3B — magnezyum pilotu kararları (ürün sahibi, PR #13)
+- İlk hedef kitle: sağlıklı yetişkinlerin günlük eczane danışmanlığı. Özel gruplar (gebelik, böbrek, çocuk) için Temel'de kısa yönlendirme uyarısı; ayrıntı kapsam dışı veya isteğe bağlı Derinleş.
+- Magnezyum pilotunda doz iddiasında `dose.basis='uygulanmaz'` **engelleyici** (yalnızca `pilotReadiness`; `validatePack`/yayın kapısı değişmedi).
+- Kaynak önceliği: resmî etiket/KÜB-KT, klinik kılavuz/monograf; sistematik derleme yalnızca destek; kaynak türü doğrulama/onay yerine geçmez; Türkiye'ye uygulanabilir resmî belge ayrıca değerlendirilir.
+- Gerçek taslak paket, kaynaklar insanca doğrulanana kadar yazılmaz (`app/src/content/drafts/` boş; `registeredPacks=[]`). Merge için ayrı açık onay gerekir.
