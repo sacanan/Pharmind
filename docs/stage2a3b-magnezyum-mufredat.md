@@ -64,8 +64,8 @@ Seçenek iskeleti: (a) "Evet, doğal ürün" (b) "Hayır, asla" (c) Hangi ilaçl
 - Kapı her iddia için `certainty`+gerekçe, kaynak bağı (`sourceRefs`), doz için yapılandırılmış `dose`, her kart için `learningObjective`+`claimIds` ister. Bunlar gerçek kaynak künyesi/alıntısı olmadan **uydurulmadan** doldurulamaz.
 - Bu PR: kapı CI'da aktif (`pilot-gate-ci.test.ts`): `registeredPacks=[]`, kapı sentetik taslağı engeller, uydurma `review`/`autoCheck`/`sourceReviews` yok; `app/src/content/drafts/*.json` altına gerçek taslak konduğu an otomatik olarak tamamen `taslak`, onaysız ve kapıdan temiz olması şartı aranır.
 
-## 7. Tuz/elementel (`dose.basis: 'uygulanmaz'`) riski — öneri
-Magnezyumda "uygulanmaz" seçilirse tuz–elementel karışıklığı gizlenir. Öneri (henüz uygulanmadı): pilot kapısında magnezyum paketinde `basis: 'uygulanmaz'` **problem** olsun (şu an uyarı). Bu bir ürün kararıdır → bkz. Karar B.
+## 7. Tuz/elementel (`dose.basis: 'uygulanmaz'`)
+Ürün sahibi kararıyla (bkz. 8b) magnezyum pilot kapısında **engelleyicidir**; diğer paketlerde uyarı olarak kalır.
 
 ## 8. Ürün/teknik kararlar (A/B)
 - **Karar A — kapsam:** (A) yalnızca sağlıklı yetişkin; (B) yetişkin + böbrek/gebelik ayrı kartlar (kaynak yükü artar). *Öneri: A.*
@@ -73,6 +73,24 @@ Magnezyumda "uygulanmaz" seçilirse tuz–elementel karışıklığı gizlenir. 
 - **Karar C — taslak konumu:** (A) `app/src/content/drafts/` (yeni klasör, testle denetlenir, kayıtlı değil); (B) `content/` dışarıda. *Öneri: A.*
 - **Karar D — Derinleş geçişi (UI, sonraki PR):** kartta "Daha fazla" bağlantısı mı, ayrı sekme mi?
 - **Karar E — kaynaklar:** hangi ulusal etiket/kılavuz esas? Eczacı belirler; ikinci inceleyici olacak mı?
+
+## 8b. Ürün sahibi kararları (kayıtlı, PR #13 yorumu)
+1. **Hedef kitle:** sağlıklı yetişkinlerin günlük eczane danışmanlığı. Gebelik, kronik böbrek hastalığı, çocuk ve diğer özel gruplar için Temel'de yalnızca kısa güvenlik/yönlendirme uyarısı; ayrıntılı alt popülasyon dersleri kapsam dışı veya isteğe bağlı Derinleş'te planlanır. (Karar A = A.)
+2. **Doz güvenliği:** magnezyum pilotunda doz veriliyorsa tuz/elementel dayanak yapılandırılmış kayıtlı olmalı; `dose.basis='uygulanmaz'` magnezyum doz iddiasında **engelleyici**. Yalnızca `pilotReadiness`'e uygulandı (`validatePack`, onay ve yayın kapısı değişmedi); paket konusunda (`topic`) "magnez" geçerse veya `strictDoseBasis: true` verilirse devreye girer. Sentetik pozitif/negatif test `pilot-readiness.test.ts` içinde. (Karar B = B.)
+3. **Kaynak önceliği:** resmî ürün bilgisi/etiket/KÜB-KT ve güvenilir klinik kılavuz/monograf; sistematik derleme yalnızca destekleyici. Kaynak türü tek başına doğruluk/onay sayılmaz. Türkiye'ye yönelik kullanım iddialarında Türkiye'ye uygulanabilir resmî belge ayrıca seçilir.
+
+## 8c. Kaynak bibliyografyası — durum: **erişilmedi, doğrulanmadı**
+Bu çalışma ortamında kaynak metinlerine erişip içeriklerini doğrulamadım; bu yüzden künye, URL, alıntı, doz veya etkileşim bilgisi **yazılmadı**. Aşağıdakiler yalnızca eczacının seçeceği aday yayıncı/belge **türleridir**; mevcudiyetleri ve içerikleri doğrulanmamıştır.
+
+| # | Aday belge türü | Aday yayıncı (doğrulanmadı) | Erişim | Doğrulama |
+|---|---|---|---|---|
+| 1 | Türkiye'de ruhsatlı/bildirimli magnezyum ürünü etiketi veya KÜB-KT | TİTCK / ürün sahibi | erişilmedi | yok |
+| 2 | Güvenilir monograf / bilgi sayfası | ulusal sağlık kurumu veya monograf yayıncısı | erişilmedi | yok |
+| 3 | Etkileşim için etiket/kılavuz düzeyinde kaynak | KÜB-KT veya etkileşim monografı | erişilmedi | yok |
+| 4 | Takviye etiketi/sağlık beyanı mevzuatı (Türkiye) | ilgili bakanlık | erişilmedi | yok |
+| 5 | Destekleyici sistematik derleme (gerekirse) | — | erişilmedi | yok |
+
+Taslak paket yazılması için: eczacı bu satırlar için gerçek künye (başlık, yayıncı, yıl, URL, erişim tarihi) sağlar ve metni inceler.
 
 ## 9. Sıradaki adım
 Eczacı kaynak künyelerini (tür, başlık, yayıncı, yıl, URL, erişim tarihi) ve Karar A–E'yi sağlar → ayrı PR'da taslak paket (`taslak`, `review` yok) pilot kapısıyla birlikte yazılır → eczacı incelemesi ve release-lock yalnızca insan eliyle.

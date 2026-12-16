@@ -49,6 +49,6 @@ describe('2A-3B: pilot kapısı CI koruması', () => {
     expect([...pack.cards, ...pack.cases].every((i) => i.status === 'taslak')).toBe(true);
     expect(pack.claims.every((c) => c.review === undefined && c.autoCheck !== 'kaynak-eslesti')).toBe(true);
     expect(pack.sourceReviews ?? []).toEqual([]);
-    expect(pilotReadiness(pack).problems).toEqual([]);
+    expect(pilotReadiness(pack, { strictDoseBasis: true }).problems).toEqual([]);
   });
 });
