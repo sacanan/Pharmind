@@ -360,3 +360,9 @@ Belki yarın ekipten biriyle sırayla mola verirsiniz. İkiniz de çayınızı s
 **Kısa not** • Yeni ekip arkadaşın teslimat takibini üstlense haftada kaç saat kazanırsın? Bir ay boyunca bu zamanı neye ayıracağını ve sonucunu nasıl gözleyeceğini yaz. Danışmanlık süresi, miat kayıpları, tahsilatlar, tedarikçi iskontoları ve dinlenme ayrı ayrı ele alınabilir.
 
 **Derinleş** • Aylık toplam ek işveren maliyeti, katkı payı oranı, açık gün sayısı ve ortalama sepet kullanıcı tarafından değiştirilebilir. Maliyet kalemlerini iki kez sayma. Yalnız ek satışla maliyeti karşılayan temsili senaryoda 100.000 TL / %20 = 500.000 TL ek aylık satış. 26 günde 250 TL ortalama sepetle ayda 2.000 ek işlem, günlük ortalama 76,9 işlem. Bunlar satış kotası veya piyasa ücreti değildir. Serideki brüt marjı katkı payı yerine kullanmak için başka değişken gider olmadığı varsayılır. Tahsilatın hızlanmasıyla oluşan nakit etkisini ek kâr gibi toplama. Ekip yükü ve hizmet kalitesini ayrıca değerlendir.
+
+## Eczane Yönetimi • Önümüzdeki dört ay
+
+[Seri referansı](https://www.instagram.com/p/Ddeowa2CDI7/) • Eczacının Hesap Makinesi için puansız nakit akışı tahmini fikri. Örnek eczane dört ay da kârlı olmasına rağmen tahmini ay sonu nakdi sırasıyla 240.000, 160.000, −90.000 ve 120.000 TL. Üçüncü aydaki açığı ilk aydan görünür kıl.
+
+Açılış bakiyesine beklenen tahsilatları ekle, ödemeleri çıkar ve kapanışı sonraki aya devret. Kampanyalı alım, 60 günlük vade ve yeni personel maliyetini ayrı ayrı değiştirerek ilk açık tarihini ve ihtiyaç tutarını başlangıç planıyla karşılaştır. Ay içi açık için tarih bazlı hareketler gerekir. Geçmiş gerçekleşmeleri ileriye dönük tahminden ayır. Taslak fikir, uygulamaya eklenmedi.
