@@ -1,6 +1,6 @@
 # Magnezyum — pratik ürün seçimi yönü (2A-3E, TASLAK)
 
-> **DURUM: HENÜZ BİLİMSEL ONAYLANMADI.** Bu belge bir taslaktır; hiçbir kart onaylanmadı. `review`, `sourceReviews`, `autoCheck='kaynak-eslesti'`, `status='onaylı'` yoktur. Kartlar **uygulama JSON'una eklenmedi** (kaynaklar doğrulanamadığı için); yalnızca bu belgede örnek soru taslağı olarak duruyor. `registeredPacks=[]`, `release-lock.json`, UI/Progress/workflows değişmedi.
+> **DURUM: HENÜZ BİLİMSEL ONAYLANMADI.** Bu belge bir taslaktır; hiçbir kart onaylanmadı. `review`, `sourceReviews`, `autoCheck='kaynak-eslesti'`, `status='onaylı'` yoktur. Kartlar **uygulama JSON'una eklenmedi** (eczacı incelemesi bekleniyor); yalnızca bu belgede örnek soru taslağı olarak duruyor. `registeredPacks=[]`, `release-lock.json`, UI/Progress/workflows değişmedi.
 
 ## 0. Öncelik değişimi (ürün sahibi kararı)
 
@@ -35,19 +35,9 @@ Kartlarda bir iddianın yanında şu etiketlerden biri görünebilir. Etiket, Cl
 | **Kanıt sınırlı** | Tek/küçük çalışma, alt grup, ara ölçüt veya kaynak okunamadı | Klinik öneri adayı olabilir; abartılmaz |
 | **Kanıt belirsiz** | Pazarlama dili, mekanizma varsayımı, kaynak yok | Klinik öneri değil, yalnızca **ticari teşvik/pazarlama iddiası** olarak anılır |
 
-## 1. Kaynak erişim durumu (dürüst kayıt)
+## 1. Kaynak kontrolü
 
-Bu turda Claude aşağıdaki adreslere erişmeyi denedi:
-
-| Kaynak | Sonuç |
-|---|---|
-| NIH ODS Magnesium Health Professional | HTTP 403 — **okunamadı** |
-| PubMed 30562392 (2018 Mg+B6 RCT) | Tarayıcı doğrulama ekranı — **özet okunamadı** |
-| PubMed 40918053 (2025 bisglisinat uyku RCT) | Tarayıcı doğrulama ekranı — **özet okunamadı** |
-| EFSA 2023 B6 üst sınır görüşü | HTTP 403 — **okunamadı** |
-| Tandfonline 2026 uyku derlemesi | Denenmedi (aynı tür erişim engeli beklenir) |
-
-Bu yüzden aşağıdaki tüm içerik, ürün sahibinin ilettiği ve ChatGPT taramasına dayanan **özetlerdir**; Claude bunları okumadı, alıntı yapmadı, künye (yazar, dergi, örneklem, sonuç sayıları) **uydurmadı**. Aşağıda "[doğrulanmadı]" olan her hücre eczacı/insan okumasını bekler. Sayısal veri (örn. B6 12 mg/gün) yalnızca ürün sahibinin notundan aktarılmıştır.
+İlk taslaktaki erişim sorunlarından sonra aşağıdaki açık kaynak ve özetler yeniden incelendi. Bölüm 4 iddia sınırlarını gösterir. Tam metinlerin tamamı kontrol edilmedi. Eczacı onayı ve Türkiye ürün doğrulaması bekleniyor.
 
 ## 2. Pratik konu haritası (9 konu) ve eski kartların durumu
 
@@ -70,99 +60,77 @@ Bu yüzden aşağıdaki tüm içerik, ürün sahibinin ilettiği ve ChatGPT tara
 - **D1** (editoryal ilke, mgt-c-005): ya çıkarılsın ya yeni yönle uyumlu yeniden yazılsın.
 - Hiçbiri silinmedi.
 
-## 3. Dört örnek oyun kartı taslağı (hepsi TASLAK, ürünler "temsili")
+## 3. İlk dört kart • TASLAK
 
-> **TEMSİLİ SENARYO — gerçek marka/ürün değildir.** "TEMSİLİ ETİKET" ibaresi uygulamada belirgin gösterilmeli. Kartlara doz/mg sayısı konmamıştır; etiket sayıları gerektiğinde eczacı tarafından temsili girilecektir. Hiçbir kart bilimsel onaylanmadı. Her kart tezgâh kararıyla biter ve karar haritasını izler. Etiketler: *kanıt sınırlı / belirsiz* = bilimsel onay değil.
+Tüm etiketler ve fiyatlar temsilidir. Miktarlar hesap alıştırmasıdır. Her sorudan sonra kısa yanıt açılır. Derinleş isteğe bağlıdır.
 
-### K1 — "Sitrat mı bisglisinat mı?" etiket karşılaştırması (klasik A/B/C)
+### K1 — Bisglisinat iki kat pahalı. Daha mı iyi?
 
-**TEMSİLİ ETİKET:** Ürün X "Magnezyum bisglisinat", Ürün Y "Magnezyum sitrat". İkisinde de *tuz miktarı* ve *elementel magnezyum* satırı var (sayılar sonradan girilecek). X, Y'den belirgin pahalı.
+Günlük porsiyonda A sitrattan 150 mg, B bisglisinattan 150 mg elementel magnezyum sağlıyor. Danışan A’yı rahat kullanıyor. Satıcı sitrat ve oksidi karşılaştıran bir emilim çalışması gösteriyor. Ne yaparsın?
 
-**Soru:** Danışan "Pahalı olan bisglisinat daha mı iyi?" diyor. Önce hangi etiket alanına bakıp karar verirsin?
+A) B’ye geçerim · B) İki formun her açıdan aynı olduğunu söylerim · C) Kullanım amacını sorar, bu çalışmaya dayanarak değişiklik önermem
 
-- A) Form adına; bisglisinat pahalıysa daha iyidir
-- **B (önerilen)** **Elementel magnezyum** satırına ve ne için kullanılacağına; formlar arası biyoyararlanım farkı olabilir ama klinik üstünlük anlamına gelmez, fiyat kanıt değildir
-- C) Tablet/kapsül büyüklüğüne
+**Öğren (C)** Çalışmada oksitle yapılan kıyas, bisglisinatın sitrata üstün olduğunu göstermez.
 
-**Tezgâh kararı:** Elementel miktar ve beklenen amaç benzerse, "pahalı = daha iyi" gerekçesiyle yüksek fiyatlı ürünü **önermem**; fiyat farkını gerekçesiz satış argümanı yapmam. Tolerabilite veya tercih varsa bunu açıkça söylerim.
-**Hastaya 1–2 cümle:** "Etiketteki gerçek magnezyum miktarına bakıyoruz; form adı ve fiyat tek başına daha iyi sonuç anlamına gelmiyor. İhtiyacınıza ve tahammülünüze göre seçelim."
-**Kanıt etiketi:** biyoyararlanım farkı = *sınırlı* (ara ölçüt); klinik üstünlük = *belirsiz*; "pahalı olan iyi" = *dayanaksız*.
-**Dayanak:** NIH ODS [okunamadı, doğrulanmadı]. **Eksik:** tuz→elementel dönüşüm ve ürüne özgü bilgi için resmî etiket/KÜB.
+**Tezgahta kullan** “İkisi de aynı miktarda magnezyum sağlıyor. Şu anki üründe değiştirmek istediğiniz bir şey var mı?”
 
-### K2 — "Kramp için magnezyum + B6 mı?" (kombinasyon: gereksiz olabilir)
+**Derinleş** İdrarla magnezyum atılımı bir ara ölçüttür. Danışanın şikâyetinin ne kadar azaldığını göstermez. [3]
 
-**TEMSİLİ ETİKET:** Ürün A yalnızca magnezyum; Ürün B magnezyum + B6 ve daha pahalı. Danışan "kramp için B6'lı olan daha mı etkili?" diye soruyor. (Danışanın başka takviye kullanıp kullanmadığı bilinmiyor.)
+### K2 — Gece krampları için B6’lı kutuya geçeyim mi?
 
-**Soru:** En savunulabilir tezgâh kararı hangisi?
+68 yaşında, belirlenmiş bir magnezyum eksikliği olmayan danışan, nedeni saptanmamış gece bacak krampları için B6’lı ürüne geçmek istiyor. Reklamda stres çalışması var.
 
-- A) Mg+B6 sinerji yapar, kanıtlanmıştır; B'yi öner
-- **B (önerilen)** Eldeki bilgiye göre B6'nın magnezyuma **ek fayda sağladığı yeterince gösterilmemiştir** [doğrulanmadı]; kombinasyon bu hedef için gerekli görünmüyor. Tek bileşen (veya gerçekten gerekip gerekmediği) değerlendirilir, B6'lı ürün **önerilmez**
-- C) B6 magnezyum emilimini garanti artırır, ikisi birlikte alınmalı
+A) Krampların seyrini ve mevcut ürünün faydasını sorarım · B) Stres sonucuna dayanarak B6 eklerim · C) Sadece daha yüksek miktarlı kutuya geçerim
 
-**Tezgâh kararı:** Ek fayda kanıtı yoksa kombinasyona **yönlendirmem**; B6 zaten başka üründe varsa toplam B6 maruziyetini sorarım. Kramp şikâyetinin kendisi için magnezyumun yararı da kanıtlanmış varsayılmaz [bu hedef için kaynak okunamadı].
-**Hastaya 1–2 cümle:** "B6 eklenmesinin ek bir yarar sağladığı konusunda sağlam bir dayanak görmüyorum; gereksiz yere daha fazla ürün almanıza gerek olmayabilir."
-**Kanıt etiketi:** Mg+B6 > Mg = *belirsiz* (tek RCT genel grupta üstünlük bulmamış, ağır stres alt grubunda olası yarar bildirilmiş [doğrulanmadı]; bu alt grup *hipotez üretir*); "sinerji kanıtlandı" = *dayanaksız*.
-**Güvenlik notu (kısa):** B6 için başka takviyelerle toplam günlük maruziyet sorgulanır. AB risk değerlendirmesinde yetişkin için 12 mg/gün üst sınır bildirilmiştir [ürün sahibi notu, EFSA okunamadı; tek ürün sınırı olarak uyarlanmaz; TR mevzuatı ayrı].
-**Dayanak:** PubMed 30562392; EFSA 2023 [ikisi de okunamadı]. **Eksik:** kramp sonlanımı için kaynak, alt grup sayıları, TR etiketi.
+**Öğren (A)** İleri yaştaki bu grupta magnezyumun kramp sıklığını anlamlı ölçüde azaltması beklenmiyor. Stres çalışması kramp için B6 eklemeyi gerekçelendirmiyor. [4, 5]
 
-### K3 — "Gündüz–gece paketine fazladan ödemek mantıklı mı?" (farklı format: etiket çözümleme, ürün başı karar)
+**Tezgahta kullan** “Son haftalarda kaç gece kramp oldu? Başladığınızdan beri değişmediyse sadece B6 eklendiği için daha pahalı kutuya geçmenizi önermem.”
 
-**TEMSİLİ ETİKET (hipotetik iki ürün + paket):** "Gündüz" ve "Gece" ürünlerinin bileşen listeleri yan yana (farklı Mg tuzu, B6, D vitamini, melatonin gibi bileşenler; miktarlar sonradan girilecek). Paket fiyatı iki ürünün ayrı ayrı toplamından yüksek.
+**Derinleş** Derlemeyi gebelik veya spor kramplarına genelleme. Stres çalışmasında genel grupta kombinasyon üstünlüğü gösterilmedi. Şiddetli stres alt grubunun sonucu da krampları yanıtlamaz.
 
-**Görev:** Satırları tek tek eşleştir. Gündüz–gece farkını hangi bileşen taşıyor ve paket gerekçesi nedir?
+### K3 — Gündüz ve gece kutularını birlikte almak avantajlı mı?
 
-- A) Mg tuzu: gündüz formu enerji, gece formu uyku verir; paketi öner
-- **B (önerilen)** Farkın çoğu **eşlik eden bileşenlerden** (örn. melatonin) ve pazarlamadan gelir; Mg tuzunun gündüz/gece etkisini ayıran güçlü kanıt eldeki özetlerde yok [doğrulanmadı]. Danışanın asıl ihtiyacına göre tek ürün/tek bileşen değerlendirilir; **paketi fazladan ödeme gerekçesiyle önermem**
-- C) İki ürün aynıdır, hiçbir fark yoktur
+Gündüz ürününde malat ve B6, gece ürününde bisglisinat var. Aynı iki kutu ayrı ayrı 320 ve 380 TL, ikili paket 760 TL. Porsiyon sayıları aynı. Danışan yalnızca gece ürünüyle ilgileniyor.
 
-**Tezgâh kararı:** Etiketi bileşen bileşen okurum; zamanlama iddiasını hangi bileşenin taşıdığını bulurum. Paket yalnızca danışanın gerçekten ihtiyaç duyduğu bileşenleri içeriyorsa ve toplam maruziyet (özellikle B6, D) uygunsa aday olur; aksi hâlde **önermem**.
-**Hastaya 1–2 cümle:** "İki ürünün farkı büyük ölçüde içindeki ek bileşenlerden geliyor; sadece gündüz-gece adı yüzünden iki ürün almanız gerekmeyebilir."
-**Kanıt etiketi:** "gündüz Mg=enerji, gece Mg=uyku" = *belirsiz* (pazarlama; 2026 derleme herhangi bir form için tutarlı üstünlük kuramamış [doğrulanmadı]); melatonin gibi tek tek bileşenlerin kanıtı ayrı değerlendirilir ve burada **değerlendirilmedi**.
-**Eksik:** gerçek TR ürün etiketi (hipotetik etiket yerine); bileşen bazlı kaynaklar.
+A) İkili paketi öneririm · B) Gece ürününe neden ihtiyaç duyduğunu sorar, paketin fiyat farkını açıklarım · C) Sabah malatın enerji vereceğini garanti ederim
 
-### K4 — "Aynı B6 üç ayrı üründe" ve emilim/kanıt kıyası (mini vaka)
+**Öğren (B)** İki kutu ayrı alındığında bile 60 TL daha ucuz. Paketin adı, iki ürüne de ihtiyaç olduğunu göstermiyor.
 
-**Mini vaka (TEMSİLİ):** Danışan; multivitamin, Mg+B6 ve "enerji" takviyesi alıyor. Üçünün etiketinde de B6 var (miktarlar sonradan girilecek). Satış broşürü "yeni form daha iyi emilir" diyor ve dördüncü bir ürün öneriyor.
+**Tezgahta kullan** “Sadece gece ürününü düşünüyorsanız diğer kutuyu eklemek için bir nedenimiz var mı? İkisini isteseniz bile ayrı almak 60 TL daha uygun.”
 
-**Soru:** İlk tezgâh kararın nedir?
+**Derinleş** Uyku sorunu bildiren yetişkinlerde bisglisinatın plaseboya göre küçük bir etkisi görüldü. Çalışma bu paketi, malatla üstünlük kıyasını veya sabah ve akşam arasındaki farkı sınamadı. [6]
 
-- A) Daha iyi emilimli yeni ürünü ekle; emilim iyiyse klinik yarar da iyidir
-- **B (önerilen)** Üç etiketteki B6'yı **topla** (toplam maruziyet), yeni ürünü eklemeden önce gereksiz çakışmayı sadeleştir; "daha iyi emilim" bir ara ölçüttür, klinik yarar kanıtı değildir
-- C) Biyoyararlanım ürün seçimiyle ilgisizdir
+### K4 — Üç kutuda ne kadar B6 var?
 
-**Tezgâh kararı:** Toplam B6 maruziyeti kaynağı doğrulanmış sınırla kıyaslanana dek dördüncü ürünü **önermem**; mevcut ürünlerden birini bırakmayı veya birleştirmeyi tartışırım. Eşik değerini kartta ben üretmem; eczacı kaynaktan girer.
-**Hastaya 1–2 cümle:** "Üç üründe de aynı vitamin var; hepsini birlikte almak gereğinden fazla olabilir, önce bunu sadeleştirelim."
-**Kanıt etiketi:** "daha iyi emilim = daha iyi sonuç" = *belirsiz*; B6 toplam üst sınır kavramı = *sınırlı/doğrulanmadı* (EFSA okunamadı); bisglisinat uyku çalışması mütevazı etki, diğer formlarla doğrudan kıyas yok [doğrulanmadı].
-**Dayanak:** NIH ODS; PubMed 40918053; EFSA 2023 [hiçbiri okunamadı]. **Eksik:** emilimi etkileyen eşlik eden ilaç/ürünler için kaynak; TR mevzuatı.
+Yetişkin danışanın kullandığı günlük porsiyonlarda multivitaminden 4 mg, magnezyum ürününden 5 mg, B kompleksinden 4 mg B6 geliyor. Bir kutu daha istiyor. İlk karar?
 
-### Dört karttaki "önermem" çıktısı
+A) Sadece en yüksek miktarı sayarım · B) Sabah ve akşamı ayrı hesaplarım · C) Üçünü toplar, yeni ürün eklemeden mevcut kullanımı gözden geçiririm
 
-K1, K2, K3 ve K4'ün hepsi bir "önermem" sonucu içerir; K2 doğrudan "kombinasyon gereksiz / ek fayda kanıtı yetersiz, tek bileşeni veya hiç takviyeyi değerlendir" yönündedir. Bu, kanıtsız mutlak klinik iddia değil, **kanıt eksikliğine dayalı temkin**dir; eksiklik kaynaklar okunana dek doğrulanmış sayılmaz.
+**Öğren (C)** Takviyelerden 13 mg/gün geliyor. Gıdalar hesaba katılmadan bile EFSA’nın yetişkinler için günlük üst alım düzeyi olan 12 mg aşılmış. [7]
 
-## 4. Kanıt güç tablosu
+**Tezgahta kullan** “Üç kutuda da B6 var. Yeni bir ürün eklemeden önce hangilerini ne zamandır kullandığınıza bakalım.”
 
-| Alan | Eldeki bilgi (özet, doğrulanmadı) | Çalışma düzeyi | Sınır / eksik | Kaynak |
-|---|---|---|---|---|
-| Çözünürlük/biyoyararlanım | Sitrat, aspartat, laktat, klorür oksit/sülfata göre daha iyi biyoyararlanım gösterebilir | Derleme/fact sheet düzeyi | Klinik üstünlük anlamına gelmez | NIH ODS (403, okunamadı) |
-| Klinik kullanım yararı (uyku) | Bisglisinat: mütevazı etki; formlar arası doğrudan kıyas yok. Derleme: tutarlı form üstünlüğü yok | RCT + sistematik derleme | Örneklem ve tasarım doğrulanmadı | PubMed 40918053; Tandfonline 2026 |
-| Mg+B6 sinerji | Genel grupta Mg+B6 > Mg kanıtlanmadı; ağır stres alt grubunda olası yarar | Tek RCT | Alt grup analizi; sinerji iddiası kanıtlanmış sayılamaz | PubMed 30562392 (okunamadı) |
-| Sahte sinerji iddiaları | "Sinerji kanıtlandı", "B6 emilimi garanti artırır" otomatik doğru sayılmaz | — | Pazarlama dili | — |
-| B6 güvenliği | Yetişkin toplam günlük üst sınır 12 mg/gün (AB risk değerlendirmesi, ürün sahibi notu) | Resmî risk değerlendirmesi | Tek ürün sınırı değil; TR mevzuatı ayrı; çoklu takviye çakışması | EFSA 2023 (403, okunamadı) |
-| Treonat/malat/taurat pazarlama iddiaları | "Beyne gider", "enerji verir" doğrulanmış gerçek olarak yazılmaz | Kanıt bulunamadı/taranmadı | Kaynak taraması yok | — |
-| Markalı ürün | Etiket/KÜB-KT ile ürüne özgü doğrulama gerekir | — | Gerçek TR ürün etiketi yok; kartlarda temsili etiket | Resmî TR etiket/KÜB |
+**Derinleş** Üst düzey uzun süreli toplam alım içindir. Bir günlük aşım zehirlenme tanısı koydurmaz. Bu sayı Türkiye’deki ürün başına yasal sınır olarak kullanılmaz. Uyuşma, yanma veya karıncalanma varsa K9 güvenlik uyarısını göster. [2, 7]
 
-## 5. Yayın öncesi engeller
+## 4. Kaynak ve karar sınırları
 
-1. Yukarıdaki beş kaynağın insan eliyle okunması; künye ve konum doğrulaması.
-2. Gerçek TR ürün etiketleri (KÜB/KT) ve Türkiye mevzuatı.
-3. Eczacı `sourceReviews` ve `review` kayıtları; `certainty` kararları.
-4. Kartların JSON'a alınması, ancak kaynaklar doğrulanınca.
+| Kart | Kaynak | Kontrol edilen nokta |
+|---|---|---|
+| K1 | [3 • Walker ve ark.](https://pubmed.ncbi.nlm.nih.gov/14596323/) | Biyoyararlanım ve idrar ölçümü. Klinik üstünlük çıkarılmadı. |
+| K2 | [4 • Cochrane](https://www.cochrane.org/evidence/CD009402_magnesium-muscle-cramps) | İleri yaşta nedeni bilinmeyen kramplar. B6 ek faydası bu derlemeden çıkarılamaz. |
+| K2 | [5 • Pouteau ve ark.](https://pmc.ncbi.nlm.nih.gov/articles/PMC6298677/) | Stres sonucu. Kramp ve emilim iddialarını desteklemez. |
+| K3 | [6 • Uyku çalışması](https://pubmed.ncbi.nlm.nih.gov/40918053/) | Plasebo karşılaştırması, küçük etki. Gündüz–gece paketine genellenmedi. |
+| K4 | [7 • NIH ODS, Health Risks from Excessive Vitamin B6](https://ods.od.nih.gov/factsheets/VitaminB6-HealthProfessional/) | EFSA 2023 üst düzeyi NIH özetinden kontrol edildi. [Asıl görüş](https://pubmed.ncbi.nlm.nih.gov/37207271/) eczacı incelemesini bekliyor. |
+| K5, K6, K9 | Bölüm 7, kaynak 1 ve 2 | Etiket, doksisiklin ve çoklu takviye uyarısı. |
+| K7, K8 | Örnek tanıtım ve aritmetik | K7 için üç forma özgü klinik üstünlük değerlendirilmedi. K8 günlük maliyetleri 15 ve 10 TL. |
 
-## 6. Sizden beklenen sonraki 2-3 karar
+## 5. Yayın öncesi
 
-1. Bu 9 konu haritası ve K1–K4 yönü uygun mu? Hangi kartlar değişsin/çıksın?
-2. Eski T1/T2/T3/D1 için öneri: güvenlik istisnası / dönüştür / beklet / çıkar?
-3. Beş kaynağı sizin mi okuyacağınız, yoksa kaynak PDF/metinlerini ayrıca mı ileteceğiniz (Claude erişemiyor).
+Eczacı kaynakları ve hedef grupları kontrol eder. Gerçek ürün kullanılacaksa güncel Türkiye etiketi ve ilgili talimat ayrıca doğrulanır. Bilimsel inceleme kayıtları ve onay süreci tamamlanmadan yayın yapılmaz.
+
+## 6. Pilot için editoryal öneri
+
+İlk oturumda K5, K1, K8, K3 ve K2 sırasını dene. İkinci oturumda K4, K9, K6 ve K7 ile devam et. Bu sıralama uygulamaya işlenmedi.
 
 ## 7. Ek saha kartları K5–K9 (taslak)
 
