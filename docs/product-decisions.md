@@ -194,3 +194,13 @@ Güven bildirimi olmadan doğru/yanlış ve eşleştirme hatalarından `Hard/Goo
 - Magnezyum pilotunda doz iddiasında `dose.basis='uygulanmaz'` **engelleyici** (yalnızca `pilotReadiness`; `validatePack`/yayın kapısı değişmedi).
 - Kaynak önceliği: resmî etiket/KÜB-KT, klinik kılavuz/monograf; sistematik derleme yalnızca destek; kaynak türü doğrulama/onay yerine geçmez; Türkiye'ye uygulanabilir resmî belge ayrıca değerlendirilir.
 - Gerçek taslak paket, kaynaklar insanca doğrulanana kadar yazılmaz (`app/src/content/drafts/` boş; `registeredPacks=[]`). Merge için ayrı açık onay gerekir.
+
+## Stage 2A-3E — ürün ilkeleri: saha kararı ve etik danışmanlık (ürün sahibi, PR #15)
+- Pharmind, eczacının gerçek saha kararlarını ve bilimsel/etik ürün danışmanlığını (gerektiğinde satış konuşmasını) destekleyen bir öğrenme aracıdır; yalnızca "hekime danış" diyen genel güvenlik sorularından ibaret değildir. Tehlike işaretleri için kısa güvenlik istisnası korunur.
+- Her kart, eczacının o gün tezgâhta vereceği bir kararla biter (hangi ürün/tek bileşen/kombinasyon, hangi etiket alanı, hangi iddiaya temkin, hangi durumda **önermemek**).
+- Kanıt yokken sinerji veya üstünlük icat edilmez. Kombinasyon yalnızca ilgili popülasyon, sonlanım ve dozda dayanak varsa öneri adayıdır; mekanizma veya üretici tanıtımı tek başına kanıt değildir.
+- Ticari danışmanlık etik, hasta yararı ve kanıta dayalıdır. Yasak: gereksiz çapraz satış, abartılı sonuç, korku ile satış, "pahalı olan iyidir", gereksiz kombinasyon. "Önermem" öğrenme çıktısı değerlidir. Satışa ticari teşvik ile klinik öneri ayrı gösterilir.
+- Karar haritası: ihtiyaç → ürün içeriği/form → elementel miktar ve toplam maruziyet → klinik kanıt → risk/etkileşim → öner/alternatif/önerme → hastaya 1–2 cümle.
+- Temel kısa, Derinleş isteğe bağlı. `kanıt güçlü / sınırlı / belirsiz` etiketi **bilimsel onay değildir**.
+- Gerçek TR ürün adı/içeriği doğrulanmadan kullanılmaz; önce temsili senaryo. Okunamayan kaynak "okudum" diye yazılmaz.
+- Ayrıntı ve örnek kartlar: `docs/stage2a3e-practical-product-selection.md`. Tüm içerik `taslak`; `registeredPacks=[]`, release-lock ve onay kayıtları değişmez.

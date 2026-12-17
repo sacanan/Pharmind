@@ -8,6 +8,33 @@
 - Yeni yön: dersler eczacının **ürün seçimini, form karşılaştırmasını, etiket okumayı, kombinasyon ve gündüz/gece ürün analizini** öğretir. "Hekime danış" varsayılan cevap olmaz; yalnızca gerçek tehlike işaretlerinde kısa bir güvenlik istisnası olarak kalır.
 - `docs/stage2a3d-four-card-review.md` ve içindeki T1/T2/T3/D1 taslakları **silinmedi ve durumu değişmedi** (karar bekliyor, onaylanmadı). Öneri için bkz. bölüm 2.
 
+## 0b. Kalıcı ürün ilkeleri (ürün sahibi, PR #15)
+
+Bu ilkeler `docs/product-decisions.md` içinde de kayıtlıdır. Bilimsel onay değil, ürün yönüdür.
+
+1. Pharmind, eczacının **gerçek saha kararlarını** ve **bilimsel/etik ürün danışmanlığını** (gerektiğinde satış konuşmasını) destekler; yalnızca "hekime danış" diyen genel güvenlik sorularından ibaret olmaz.
+2. Her kart, eczacının **o gün tezgâhta vereceği bir kararla** biter: hangi ihtiyaca hangi ürün/tek bileşen/kombinasyon uygun olabilir, hangi etiket alanı karşılaştırılır, hangi iddiaya temkinli yaklaşılır, hangi durumda ürün **önerilmez**.
+3. **Kanıt yokken sinerji veya üstünlük icat edilmez.** Kombinasyon yalnızca ilgili hedef popülasyonda/sonlanımda ve dozlarda dayanak varsa öneri adayıdır. Biyokimyasal mekanizma veya üretici tanıtımı tek başına kanıt sayılmaz.
+4. Ticari danışmanlık **etik, hasta yararı ve kanıta dayalı** olur. Yasak: gereksiz çapraz satış, abartılı sonuç, korku ile satış, "pahalı olan iyidir", gerekmediği hâlde kombinasyona yönlendirme. "Bu kombinasyonu önermem" değerli bir öğrenme çıktısıdır.
+5. Bir ürünün **satışına ticari teşvik** ile **klinik öneri** ayrı düşünülür; kartta ikisi birbirine karıştırılmaz.
+6. Temel kısa, Derinleş isteğe bağlıdır. Pazarlama iddiası ile klinik kanıt ayrımı tek bakışta görünür.
+7. Gerçek TR ürün adı/içeriği doğrulanmadan kullanılmaz; önce **temsili senaryo**. Okunamayan kaynak "okudum" diye yazılmaz; yeni tıbbi iddia uydurulmaz.
+8. Tüm kartlar `taslak`tır; `registeredPacks=[]`, release-lock ve onay kayıtları değişmez.
+
+### Karar haritası (her kartın iskeleti)
+
+`ihtiyaç → ürün içeriği/form → elementel miktar ve toplam maruziyet → beklenen faydanın klinik kanıtı → risk/etkileşim → öner / alternatif öner / önerme → hastaya 1–2 cümle açıklama`
+
+### Kanıt etiketi (bilimsel onay DEĞİLDİR)
+
+Kartlarda bir iddianın yanında şu etiketlerden biri görünebilir. Etiket, Claude'un okuyabildiği kaynağa değil, ürün sahibinin ilettiği (doğrulanmamış) özetlere dayanır; eczacı kaynağı okuyana kadar **geçicidir**.
+
+| Etiket | Anlamı | Satış/klinik ayrımı |
+|---|---|---|
+| **Kanıt güçlü** | Bu belgede hiçbir iddiaya verilmedi | — |
+| **Kanıt sınırlı** | Tek/küçük çalışma, alt grup, ara ölçüt veya kaynak okunamadı | Klinik öneri adayı olabilir; abartılmaz |
+| **Kanıt belirsiz** | Pazarlama dili, mekanizma varsayımı, kaynak yok | Klinik öneri değil, yalnızca **ticari teşvik/pazarlama iddiası** olarak anılır |
+
 ## 1. Kaynak erişim durumu (dürüst kayıt)
 
 Bu turda Claude aşağıdaki adreslere erişmeyi denedi:
@@ -45,61 +72,72 @@ Bu yüzden aşağıdaki tüm içerik, ürün sahibinin ilettiği ve ChatGPT tara
 
 ## 3. Dört örnek oyun kartı taslağı (hepsi TASLAK, ürünler "temsili")
 
-> Etiketlerdeki ürünler **gerçek markalar değildir**; "TEMSİLİ ETİKET" ibaresi uygulamada belirgin gösterilmeli. Doz/mg sayıları kasıtlı olarak kartlara konmamıştır; etiket sayıları gerektiğinde eczacı tarafından temsili biçimde girilecektir.
+> **TEMSİLİ SENARYO — gerçek marka/ürün değildir.** "TEMSİLİ ETİKET" ibaresi uygulamada belirgin gösterilmeli. Kartlara doz/mg sayısı konmamıştır; etiket sayıları gerektiğinde eczacı tarafından temsili girilecektir. Hiçbir kart bilimsel onaylanmadı. Her kart tezgâh kararıyla biter ve karar haritasını izler. Etiketler: *kanıt sınırlı / belirsiz* = bilimsel onay değil.
 
-### K1 — Form/etiket karşılaştırması (klasik A/B/C)
+### K1 — "Sitrat mı bisglisinat mı?" etiket karşılaştırması (klasik A/B/C)
 
-**TEMSİLİ ETİKET:** Ürün X "Magnezyum bisglisinat", Ürün Y "Magnezyum oksit". Her ikisi etikette *tuz miktarı* ve *elementel magnezyum* satırlarıyla gösterilmiş (sayılar sonradan girilecek).
+**TEMSİLİ ETİKET:** Ürün X "Magnezyum bisglisinat", Ürün Y "Magnezyum sitrat". İkisinde de *tuz miktarı* ve *elementel magnezyum* satırı var (sayılar sonradan girilecek). X, Y'den belirgin pahalı.
 
-**Soru:** Danışan "Hangisi daha çok magnezyum içeriyor?" diye soruyor. İlk bakacağın yer neresi?
+**Soru:** Danışan "Pahalı olan bisglisinat daha mı iyi?" diyor. Önce hangi etiket alanına bakıp karar verirsin?
 
-- A) Ürün adındaki tuz formuna; bisglisinat her zaman daha güçlüdür
-- **B (önerilen)** Etiketteki **elementel magnezyum** satırına; tuz miktarı elementel miktar değildir
+- A) Form adına; bisglisinat pahalıysa daha iyidir
+- **B (önerilen)** **Elementel magnezyum** satırına ve ne için kullanılacağına; formlar arası biyoyararlanım farkı olabilir ama klinik üstünlük anlamına gelmez, fiyat kanıt değildir
 - C) Tablet/kapsül büyüklüğüne
 
-**Açıklama:** Etiketteki tuz ağırlığı ile elementel magnezyum farklı şeylerdir; karşılaştırma elementel miktar üzerinden yapılır. Form adı tek başına "daha iyi" demek değildir.
+**Tezgâh kararı:** Elementel miktar ve beklenen amaç benzerse, "pahalı = daha iyi" gerekçesiyle yüksek fiyatlı ürünü **önermem**; fiyat farkını gerekçesiz satış argümanı yapmam. Tolerabilite veya tercih varsa bunu açıkça söylerim.
+**Hastaya 1–2 cümle:** "Etiketteki gerçek magnezyum miktarına bakıyoruz; form adı ve fiyat tek başına daha iyi sonuç anlamına gelmiyor. İhtiyacınıza ve tahammülünüze göre seçelim."
+**Kanıt etiketi:** biyoyararlanım farkı = *sınırlı* (ara ölçüt); klinik üstünlük = *belirsiz*; "pahalı olan iyi" = *dayanaksız*.
+**Dayanak:** NIH ODS [okunamadı, doğrulanmadı]. **Eksik:** tuz→elementel dönüşüm ve ürüne özgü bilgi için resmî etiket/KÜB.
 
-**Dayanak:** NIH ODS (forma göre biyoyararlanım farkı olabileceği) [doğrulanmadı]. **Eksik:** NIH ODS okunmadı; tuz/elementel dönüşümü için ürün KÜB/etiketi gerekir.
+### K2 — "Kramp için magnezyum + B6 mı?" (kombinasyon: gereksiz olabilir)
 
-### K2 — Mg+B6 kombinasyonu (çoklu doğru-yanlış ifade)
+**TEMSİLİ ETİKET:** Ürün A yalnızca magnezyum; Ürün B magnezyum + B6 ve daha pahalı. Danışan "kramp için B6'lı olan daha mı etkili?" diye soruyor. (Danışanın başka takviye kullanıp kullanmadığı bilinmiyor.)
 
-**Soru:** "Mg+B6" ürünü için hangi ifade, eldeki kanıta en uygundur?
+**Soru:** En savunulabilir tezgâh kararı hangisi?
 
-- A) "Sinerji kanıtlandı, tek başına magnezyumdan üstündür"
-- **B (önerilen)** Birlikte verilme mantığı vardır; incelenen tek bir insan RCT'sinde genel grupta Mg+B6, Mg tek başına verilene anlamlı üstün bulunmamış, ağır stres alt grubunda olası yarar bildirilmiş [doğrulanmadı]; bu yüzden "kanıtlandı" denmez
-- C) "B6 magnezyum emilimini garanti artırır"
+- A) Mg+B6 sinerji yapar, kanıtlanmıştır; B'yi öner
+- **B (önerilen)** Eldeki bilgiye göre B6'nın magnezyuma **ek fayda sağladığı yeterince gösterilmemiştir** [doğrulanmadı]; kombinasyon bu hedef için gerekli görünmüyor. Tek bileşen (veya gerçekten gerekip gerekmediği) değerlendirilir, B6'lı ürün **önerilmez**
+- C) B6 magnezyum emilimini garanti artırır, ikisi birlikte alınmalı
 
-**Açıklama:** Biyolojik mantık ile kanıtlanmış hasta yararı ayrı şeylerdir. Alt grup bulgusu hipotez üretir, kesin sonuç değildir.
+**Tezgâh kararı:** Ek fayda kanıtı yoksa kombinasyona **yönlendirmem**; B6 zaten başka üründe varsa toplam B6 maruziyetini sorarım. Kramp şikâyetinin kendisi için magnezyumun yararı da kanıtlanmış varsayılmaz [bu hedef için kaynak okunamadı].
+**Hastaya 1–2 cümle:** "B6 eklenmesinin ek bir yarar sağladığı konusunda sağlam bir dayanak görmüyorum; gereksiz yere daha fazla ürün almanıza gerek olmayabilir."
+**Kanıt etiketi:** Mg+B6 > Mg = *belirsiz* (tek RCT genel grupta üstünlük bulmamış, ağır stres alt grubunda olası yarar bildirilmiş [doğrulanmadı]; bu alt grup *hipotez üretir*); "sinerji kanıtlandı" = *dayanaksız*.
+**Güvenlik notu (kısa):** B6 için başka takviyelerle toplam günlük maruziyet sorgulanır. AB risk değerlendirmesinde yetişkin için 12 mg/gün üst sınır bildirilmiştir [ürün sahibi notu, EFSA okunamadı; tek ürün sınırı olarak uyarlanmaz; TR mevzuatı ayrı].
+**Dayanak:** PubMed 30562392; EFSA 2023 [ikisi de okunamadı]. **Eksik:** kramp sonlanımı için kaynak, alt grup sayıları, TR etiketi.
 
-**Kısa güvenlik notu:** B6 için toplam günlük maruziyete bakılır (başka takviyeler dahil); AB risk değerlendirmesinde yetişkin için 12 mg/gün üst sınır bildirilmiştir [ürün sahibi notu, doğrulanmadı, tek ürün sınırı olarak uyarlanmaz].
+### K3 — "Gündüz–gece paketine fazladan ödemek mantıklı mı?" (farklı format: etiket çözümleme, ürün başı karar)
 
-**Dayanak:** PubMed 30562392 [okunamadı]; EFSA 2023 [okunamadı]. **Eksik:** alt grup sayıları, tasarım sınırları, Türkiye mevzuatı.
+**TEMSİLİ ETİKET (hipotetik iki ürün + paket):** "Gündüz" ve "Gece" ürünlerinin bileşen listeleri yan yana (farklı Mg tuzu, B6, D vitamini, melatonin gibi bileşenler; miktarlar sonradan girilecek). Paket fiyatı iki ürünün ayrı ayrı toplamından yüksek.
 
-### K3 — Gündüz/gece etiket çözümleme (farklı format: etiket tablosu çözümleme)
+**Görev:** Satırları tek tek eşleştir. Gündüz–gece farkını hangi bileşen taşıyor ve paket gerekçesi nedir?
 
-**TEMSİLİ ETİKET (hipotetik, iki ürün):** "Gündüz" formülü ve "Gece" formülü; bileşen listesi: farklı Mg tuzu, B6, D vitamini, melatonin gibi bileşenler (miktarlar sonradan girilecek).
+- A) Mg tuzu: gündüz formu enerji, gece formu uyku verir; paketi öner
+- **B (önerilen)** Farkın çoğu **eşlik eden bileşenlerden** (örn. melatonin) ve pazarlamadan gelir; Mg tuzunun gündüz/gece etkisini ayıran güçlü kanıt eldeki özetlerde yok [doğrulanmadı]. Danışanın asıl ihtiyacına göre tek ürün/tek bileşen değerlendirilir; **paketi fazladan ödeme gerekçesiyle önermem**
+- C) İki ürün aynıdır, hiçbir fark yoktur
 
-**Görev:** İki etiketi yan yana koy ve cevapla: Gündüz–gece farkını yaratan şey nedir?
+**Tezgâh kararı:** Etiketi bileşen bileşen okurum; zamanlama iddiasını hangi bileşenin taşıdığını bulurum. Paket yalnızca danışanın gerçekten ihtiyaç duyduğu bileşenleri içeriyorsa ve toplam maruziyet (özellikle B6, D) uygunsa aday olur; aksi hâlde **önermem**.
+**Hastaya 1–2 cümle:** "İki ürünün farkı büyük ölçüde içindeki ek bileşenlerden geliyor; sadece gündüz-gece adı yüzünden iki ürün almanız gerekmeyebilir."
+**Kanıt etiketi:** "gündüz Mg=enerji, gece Mg=uyku" = *belirsiz* (pazarlama; 2026 derleme herhangi bir form için tutarlı üstünlük kuramamış [doğrulanmadı]); melatonin gibi tek tek bileşenlerin kanıtı ayrı değerlendirilir ve burada **değerlendirilmedi**.
+**Eksik:** gerçek TR ürün etiketi (hipotetik etiket yerine); bileşen bazlı kaynaklar.
 
-- A) Magnezyum tuzu: gündüz formu enerji, gece formu uyku verir
-- **B (önerilen)** Fark çoğunlukla **eşlik eden bileşenlerden** (örn. melatonin) ve pazarlamadan gelir; Mg tuzunun gündüz/gece etkisini ayıran güçlü kanıt bu kaynaklarda [doğrulanmadı] gösterilmemiştir
-- C) Fark yok, ikisi aynı üründür
+### K4 — "Aynı B6 üç ayrı üründe" ve emilim/kanıt kıyası (mini vaka)
 
-**Açıklama:** Etiketi bileşen bileşen oku; zamanlama iddiasını hangi bileşenin taşıdığını bul. "Gece Mg=uyku" iddiası kanıt değil pazarlama olabilir.
+**Mini vaka (TEMSİLİ):** Danışan; multivitamin, Mg+B6 ve "enerji" takviyesi alıyor. Üçünün etiketinde de B6 var (miktarlar sonradan girilecek). Satış broşürü "yeni form daha iyi emilir" diyor ve dördüncü bir ürün öneriyor.
 
-**Dayanak:** 2026 uyku derlemesi: herhangi bir form için tutarlı üstünlük kurulamadı [doğrulanmadı]. **Eksik:** gerçek TR ürün etiketi; hipotetik etiket yerine gerçek ürün örneği henüz yok.
+**Soru:** İlk tezgâh kararın nedir?
 
-### K4 — Emilim ve kanıt kıyası (A/B/C)
-
-**Soru:** "Bu form daha iyi emiliyor" diyen bir satış broşürü var. En sağlam yorum hangisi?
-
-- A) Daha iyi emilim = daha iyi klinik yarar
-- **B (önerilen)** Daha iyi biyoyararlanım bulgusu, klinik yararın kanıtı değildir; asıl soru, "hangi sonuç, hangi çalışmada" ölçülmüş
+- A) Daha iyi emilimli yeni ürünü ekle; emilim iyiyse klinik yarar da iyidir
+- **B (önerilen)** Üç etiketteki B6'yı **topla** (toplam maruziyet), yeni ürünü eklemeden önce gereksiz çakışmayı sadeleştir; "daha iyi emilim" bir ara ölçüttür, klinik yarar kanıtı değildir
 - C) Biyoyararlanım ürün seçimiyle ilgisizdir
 
-**Açıklama:** Emilim/biyoyararlanım ara ölçüttür. Bisglisinat uyku çalışmasında etki mütevazı bildirilmiş ve diğer Mg formlarıyla doğrudan kıyas yok [doğrulanmadı].
+**Tezgâh kararı:** Toplam B6 maruziyeti kaynağı doğrulanmış sınırla kıyaslanana dek dördüncü ürünü **önermem**; mevcut ürünlerden birini bırakmayı veya birleştirmeyi tartışırım. Eşik değerini kartta ben üretmem; eczacı kaynaktan girer.
+**Hastaya 1–2 cümle:** "Üç üründe de aynı vitamin var; hepsini birlikte almak gereğinden fazla olabilir, önce bunu sadeleştirelim."
+**Kanıt etiketi:** "daha iyi emilim = daha iyi sonuç" = *belirsiz*; B6 toplam üst sınır kavramı = *sınırlı/doğrulanmadı* (EFSA okunamadı); bisglisinat uyku çalışması mütevazı etki, diğer formlarla doğrudan kıyas yok [doğrulanmadı].
+**Dayanak:** NIH ODS; PubMed 40918053; EFSA 2023 [hiçbiri okunamadı]. **Eksik:** emilimi etkileyen eşlik eden ilaç/ürünler için kaynak; TR mevzuatı.
 
-**Dayanak:** NIH ODS; PubMed 40918053 [okunamadı]. **Eksik:** emilimi etkileyen eşlik eden ilaçlar/ürünler için kaynak.
+### Dört karttaki "önermem" çıktısı
+
+K1, K2, K3 ve K4'ün hepsi bir "önermem" sonucu içerir; K2 doğrudan "kombinasyon gereksiz / ek fayda kanıtı yetersiz, tek bileşeni veya hiç takviyeyi değerlendir" yönündedir. Bu, kanıtsız mutlak klinik iddia değil, **kanıt eksikliğine dayalı temkin**dir; eksiklik kaynaklar okunana dek doğrulanmış sayılmaz.
 
 ## 4. Kanıt güç tablosu
 
