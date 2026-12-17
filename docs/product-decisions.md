@@ -334,3 +334,21 @@ Depodan eksik gelen ürünlerde ekip her seferinde seni çağırıyorsa ilk adı
 **Derinleş** Önemli bölümü idrarla değişmeden atılır. Böbrek işlevi azaldığında klirens düşebilir. Bu örnek tek etkenli amoksisilindir. [SmPC §§4.2, 5.2](https://www.medicines.org.uk/emc/product/10638/smpc)
 
 **Yayın durumu** İlk dört konu editoryal seçimdir. Kullanım sıklığı sıralaması yapılmadı. Birleşik Krallık ürün bilgileriyle hazırlanan taslaklar güncel Türkiye KÜB’ü, ilgili form ve hasta grubu ile eşleştirilip eczacı onayından geçmeden yayımlanmaz. Magnezyum pilotu değişmez.
+
+## İçerik biçimi • Tezgâhın Öteki Tarafı
+
+İçerik amacına göre biçim seçilir. Karar pratiğine vaka, başvuru bilgisine kısa rehber, mesleki deneyime puansız anlatı uygundur. Her içerik yarışmaya dönüştürülmez.
+
+[Sivil Eczacılık İnisiyatifi'nin altı slaytlık paylaşımından](https://www.instagram.com/p/DdmJnwEiNBQ/) esinlenen temalar: ciro ile elde kalan kazanç, nöbet ve tatil mesaisi, hasta ve ekip sorumluluğunu birlikte taşımak, gün boyu kaygı dinlemek, aileye ayrılan zaman ve kendine yer açmak.
+
+Öneri olarak “Eczaneden Bir Not” içinde tek ekranlık kısa sahneler dene. Oturum tamamlandıktan sonra isteyen açar. Okumak veya atlamak puanı ve seriyi etkilemez. Yanıt, görev veya kişisel açıklama istenmez.
+
+### Örnek • Soğuyan çay
+
+Sabah demlediğin çayı öğleden sonra lavaboya döktün. Arada ilk kez insülin kullanacak birinin heyecanını dinledin, nöbet çizelgesini düzelttin, bir annenin aradığı ilacı buldun.
+
+Akşam “Bugün ne yaptın?” diye sorduklarında aklına ilk gelen o soğuk çay oldu.
+
+Belki yarın ekipten biriyle sırayla mola verirsiniz. İkiniz de çayınızı sıcakken içersiniz.
+
+Özgün kurgu. Başlık ve yerleşim deneme önerisidir. Uygulamaya eklenmedi.
