@@ -352,3 +352,11 @@ Akşam “Bugün ne yaptın?” diye sorduklarında aklına ilk gelen o soğuk �
 Belki yarın ekipten biriyle sırayla mola verirsiniz. İkiniz de çayınızı sıcakken içersiniz.
 
 Özgün kurgu. Başlık ve yerleşim deneme önerisidir. Uygulamaya eklenmedi.
+
+## Eczane Yönetimi • Yeni çalışan hangi işlere zaman açar?
+
+[Seri referansı](https://www.instagram.com/p/DdhKYDkiOBh/) • Puansız bir karar notu ve isteğe bağlı hesaplama aracı fikri. Uygulamaya eklenmedi.
+
+**Kısa not** • Yeni ekip arkadaşın teslimat takibini üstlense haftada kaç saat kazanırsın? Bir ay boyunca bu zamanı neye ayıracağını ve sonucunu nasıl gözleyeceğini yaz. Danışmanlık süresi, miat kayıpları, tahsilatlar, tedarikçi iskontoları ve dinlenme ayrı ayrı ele alınabilir.
+
+**Derinleş** • Aylık toplam ek işveren maliyeti, katkı payı oranı, açık gün sayısı ve ortalama sepet kullanıcı tarafından değiştirilebilir. Maliyet kalemlerini iki kez sayma. Yalnız ek satışla maliyeti karşılayan temsili senaryoda 100.000 TL / %20 = 500.000 TL ek aylık satış. 26 günde 250 TL ortalama sepetle ayda 2.000 ek işlem, günlük ortalama 76,9 işlem. Bunlar satış kotası veya piyasa ücreti değildir. Serideki brüt marjı katkı payı yerine kullanmak için başka değişken gider olmadığı varsayılır. Tahsilatın hızlanmasıyla oluşan nakit etkisini ek kâr gibi toplama. Ekip yükü ve hizmet kalitesini ayrıca değerlendir.
