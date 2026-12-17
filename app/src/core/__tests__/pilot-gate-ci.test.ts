@@ -1,5 +1,6 @@
 import { registeredPacks } from '../../content/packs';
 import { pilotReadiness } from '../pilot-readiness';
+import { validateDraftPack } from '../validate-pack';
 import { draftPack } from '../testing/helpers';
 import type { ContentPack } from '../types';
 
@@ -15,7 +16,8 @@ const path = require('path') as { join(...p: string[]): string };
 
 /**
  * 2A-3B: pilotReadiness kapısını CI'da AKTİF tutar.
- * Gerçek magnezyum taslağı henüz YOK (kaynaklara erişilip insanca doğrulanmadı; kaynak/alıntı uydurulmaz).
+ * 2A-3C: `drafts/magnezyum-gunluk-taslak.json` iki kaynaktan (emc SmPC, MedlinePlus) sınırlı bir taslaktır; eczacı
+ * onayı/kaynak incelemesi YOKTUR. Kaynak/alıntı uydurulmaz.
  * Taslak paketler `src/content/drafts/*.json` altına konduğunda bu test onları OTOMATİK olarak
  * kapıdan geçirir: 'taslak' olmayan öğe veya kapı sorunu testi düşürür. Kaydı/onayı/kilidi değiştirmez.
  */
@@ -49,6 +51,7 @@ describe('2A-3B: pilot kapısı CI koruması', () => {
     expect([...pack.cards, ...pack.cases].every((i) => i.status === 'taslak')).toBe(true);
     expect(pack.claims.every((c) => c.review === undefined && c.autoCheck !== 'kaynak-eslesti')).toBe(true);
     expect(pack.sourceReviews ?? []).toEqual([]);
+    expect(validateDraftPack(pack)).toEqual([]);
     expect(pilotReadiness(pack, { strictDoseBasis: true }).problems).toEqual([]);
   });
 });
