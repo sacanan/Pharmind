@@ -1,6 +1,8 @@
 # Magnezyum — ilk dört taslak kartın bilimsel onay inceleme metni (2A-3D)
 
 > **DURUM: HENÜZ BİLİMSEL ONAYLANMADI.** Dört kart da `status: "taslak"`. Bu belge karar vermeniz içindir; **hiçbir kart bu belge ile onaylanmış sayılmaz**. `review`, `sourceReviews`, `autoCheck='kaynak-eslesti'` yok; `registeredPacks=[]`; `release-lock.json` değişmedi. Kod testleri yalnızca alanların tutarlılığını gösterir, bilimsel doğruluğu kanıtlamaz.
+>
+> **Öncelik notu (2A-3E):** Ürün sahibi yönü değiştirdi: dersler ürün seçimi/etiket okuma odaklı olacak (bkz. `docs/stage2a3e-practical-product-selection.md`). Bu dört taslak silinmedi, durumları değişmedi; hâlâ karar bekliyor, **hiçbiri bilimsel onaylanmadı**.
 
 ## Okumadan önce
 
