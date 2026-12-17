@@ -366,3 +366,18 @@ Belki yarın ekipten biriyle sırayla mola verirsiniz. İkiniz de çayınızı s
 [Seri referansı](https://www.instagram.com/p/Ddeowa2CDI7/) • Eczacının Hesap Makinesi için puansız nakit akışı tahmini fikri. Örnek eczane dört ay da kârlı olmasına rağmen tahmini ay sonu nakdi sırasıyla 240.000, 160.000, −90.000 ve 120.000 TL. Üçüncü aydaki açığı ilk aydan görünür kıl.
 
 Açılış bakiyesine beklenen tahsilatları ekle, ödemeleri çıkar ve kapanışı sonraki aya devret. Kampanyalı alım, 60 günlük vade ve yeni personel maliyetini ayrı ayrı değiştirerek ilk açık tarihini ve ihtiyaç tutarını başlangıç planıyla karşılaştır. Ay içi açık için tarih bazlı hareketler gerekir. Geçmiş gerçekleşmeleri ileriye dönük tahminden ayır. Taslak fikir, uygulamaya eklenmedi.
+
+## Yarışma adayı • Harf Nöbeti
+
+[Cilt bakımı harf turu](https://www.instagram.com/p/DdEloo6DSrg/) fikrinden hareketle isteğe bağlı bir hatırlama oyunu. Ad ve kurallar deneme önerisi. İlk denemede altı harf, 60 saniye veya süresiz alıştırma. Harfleri eczane rafındaki kutular üzerinde göster. Doğru yanıt bir puan. Pas geçilen kutular ikinci turda geri gelir. Sonunda kaçan kavramlar için kısa açıklama ve Derinleş bağlantısı sun. Hız klinik karar puanını etkilemez.
+
+| Harf | Örnek ipucu | Yanıt |
+|---|---|---|
+| D | Cilt bakım ürünleri için eczanede kullanılan, kozmetikle biten kategori adı | Dermokozmetik |
+| E | Birbiriyle karışmayan iki sıvıdan birinin diğerinde damlacıklar hâlinde dağıldığı sistem | Emülsiyon |
+| G | INCI listesinde Glycerin adıyla yazılan maddenin Türkçe adı | Gliserin veya gliserol |
+| M | Pamukla uygulanan, adını misellerden alan temizleme suyu | Misel su veya misel temizleme suyu |
+| P | Bir kozmetik ürünün asitlik veya bazlık derecesini gösteren iki harfli ifade | pH |
+| S | Güneş koruma faktörünün İngilizce kısaltması | SPF |
+
+Türkçe harfleri ve geçerli eş anlamlıları destekle. Tek cevaba indirgenemeyen belirti sorularını vaka formatına taşı. Bu belge bir prototip önerisidir.
