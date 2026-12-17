@@ -296,3 +296,41 @@ B öder ve 20.000 TL kalır. A cuma günü 90.000 TL açık verir. Pazartesi yat
 Depodan eksik gelen ürünlerde ekip her seferinde seni çağırıyorsa ilk adımı birlikte belirleyin. Bugün bir kişi eksikleri ürün, adet ve teslim saatiyle tek listede toplasın. Acil ihtiyaçları hemen sana iletsin. Kalanları günün belirlediğiniz saatinde birlikte gözden geçirin.
 
 **Hafta sonunda düşün** • Hangi işler daha az bölündü, hangi noktada ekibin hâlâ sana ihtiyacı var?
+
+## Sık kullanılan ilaçlar • Vücuttan nasıl uzaklaşır?
+
+[İbuprofen videosu](https://www.instagram.com/p/Dd0sA46txNT/) konu fikridir. İlaç kartında puansız, isteğe bağlı saha notu göster. İlk ekranda tek soru ve karar olsun. Derinleş içinde metabolizma, atılan madde ve yol, birikme veya hasar riski, doz kontrolü ayrı satırlarda yer alsın. Organlara “yük” puanı verme. Atılım yolu tek başına toksisiteyi veya doz değişikliğini belirlemez.
+
+### İbuprofen • Çocuklarda ateş
+
+**Sor** “Kusma veya ishal oldu mu? Sıvı içebiliyor mu, idrarı azaldı mı?”
+
+**Karar** Sıvı kaybı şüphesinde ibuprofen önermeden önce çocuğun durumunu değerlendir. Sıvı alamama veya belirgin idrar azalmasında gecikmeden tıbbi değerlendirme gerekir.
+
+**Derinleş** Karaciğerde dönüşür. İnaktif metabolitleri ağırlıkla böbrekten atılır. Sıvı kaybında böbreğin kan akımını korumasına yardımcı olan prostaglandinlerin baskılanması akut böbrek hasarı riskini artırabilir. Ayrıca önceki gastrointestinal kanama ve eşzamanlı başka NSAİİ kullanımını sorgula. [Çocuk süspansiyonu SmPC §§4.3–4.5, 5.2](https://www.medicines.org.uk/emc/product/10459/smpc) · [Medsafe mekanizma](https://www.medsafe.govt.nz/profs/PUArticles/June2013NSAIDS.htm)
+
+### Parasetamol • Aynı etken iki kutuda
+
+**Sor** “Bugün kullandığınız ağrı kesici ve soğuk algınlığı ürünlerinin isimleri, miktarları ve saatleri neler?”
+
+**Karar** Aynı etkeni içeren ürünleri birlikte önermeden önce toplamı kontrol et. Doz aşımı şüphesinde belirti beklemeden acil değerlendirmeye yönlendir.
+
+**Derinleş** Karaciğerde büyük ölçüde konjuge edilir. İdrarla çoğunlukla konjugatları atılır. Doz aşımında ciddi karaciğer hasarı gelişebilir. [SmPC §§4.4, 4.9, 5.2](https://www.medicines.org.uk/emc/product/5164/smpc)
+
+### Metformin • Böbrek işlevi değiştiğinde
+
+**Sor** “En son böbrek fonksiyonunuz ne zaman ölçüldü? Yakın zamanda ciddi ishal veya kusma oldu mu?”
+
+**Karar** Böbrek işlevi kötüleştiğinde güncel GFR ve ürün bilgisine göre tedavinin uygunluğunu kontrol et.
+
+**Derinleş** Belirgin metabolizma olmadan idrarla değişmeden atılır. Böbrek işlevi azalınca birikme ve laktik asidoz riski önem kazanır. [SmPC §§4.2–4.4, 5.2](https://www.medicines.org.uk/emc/product/100080/smpc)
+
+### Amoksisilin • Doz aralığı
+
+**Sor** “Bilinen böbrek yetmezliği veya diyaliz var mı?”
+
+**Karar** Varsa reçetedeki dozu ve aralığı böbrek işlevi, yaş, ağırlık ve ürün bilgisiyle karşılaştır. Uyumsuzluğu reçeteyi düzenleyenle netleştir.
+
+**Derinleş** Önemli bölümü idrarla değişmeden atılır. Böbrek işlevi azaldığında klirens düşebilir. Bu örnek tek etkenli amoksisilindir. [SmPC §§4.2, 5.2](https://www.medicines.org.uk/emc/product/10638/smpc)
+
+**Yayın durumu** İlk dört konu editoryal seçimdir. Kullanım sıklığı sıralaması yapılmadı. Birleşik Krallık ürün bilgileriyle hazırlanan taslaklar güncel Türkiye KÜB’ü, ilgili form ve hasta grubu ile eşleştirilip eczacı onayından geçmeden yayımlanmaz. Magnezyum pilotu değişmez.
