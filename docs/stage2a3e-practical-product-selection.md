@@ -163,3 +163,74 @@ K1, K2, K3 ve K4'ün hepsi bir "önermem" sonucu içerir; K2 doğrudan "kombinas
 1. Bu 9 konu haritası ve K1–K4 yönü uygun mu? Hangi kartlar değişsin/çıksın?
 2. Eski T1/T2/T3/D1 için öneri: güvenlik istisnası / dönüştür / beklet / çıkar?
 3. Beş kaynağı sizin mi okuyacağınız, yoksa kaynak PDF/metinlerini ayrıca mı ileteceğiniz (Claude erişemiyor).
+
+## 7. Ek saha kartları K5–K9 (taslak)
+
+Ürünler ve fiyatlar temsili. Önce soruyu göster, yanıttan sonra kısa geri bildirim ver. Derinleş isteğe bağlı. Kart numaraları konu haritasının sıra numaralarından bağımsızdır.
+
+### K5 — Ön yüzde 1.000 mg yazıyor
+
+İki kapsülde 1.000 mg magnezyum bileşiği ve bundan gelen 120 mg elementel magnezyum var. Tek kapsülde kaç mg elementel magnezyum bulunur?
+
+A) 500 mg · B) 60 mg · C) 120 mg
+
+**Öğren (B)** İki kapsülün sağladığı 120 mg’ı ikiye böl. 500 mg tek kapsülün bileşik miktarıdır.
+
+**Tezgahta kullan** “Kutunun önündeki sayı bileşiğin ağırlığı. Bir kapsül size 60 mg magnezyum sağlıyor.”
+
+**Derinleş** Karşılaştırmada önce porsiyon büyüklüğünü eşitle. Bileşiğin ağırlığından tek başına elementel miktar çıkarma. [1]
+
+### K6 — Sabah ikisini birlikte alabilir miyim?
+
+Danışan doksisiklin ve magnezyumu kahvaltıda birlikte almak istiyor. İlk adım hangisi?
+
+A) İlaç saatlerini öğrenip ürün talimatına göre ayırmak · B) Sadece magnezyum formunu değiştirmek · C) İkisini tok almak
+
+**Öğren (A)** Magnezyum doksisiklinin emilimini azaltabilir. Öncelik antibiyotiğin kullanım düzenini korumak. [1]
+
+**Tezgahta kullan** “Antibiyotiği hangi saatlerde alıyorsunuz? Magnezyuma uygun bir saat bulalım.”
+
+**Derinleş** NIH, bu gruptaki antibiyotiğin magnezyumdan en az 2 saat önce veya 4–6 saat sonra alınmasını belirtir. İlgili ürünün güncel talimatını kontrol et. Bu aralığı tüm ilaçlara uygulama. [1]
+
+### K7 — Üç form, üç ayrı vaat
+
+Bir tanıtımda malat enerjiyle, taurat kalple, L-treonat hafızayla eşleştirilmiş. “Hafızam için hangisi üstün?” sorusuna hangi veri en iyi yanıt verir?
+
+A) Formun mekanizması · B) Kutudaki form sayısı · C) Benzer kişilerde hafıza sonucunu doğrudan karşılaştıran insan çalışması
+
+**Öğren (C)** Bu örnekte karşılaştırmalı veri sunulmadı. Üstünlük iddiasını tekrarlama.
+
+**Tezgahta kullan** “Bu broşürden hangi ürünün hafızaya daha çok fayda sağladığını anlayamıyoruz.”
+
+**Derinleş** Çalışmadaki katılımcı, doz, süre ve ölçülen sonucu sor. Plaseboya karşı sonuç diğer formlarla kıyaslamayı tek başına çözmez. Formlara özel literatür incelemesi bekliyor.
+
+### K8 — 600 TL’lik kutu daha ekonomik olabilir mi?
+
+Günlük elementel miktar aynı. A kutusu 450 TL, 60 kapsül, günde iki kapsül. B kutusu 600 TL, 60 kapsül, günde bir kapsül. Günlük maliyeti hangisinde düşük?
+
+A) İlk kutu · B) İkinci kutu · C) İkisi eşit
+
+**Öğren (B)** A 30 gün gider ve günlük 15 TL tutar. B 60 gün gider ve günlük 10 TL tutar.
+
+**Tezgahta kullan** “İkinci kutuya bugün 150 TL fazla veriyorsunuz ama iki ay yetiyor. Bugünkü bütçeniz açısından hangisi daha uygun?”
+
+**Derinleş** 60 gün için A toplam 900 TL, B 600 TL. Hesap aynı süre boyunca kullanım varsayar. Eşit elementel miktar tek başına klinik eşdeğerlik göstermez.
+
+### K9 — Yanına bir ürün daha gerekir mi?
+
+Danışan hâlihazırda B6 içeren bir multivitamin kullanıyor. “Magnezyumun yanına ayrıca B6 da alayım mı?” diyor.
+
+A) Önce kullandığı ürünlerdeki günlük B6 toplamını ve ek ihtiyacı sorgula · B) Doğrudan B6 ekle · C) Ürünleri farklı saatlere bölerek tekrarı gider
+
+**Öğren (A)** Ayrı saatlerde almak günlük toplamı değiştirmez. Bu vakada ek B6 için gerekçe sunulmadı.
+
+**Tezgahta kullan** “Multivitamininizde zaten B6 var. İki etikete birlikte bakalım, aynı içeriği tekrar almayalım.”
+
+**Derinleş** Birden fazla takviye B6 maruziyetini artırabilir. Uyuşma, yanma veya karıncalanma varsa B6 içeren takviyeleri durdurma ve gecikmeden tıbbi değerlendirme uyarısını göster. [2] Bu kaynak sinerji kanıtı sağlamaz.
+
+### Ek kartların kaynak ve inceleme notları
+
+1. [NIH ODS, Magnesium — Health Professional](https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/) — Dietary Supplements ve Interactions with Medications / Antibiotics. ABD etiket örneği Türkiye mevzuatı olarak kullanılmaz.
+2. [TGA, Peripheral neuropathy with supplementary vitamin B6](https://www.tga.gov.au/news/safety-updates/peripheral-neuropathy-supplementary-vitamin-b6-pyridoxine) — tüketici güvenlik uyarısı.
+
+K5 ve K8 hesapları örnek etikete dayanır. K7 kanıt okuryazarlığı sorusudur. Kaynak bağlantıları eczacı onayı yerine geçmez.
