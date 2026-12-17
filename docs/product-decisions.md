@@ -223,3 +223,15 @@ Magnezyum pilotunun ardından dermokozmetik kategorisi açıldığında [Formül
 Kaydedilen tasarım örnekleri ilham kaynağıdır. İlgili ekran tasarlanırken örneği hatırlat, aynı etkileşim üzerinde bir veya iki alternatifle karşılaştır ve kalıcı seçimi Sadık’a sor. Mümkünse kısa önizlemeler göster.
 
 - [Aynı anahtar, altı hareket biçimi](https://www.instagram.com/p/DgtXE3CtBcu/) — anlık geçiş, sabit hız, sona doğru yavaşlama, yumuşak başlangıç ve bitiş, yaylanma, sekme. Henüz seçim yapılmadı. İlk karşılaştırmada hareketi azaltılmış bir seçenek de göster.
+
+### Renk ve tema seçenekleri
+
+[Üç palet videosu](https://www.instagram.com/p/Df0PnOFzSZC/) • %60 ana renk, %30 ikincil renk ve %10 vurgu dağılımı başlangıç önerisidir.
+
+| Ana | İkincil | Vurgu |
+|---|---|---|
+| Ricotta Cream #F0E8D8 | Prussian Blue #1B3350 | Lobster Red #F03A2A |
+| Raven Teal #16292B | Seagrass Grey | Apricot Flare #FF8A1F |
+| Butterscotch Gold | Graphite Ink | Hyper Cobalt #2448FF |
+
+Öncelik, uygulanabilirse kullanıcının tema seçebilmesi. Tek temayla çıkılırsa paletleri aday olarak koru. Karar aşamasında aynı soru kartını farklı paletlerle ve özgün bir alternatifle Sadık’a göster. Metin kontrastını kontrol et, doğru ve yanlış yanıtları simge ve metinle de ayırt et. Henüz varsayılan tema seçilmedi.
