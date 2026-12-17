@@ -235,3 +235,9 @@ Kaydedilen tasarım örnekleri ilham kaynağıdır. İlgili ekran tasarlanırken
 | Butterscotch Gold | Graphite Ink | Hyper Cobalt #2448FF |
 
 Öncelik, uygulanabilirse kullanıcının tema seçebilmesi. Tek temayla çıkılırsa paletleri aday olarak koru. Karar aşamasında aynı soru kartını farklı paletlerle ve özgün bir alternatifle Sadık’a göster. Metin kontrastını kontrol et, doğru ve yanlış yanıtları simge ve metinle de ayırt et. Henüz varsayılan tema seçilmedi.
+
+### Pharmind’in görsel kimliği
+
+Sadık’ın tercihi, her ekranın aynı hazır şablondan çıkmış gibi görünmemesi. Tipografi, gezinme ve geri bildirim tutarlı kalsın. Ekranın düzenini öğrenme görevi belirlesin. Örneğin “Formülasyonu Çöz”de kullanıcı doğrudan etiketteki bileşene dokunabilsin. Fiyat kıyasında iki kutunun günlük maliyetlerini yan yana görebilsin. İkisini de aynı çoktan seçmeli karta sıkıştırma.
+
+[Kaydedilen video](https://www.instagram.com/p/DffTr7egLMw/) ve [Hallmark](https://github.com/Nutlope/hallmark) isteğe bağlı tasarım referanslarıdır. Tasarım aşamasında aynı görevi özgün bir Pharmind düzeniyle ve gerekirse Hallmark destekli bir alternatifle göster. Yalnız renk değişikliğiyle yetinme. Küçük ekranda okunabilirlik, eylemin anlaşılırlığı ve görsel kimliği karşılaştırıp Sadık’a sor. Araç kurulumu veya tema seçimi yapılmadı.
