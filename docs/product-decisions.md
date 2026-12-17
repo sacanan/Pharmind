@@ -204,3 +204,12 @@ Güven bildirimi olmadan doğru/yanlış ve eşleştirme hatalarından `Hard/Goo
 - Temel kısa, Derinleş isteğe bağlı. `kanıt güçlü / sınırlı / belirsiz` etiketi **bilimsel onay değildir**.
 - Gerçek TR ürün adı/içeriği doğrulanmadan kullanılmaz; önce temsili senaryo. Okunamayan kaynak "okudum" diye yazılmaz.
 - Ayrıntı ve örnek kartlar: `docs/stage2a3e-practical-product-selection.md`. Tüm içerik `taslak`; `registeredPacks=[]`, release-lock ve onay kayıtları değişmez.
+
+## Erişim, kurucu görünürlüğü ve sürdürülebilirlik — pilot yönü
+
+- Öncelik yaygın ve düzenli kullanım. Öğrencilerin ve yardımcı eczacıların temel eğitime ücretsiz erişmesi hedeflenir. Pilot için bireysel ödeme adımı planlanmaz.
+- İlk ölçüm önerisi, ilk oturumu bitirenlerin kaçının sonraki 7 gün içinde ikinci bir oturumu tamamladığıdır. Bu karar veri toplamayı başlatmaz.
+- Kurucunun mesleki görünürlüğü ürün hedefidir. İlk deneme önerisi, isteğe bağlı “Kurucudan” bölümünde Ecz. Sadık Ahmet Canan imzalı kısa bir saha notu. Yalnızca kendisinin onayladığı yazılar imzalı yayımlanır.
+- Reklam ve firma destekli eğitim olası finansman modelleridir. Sponsor desteği görünür biçimde açıklanır. Sponsor doğru yanıtı, bilimsel değerlendirmeyi veya öneri sırasını belirleyemez. Bireysel öğrenme verileri sponsorlarla paylaşılmaz.
+- Pilotun odağı ürün bilgisi ve doğru öneridir. İleride fiyat itirazları, uygun tamamlayıcı ürün ve satış özgüveni çalışılır. Gerekçeli olarak ürün önermemek tam puan alabilir. Satış tutarı bilimsel doğruluğun ölçütü olmaz.
+- Bu aşama belge düzeyindedir. Reklam, ödeme, analitik veya satış simülasyonu eklenmez.
