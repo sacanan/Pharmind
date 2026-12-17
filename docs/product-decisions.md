@@ -217,3 +217,9 @@ Güven bildirimi olmadan doğru/yanlış ve eşleştirme hatalarından `Hard/Goo
 ## Formülasyonu Çöz • Dermokozmetik yol haritası
 
 Magnezyum pilotunun ardından dermokozmetik kategorisi açıldığında [Formülasyonu Çöz](formulasyonu-coz.md) oyununu dene. Bir temsili etiket üzerinden üç karar çalışılır. Kullanıcı bileşenin olası teknolojik işlevini seçer, sıralamanın izin verdiği çıkarımı yapar ve danışana fiyat farkını açıklar. Kesin oran, üreticinin amacı veya klinik üstünlük etiketten uydurulmaz. Fotoğraftan otomatik analiz ayrı bir gelecek fikridir. İlk örnek belge üzerinde elle oynanır. Yayın ve uygulama kapsamı değişmez.
+
+## Tasarım referansları ve seçim yöntemi
+
+Kaydedilen tasarım örnekleri ilham kaynağıdır. İlgili ekran tasarlanırken örneği hatırlat, aynı etkileşim üzerinde bir veya iki alternatifle karşılaştır ve kalıcı seçimi Sadık’a sor. Mümkünse kısa önizlemeler göster.
+
+- [Aynı anahtar, altı hareket biçimi](https://www.instagram.com/p/DgtXE3CtBcu/) — anlık geçiş, sabit hız, sona doğru yavaşlama, yumuşak başlangıç ve bitiş, yaylanma, sekme. Henüz seçim yapılmadı. İlk karşılaştırmada hareketi azaltılmış bir seçenek de göster.
