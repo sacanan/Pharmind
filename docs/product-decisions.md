@@ -241,3 +241,46 @@ Kaydedilen tasarım örnekleri ilham kaynağıdır. İlgili ekran tasarlanırken
 Sadık’ın tercihi, her ekranın aynı hazır şablondan çıkmış gibi görünmemesi. Tipografi, gezinme ve geri bildirim tutarlı kalsın. Ekranın düzenini öğrenme görevi belirlesin. Örneğin “Formülasyonu Çöz”de kullanıcı doğrudan etiketteki bileşene dokunabilsin. Fiyat kıyasında iki kutunun günlük maliyetlerini yan yana görebilsin. İkisini de aynı çoktan seçmeli karta sıkıştırma.
 
 [Kaydedilen video](https://www.instagram.com/p/DffTr7egLMw/) ve [Hallmark](https://github.com/Nutlope/hallmark) isteğe bağlı tasarım referanslarıdır. Tasarım aşamasında aynı görevi özgün bir Pharmind düzeniyle ve gerekirse Hallmark destekli bir alternatifle göster. Yalnız renk değişikliğiyle yetinme. Küçük ekranda okunabilirlik, eylemin anlaşılırlığı ve görsel kimliği karşılaştırıp Sadık’a sor. Araç kurulumu veya tema seçimi yapılmadı.
+
+## Eczane Yönetimi • Eczanenin Rakamları
+
+Ürün eğitiminden bağımsız, isteğe bağlı kısa işletme vakaları. Magnezyum pilotunun sırası korunur. Her oturumda bir eczane kararı, bir hesap ve bir eksik bilgi sorusu bulunur. Formül ve varsayımlar Derinleş bölümünde açılır.
+
+### İlk vaka • Depo ödemesi cuma günü
+
+İki temsili eczanenin de yıllık net kârı 480.000 TL. İkisinin de toplam varlıkları 4 milyon TL. A’nın toplam borcu 2,8 milyon TL, B’nin 1,6 milyon TL. Alıştırmada dönem ortalama özkaynağı verilen bilanço özkaynağına eşit kabul et.
+
+**1. Kendi koyduğu her 100 TL başına daha çok net kâr elde eden hangisi?** A / B / Eşit
+
+<details>
+<summary>Hesabı göster</summary>
+
+A. Özkaynak, toplam varlıklardan toplam borçlar çıkarılarak bulunur. A’da 1,2 milyon, B’de 2,4 milyon TL’dir. Yıllık net kârı ortalama özkaynağa böldüğümüzde A için %40, B için %20 buluruz. A’nın borçlarının varlıklara oranı da daha yüksek (%70 ve %40).
+
+</details>
+
+**2. Cuma günü 250.000 TL depo ödemesi var. Hangisi ödeyebilir?** A / B / Henüz bilinemez
+
+<details>
+<summary>Kararı ve yeni bilgiyi aç</summary>
+
+Yıllık kâr ve borç oranı cuma günü kullanılabilir nakdi göstermez. Banka bakiyesi, o güne kadar hesaba geçecek tahsilatlar ve diğer zorunlu ödemeleri sor.
+
+**Yeni bilgi** • A’nın bankada 160.000 TL’si var. 120.000 TL tahsilatı pazartesi yatacak. B’nin bankada 270.000 TL’si var. Başka nakit hareketi ve ek finansman yok. Şimdi kararın ne?
+
+<details>
+<summary>Sonucu gör</summary>
+
+B öder ve 20.000 TL kalır. A cuma günü 90.000 TL açık verir. Pazartesi yatacak tahsilat cuma gününü kurtarmaz.
+
+</details>
+</details>
+
+### Sonraki vaka konuları
+
+- Mal fazlası ve peşin iskonto arasında seçim. Satış hızı, miat ve ödeme vadesini hesaba kat.
+- Stok devir hızı ve rafta bağlı para. Aynı brüt marjla iki ürünün farkını göster.
+- SGK tahsilatı ile depo vadesi arasındaki nakit açığı.
+- Sabit giderler ve başabaş noktası. Vergi örneklerini dönem ve resmî kaynakla doğrula.
+
+[Seri referansı](https://www.instagram.com/p/DejrvZJiNPL/) · [Özkaynak kârlılığı ve kaldıraç](https://corporatefinanceinstitute.com/resources/accounting/what-is-return-on-equity-roe/). Sayılar özgün eğitim örneğidir. Taslak, uygulamada yayımlanmadı.
