@@ -213,3 +213,7 @@ Güven bildirimi olmadan doğru/yanlış ve eşleştirme hatalarından `Hard/Goo
 - Reklam ve firma destekli eğitim olası finansman modelleridir. Sponsor desteği görünür biçimde açıklanır. Sponsor doğru yanıtı, bilimsel değerlendirmeyi veya öneri sırasını belirleyemez. Bireysel öğrenme verileri sponsorlarla paylaşılmaz.
 - Pilotun odağı ürün bilgisi ve doğru öneridir. İleride fiyat itirazları, uygun tamamlayıcı ürün ve satış özgüveni çalışılır. Gerekçeli olarak ürün önermemek tam puan alabilir. Satış tutarı bilimsel doğruluğun ölçütü olmaz.
 - Bu aşama belge düzeyindedir. Reklam, ödeme, analitik veya satış simülasyonu eklenmez.
+
+## Formülasyonu Çöz • Dermokozmetik yol haritası
+
+Magnezyum pilotunun ardından dermokozmetik kategorisi açıldığında [Formülasyonu Çöz](formulasyonu-coz.md) oyununu dene. Bir temsili etiket üzerinden üç karar çalışılır. Kullanıcı bileşenin olası teknolojik işlevini seçer, sıralamanın izin verdiği çıkarımı yapar ve danışana fiyat farkını açıklar. Kesin oran, üreticinin amacı veya klinik üstünlük etiketten uydurulmaz. Fotoğraftan otomatik analiz ayrı bir gelecek fikridir. İlk örnek belge üzerinde elle oynanır. Yayın ve uygulama kapsamı değişmez.
