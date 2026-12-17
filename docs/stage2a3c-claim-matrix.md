@@ -37,10 +37,11 @@ Doz iddiası yoktur (tuz/elementel dayanağı kayıtlı olmadan doz verilmez).
 
 ## 5. Örnek kartlar ve bilimsel incelemeye ihtiyaç duyan ifadeler
 Kartlar paket dosyasındadır. İnceleme isteyen ifadeler:
-- T1: "zaman aralığı ürüne özgüdür"; "asla" ve "sorun olmaz" seçeneklerinin yanlış sayılması.
-- T2: "genellikle doza bağlı"; markaya geçişin "kanıtsız" sayılması; yönlendirme eşiği.
-- T3: "böbrek işlevi bozukken magnezyum düzeyi yükselebilir"; "düşük doz seçmem" seçeneğinin yanlış sayılması; gebelik/emzirme 2A-3D'de karttan çıkarıldı.
-- D1: UK SmPC bilgisinin Türkiye ürününe aktarılmaması ilkesi (kaynak doğrudan söylemiyor).
+- T1: 2A-3D'de "aralık ürüne özgüdür" ve "asla" ifadeleri yumuşatıldı; yanlış seçenekler artık "ilaçlarını sormadan onaylarım / geri çeviririm" davranışıdır. Hedef: hangi ilaç, ne zaman; ürünün resmî bilgisi; gerekirse hekim/eczacı. Hâlâ eczacı gözüyle kontrol edilmeli (mgt-c-001 yüksek risk).
+- T2: "genellikle doza bağlı" (kaynak ifadesi) eczacı kontrolünde; markaya geçiş seçeneği "ürünü/miktarı sormadan" davranışına çevrildi; **yönlendirme süresi/şiddet eşiği bilerek verilmedi, eczacı belirleyecek**.
+- T3: yalnızca "böbrek hastalığında kendi başına öneri yapma, hekim/eczacıya yönlendir"; "düşük doz" seçeneği kaldırıldı (dolaylı doz iddiası); gebelik/emzirme karttan çıkarıldı (mgt-c-003 yüksek risk, kaynak incelemesi beklemeli).
+- D1: UK SmPC bilgisinin Türkiye ürününe aktarılmaması ilkesi (kaynak doğrudan söylemiyor; mgt-c-005 editoryal). Eczacı onaylamazsa D1 tamamen kaldırılabilir.
+- Taslak kartlarda `reviewedAt` alanı yoktur (bkz. 2A-3D); gerçek onayda `review.on` ile aynı tarihle eklenir.
 
 ## 6. pilotReadiness
 Paket `pilotReadiness(pack, {strictDoseBasis:true})` ve `validateDraftPack` ile sorunsuz; bu **yalnızca alanların dolu ve izlenebilir olduğunu** gösterir, içeriğin doğru olduğunu değil. `pilot-gate-ci.test.ts` taslak dosyayı artık otomatik denetler. `uygunDegil` seçenekli vaka yazılmadı (yerleşik kesinlik + etiket/kılavuz iddiası yok).
