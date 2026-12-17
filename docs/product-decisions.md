@@ -284,3 +284,15 @@ B öder ve 20.000 TL kalır. A cuma günü 90.000 TL açık verir. Pazartesi yat
 - Sabit giderler ve başabaş noktası. Vergi örneklerini dönem ve resmî kaynakla doğrula.
 
 [Seri referansı](https://www.instagram.com/p/DejrvZJiNPL/) · [Özkaynak kârlılığı ve kaldıraç](https://corporatefinanceinstitute.com/resources/accounting/what-is-return-on-equity-roe/). Sayılar özgün eğitim örneğidir. Taslak, uygulamada yayımlanmadı.
+
+## Eczane Yönetimi • Ekip ve görev paylaşımı
+
+[Beş slaytlık seri](https://www.instagram.com/p/Dd8XPoqgBHW/) içerik fikri olarak kaydedildi. Eczacının her işi üstlenmesinin getirebileceği yorgunluk, ekibin kendi başına çözüm geliştirmesi, hangi durumda eczacıya başvurulacağının netleşmesi ve planlamaya zaman ayırma konularını işle. Örneklerde operasyonel işlerle sınırlı kal.
+
+**Sunum önerisi, karar bekliyor** — Oturum tamamlandıktan sonra isteğe bağlı “Eczaneden bir not”. 20 saniyelik bir gözlem ve bir küçük deneme. Puan, doğru cevap veya seri koşulu yok. Eczane Yönetimi bölümünden tekrar okunabilir.
+
+**Örnek • Her teslimatta aynı soru mu geliyor?**
+
+Depodan eksik gelen ürünlerde ekip her seferinde seni çağırıyorsa ilk adımı birlikte belirleyin. Bugün bir kişi eksikleri ürün, adet ve teslim saatiyle tek listede toplasın. Acil ihtiyaçları hemen sana iletsin. Kalanları günün belirlediğiniz saatinde birlikte gözden geçirin.
+
+**Hafta sonunda düşün** • Hangi işler daha az bölündü, hangi noktada ekibin hâlâ sana ihtiyacı var?
