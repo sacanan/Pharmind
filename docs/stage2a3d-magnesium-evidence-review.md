@@ -29,3 +29,11 @@
 2. Özellikle NIH ODS'nin yeni incelemesini kaynak listesine **taslak bibliyografya olarak** ekleme ve `claimRefs` içeriğine gerçekten destek verdiği ölçüde bağlama seçeneklerini değerlendir. Kesin onay veya alıntı üretme.
 3. İlk dört kısa kartı tekrarsız ve günlük hayata yönelik tut. Sonraki kartların/senaryoların yalnızca somut hayata faydası varsa müfredata girmesi kuralını koru.
 4. Türkiye'de ilk gerçek ürünün adını ve resmî kaydını ürün sahibinin seçimiyle belirlemek ayrı adım. Sayısal doz ve tedavi tavsiyesi otomatik yayınlanmaz.
+
+## Claude ön incelemesi (2026-12-17) — bağımsız onay DEĞİLDİR
+- **Kaynak erişimi:** Claude bu turda NIH ODS sayfasına erişemedi (HTTP 403). emc, MedlinePlus ve GGBS sayfalarını **kendisi açmadı**. Yukarıdaki "ChatGPT inceledi" ifadeleri bu nedenle **dış kaynak inceleme adayıdır**; Claude tarafından doğrulanmış değildir. Alıntı üretilmedi.
+- **NIH ODS taslak kaynak olarak EKLENMEDİ:** Gerçek künye/bölüm konumu güvenilir biçimde sınanamadı. İnsan eliyle okunup künye ve konum doğrulandıktan sonra eklenmeli.
+- **`reviewedAt`:** Şema (`validDate`, `validate.ts`) ve testler bu alanı zorunlu kılar; boş bırakılamaz, kaldırılırsa şema değişikliği gerekir (kapsam dışı). Bu nedenle `2026-12-16` yalnızca **taslağın yazım tarihidir, insan incelemesi değildir**. Gerçek eczacı onayında `review.on` ile aynı tarihe güncellenir (`approvedItemProblems` bunu zorunlu kılar). Karar bekliyor: şemada taslak için `reviewedAt` isteğe bağlı yapılsın mı?
+- **T3 daraltıldı:** Gebelik/emzirme (mgt-c-004) T3'ten çıkarıldı; T3 yalnızca böbrek hastalığı → yönlendirme. mgt-c-004 şu an hiçbir kartta kullanılmıyor; eczacı kapsam kararına kadar bekler.
+- **mgt-c-005:** Kaynağa dayanan klinik iddia değil, **editoryal ürün bağlamı uyarısı**dır; `certaintyRationale` ve D1 `source` metni bunu açıkça yazar.
+- **Yayın öncesi engeller:** (1) NIH ODS'nin insan okuması; (2) Türkiye'de seçilmiş ürünün resmî etiket/KÜB-KT'si ve birlikte kullanılan ilaç KÜB'ü; (3) `certainty` ve yönlendirme eşiklerinin eczacı kararı; (4) `sourceReviews` ve `review` kayıtları (eczacı); (5) release-lock/registeredPacks yalnızca insan onayıyla.
