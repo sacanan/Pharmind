@@ -120,9 +120,9 @@ function GuessToggle({
   );
 }
 
-type AnswerState = 'idle' | 'correct' | 'wrong' | 'dim';
+export type AnswerState = 'idle' | 'correct' | 'wrong' | 'dim';
 
-function AnswerButton({
+export function AnswerButton({
   text,
   letter,
   state,
