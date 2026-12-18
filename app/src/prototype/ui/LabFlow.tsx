@@ -24,12 +24,13 @@ import {
 } from '../engine';
 import { LAB_ACTIVITIES, LAB_SOURCE } from '../lab-content';
 import type { LabActivity, Outcome } from '../types';
+import { BoxFlow } from './BoxFlow';
 import { ChoiceView } from './ChoiceView';
 import { MatchView } from './MatchView';
 import { FeedbackPanel, NoticeBar } from './Parts';
 import { ResultView } from './ResultView';
 
-type Stage = 'intro' | 'play' | 'result' | 'closed';
+type Stage = 'intro' | 'play' | 'result' | 'closed' | 'box';
 
 interface Pending {
   activityId: string;
@@ -81,6 +82,10 @@ export function LabFlow() {
     );
   }
 
+  if (stage === 'box') {
+    return <BoxFlow onExit={() => setStage('intro')} />;
+  }
+
   if (stage === 'intro') {
     return (
       <Screen>
@@ -100,6 +105,7 @@ export function LabFlow() {
         </Text>
         <View style={styles.actions}>
           <Button label="Başla" onPress={() => begin(0)} />
+          <Button label="Kutuyu Çevir (kurgusal demo)" variant="secondary" onPress={() => setStage('box')} />
           <Button label="Çık" variant="secondary" onPress={leave} />
         </View>
       </Screen>

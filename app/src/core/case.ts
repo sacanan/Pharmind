@@ -91,7 +91,7 @@ export function decisionCardId(caseId: string, decisionId: string): string {
 }
 
 function toCard(
-  meta: { source: string; reviewedAt: string; status: ContentStatus },
+  meta: { source: string; reviewedAt?: string; status: ContentStatus },
   id: string,
   d: CaseDecision,
 ): Card {
@@ -106,7 +106,7 @@ function toCard(
     ),
     explanation: '',
     source: meta.source,
-    reviewedAt: meta.reviewedAt,
+    ...(meta.reviewedAt !== undefined ? { reviewedAt: meta.reviewedAt } : {}),
     status: meta.status,
   };
 }

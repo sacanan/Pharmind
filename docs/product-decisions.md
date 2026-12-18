@@ -194,3 +194,190 @@ Güven bildirimi olmadan doğru/yanlış ve eşleştirme hatalarından `Hard/Goo
 - Magnezyum pilotunda doz iddiasında `dose.basis='uygulanmaz'` **engelleyici** (yalnızca `pilotReadiness`; `validatePack`/yayın kapısı değişmedi).
 - Kaynak önceliği: resmî etiket/KÜB-KT, klinik kılavuz/monograf; sistematik derleme yalnızca destek; kaynak türü doğrulama/onay yerine geçmez; Türkiye'ye uygulanabilir resmî belge ayrıca değerlendirilir.
 - Gerçek taslak paket, kaynaklar insanca doğrulanana kadar yazılmaz (`app/src/content/drafts/` boş; `registeredPacks=[]`). Merge için ayrı açık onay gerekir.
+
+## Stage 2A-3E — ürün ilkeleri: saha kararı ve etik danışmanlık (ürün sahibi, PR #15)
+- Pharmind, eczacının gerçek saha kararlarını ve bilimsel/etik ürün danışmanlığını (gerektiğinde satış konuşmasını) destekleyen bir öğrenme aracıdır; yalnızca "hekime danış" diyen genel güvenlik sorularından ibaret değildir. Tehlike işaretleri için kısa güvenlik istisnası korunur.
+- Her kart, eczacının o gün tezgâhta vereceği bir kararla biter (hangi ürün/tek bileşen/kombinasyon, hangi etiket alanı, hangi iddiaya temkin, hangi durumda **önermemek**).
+- Kanıt yokken sinerji veya üstünlük icat edilmez. Kombinasyon yalnızca ilgili popülasyon, sonlanım ve dozda dayanak varsa öneri adayıdır; mekanizma veya üretici tanıtımı tek başına kanıt değildir.
+- Ticari danışmanlık etik, hasta yararı ve kanıta dayalıdır. Yasak: gereksiz çapraz satış, abartılı sonuç, korku ile satış, "pahalı olan iyidir", gereksiz kombinasyon. "Önermem" öğrenme çıktısı değerlidir. Satışa ticari teşvik ile klinik öneri ayrı gösterilir.
+- Karar haritası: ihtiyaç → ürün içeriği/form → elementel miktar ve toplam maruziyet → klinik kanıt → risk/etkileşim → öner/alternatif/önerme → hastaya 1–2 cümle.
+- Temel kısa, Derinleş isteğe bağlı. `kanıt güçlü / sınırlı / belirsiz` etiketi **bilimsel onay değildir**.
+- Gerçek TR ürün adı/içeriği doğrulanmadan kullanılmaz; önce temsili senaryo. Okunamayan kaynak "okudum" diye yazılmaz.
+- Ayrıntı ve örnek kartlar: `docs/stage2a3e-practical-product-selection.md`. Tüm içerik `taslak`; `registeredPacks=[]`, release-lock ve onay kayıtları değişmez.
+
+## Erişim, kurucu görünürlüğü ve sürdürülebilirlik — pilot yönü
+
+- Öncelik yaygın ve düzenli kullanım. Öğrencilerin ve yardımcı eczacıların temel eğitime ücretsiz erişmesi hedeflenir. Pilot için bireysel ödeme adımı planlanmaz.
+- İlk ölçüm önerisi, ilk oturumu bitirenlerin kaçının sonraki 7 gün içinde ikinci bir oturumu tamamladığıdır. Bu karar veri toplamayı başlatmaz.
+- Kurucunun mesleki görünürlüğü ürün hedefidir. İlk deneme önerisi, isteğe bağlı “Kurucudan” bölümünde Ecz. Sadık Ahmet Canan imzalı kısa bir saha notu. Yalnızca kendisinin onayladığı yazılar imzalı yayımlanır.
+- Reklam ve firma destekli eğitim olası finansman modelleridir. Sponsor desteği görünür biçimde açıklanır. Sponsor doğru yanıtı, bilimsel değerlendirmeyi veya öneri sırasını belirleyemez. Bireysel öğrenme verileri sponsorlarla paylaşılmaz.
+- Pilotun odağı ürün bilgisi ve doğru öneridir. İleride fiyat itirazları, uygun tamamlayıcı ürün ve satış özgüveni çalışılır. Gerekçeli olarak ürün önermemek tam puan alabilir. Satış tutarı bilimsel doğruluğun ölçütü olmaz.
+- Bu aşama belge düzeyindedir. Reklam, ödeme, analitik veya satış simülasyonu eklenmez.
+
+## Formülasyonu Çöz • Dermokozmetik yol haritası
+
+Magnezyum pilotunun ardından dermokozmetik kategorisi açıldığında [Formülasyonu Çöz](formulasyonu-coz.md) oyununu dene. Bir temsili etiket üzerinden üç karar çalışılır. Kullanıcı bileşenin olası teknolojik işlevini seçer, sıralamanın izin verdiği çıkarımı yapar ve danışana fiyat farkını açıklar. Kesin oran, üreticinin amacı veya klinik üstünlük etiketten uydurulmaz. Fotoğraftan otomatik analiz ayrı bir gelecek fikridir. İlk örnek belge üzerinde elle oynanır. Yayın ve uygulama kapsamı değişmez.
+
+## Tasarım referansları ve seçim yöntemi
+
+Kaydedilen tasarım örnekleri ilham kaynağıdır. İlgili ekran tasarlanırken örneği hatırlat, aynı etkileşim üzerinde bir veya iki alternatifle karşılaştır ve kalıcı seçimi Sadık’a sor. Mümkünse kısa önizlemeler göster.
+
+- [Aynı anahtar, altı hareket biçimi](https://www.instagram.com/p/DgtXE3CtBcu/) — anlık geçiş, sabit hız, sona doğru yavaşlama, yumuşak başlangıç ve bitiş, yaylanma, sekme. Henüz seçim yapılmadı. İlk karşılaştırmada hareketi azaltılmış bir seçenek de göster.
+
+### Renk ve tema seçenekleri
+
+[Üç palet videosu](https://www.instagram.com/p/Df0PnOFzSZC/) • %60 ana renk, %30 ikincil renk ve %10 vurgu dağılımı başlangıç önerisidir.
+
+| Ana | İkincil | Vurgu |
+|---|---|---|
+| Ricotta Cream #F0E8D8 | Prussian Blue #1B3350 | Lobster Red #F03A2A |
+| Raven Teal #16292B | Seagrass Grey | Apricot Flare #FF8A1F |
+| Butterscotch Gold | Graphite Ink | Hyper Cobalt #2448FF |
+
+Öncelik, uygulanabilirse kullanıcının tema seçebilmesi. Tek temayla çıkılırsa paletleri aday olarak koru. Karar aşamasında aynı soru kartını farklı paletlerle ve özgün bir alternatifle Sadık’a göster. Metin kontrastını kontrol et, doğru ve yanlış yanıtları simge ve metinle de ayırt et. Henüz varsayılan tema seçilmedi.
+
+### Pharmind’in görsel kimliği
+
+Sadık’ın tercihi, her ekranın aynı hazır şablondan çıkmış gibi görünmemesi. Tipografi, gezinme ve geri bildirim tutarlı kalsın. Ekranın düzenini öğrenme görevi belirlesin. Örneğin “Formülasyonu Çöz”de kullanıcı doğrudan etiketteki bileşene dokunabilsin. Fiyat kıyasında iki kutunun günlük maliyetlerini yan yana görebilsin. İkisini de aynı çoktan seçmeli karta sıkıştırma.
+
+[Kaydedilen video](https://www.instagram.com/p/DffTr7egLMw/) ve [Hallmark](https://github.com/Nutlope/hallmark) isteğe bağlı tasarım referanslarıdır. Tasarım aşamasında aynı görevi özgün bir Pharmind düzeniyle ve gerekirse Hallmark destekli bir alternatifle göster. Yalnız renk değişikliğiyle yetinme. Küçük ekranda okunabilirlik, eylemin anlaşılırlığı ve görsel kimliği karşılaştırıp Sadık’a sor. Araç kurulumu veya tema seçimi yapılmadı.
+
+## Eczane Yönetimi • Eczanenin Rakamları
+
+Ürün eğitiminden bağımsız, isteğe bağlı kısa işletme vakaları. Magnezyum pilotunun sırası korunur. Her oturumda bir eczane kararı, bir hesap ve bir eksik bilgi sorusu bulunur. Formül ve varsayımlar Derinleş bölümünde açılır.
+
+### İlk vaka • Depo ödemesi cuma günü
+
+İki temsili eczanenin de yıllık net kârı 480.000 TL. İkisinin de toplam varlıkları 4 milyon TL. A’nın toplam borcu 2,8 milyon TL, B’nin 1,6 milyon TL. Alıştırmada dönem ortalama özkaynağı verilen bilanço özkaynağına eşit kabul et.
+
+**1. Kendi koyduğu her 100 TL başına daha çok net kâr elde eden hangisi?** A / B / Eşit
+
+<details>
+<summary>Hesabı göster</summary>
+
+A. Özkaynak, toplam varlıklardan toplam borçlar çıkarılarak bulunur. A’da 1,2 milyon, B’de 2,4 milyon TL’dir. Yıllık net kârı ortalama özkaynağa böldüğümüzde A için %40, B için %20 buluruz. A’nın borçlarının varlıklara oranı da daha yüksek (%70 ve %40).
+
+</details>
+
+**2. Cuma günü 250.000 TL depo ödemesi var. Hangisi ödeyebilir?** A / B / Henüz bilinemez
+
+<details>
+<summary>Kararı ve yeni bilgiyi aç</summary>
+
+Yıllık kâr ve borç oranı cuma günü kullanılabilir nakdi göstermez. Banka bakiyesi, o güne kadar hesaba geçecek tahsilatlar ve diğer zorunlu ödemeleri sor.
+
+**Yeni bilgi** • A’nın bankada 160.000 TL’si var. 120.000 TL tahsilatı pazartesi yatacak. B’nin bankada 270.000 TL’si var. Başka nakit hareketi ve ek finansman yok. Şimdi kararın ne?
+
+<details>
+<summary>Sonucu gör</summary>
+
+B öder ve 20.000 TL kalır. A cuma günü 90.000 TL açık verir. Pazartesi yatacak tahsilat cuma gününü kurtarmaz.
+
+</details>
+</details>
+
+### Sonraki vaka konuları
+
+- Mal fazlası ve peşin iskonto arasında seçim. Satış hızı, miat ve ödeme vadesini hesaba kat.
+- Stok devir hızı ve rafta bağlı para. Aynı brüt marjla iki ürünün farkını göster.
+- SGK tahsilatı ile depo vadesi arasındaki nakit açığı.
+- Sabit giderler ve başabaş noktası. Vergi örneklerini dönem ve resmî kaynakla doğrula.
+
+[Seri referansı](https://www.instagram.com/p/DejrvZJiNPL/) · [Özkaynak kârlılığı ve kaldıraç](https://corporatefinanceinstitute.com/resources/accounting/what-is-return-on-equity-roe/). Sayılar özgün eğitim örneğidir. Taslak, uygulamada yayımlanmadı.
+
+## Eczane Yönetimi • Ekip ve görev paylaşımı
+
+[Beş slaytlık seri](https://www.instagram.com/p/Dd8XPoqgBHW/) içerik fikri olarak kaydedildi. Eczacının her işi üstlenmesinin getirebileceği yorgunluk, ekibin kendi başına çözüm geliştirmesi, hangi durumda eczacıya başvurulacağının netleşmesi ve planlamaya zaman ayırma konularını işle. Örneklerde operasyonel işlerle sınırlı kal.
+
+**Sunum önerisi, karar bekliyor** — Oturum tamamlandıktan sonra isteğe bağlı “Eczaneden bir not”. 20 saniyelik bir gözlem ve bir küçük deneme. Puan, doğru cevap veya seri koşulu yok. Eczane Yönetimi bölümünden tekrar okunabilir.
+
+**Örnek • Her teslimatta aynı soru mu geliyor?**
+
+Depodan eksik gelen ürünlerde ekip her seferinde seni çağırıyorsa ilk adımı birlikte belirleyin. Bugün bir kişi eksikleri ürün, adet ve teslim saatiyle tek listede toplasın. Acil ihtiyaçları hemen sana iletsin. Kalanları günün belirlediğiniz saatinde birlikte gözden geçirin.
+
+**Hafta sonunda düşün** • Hangi işler daha az bölündü, hangi noktada ekibin hâlâ sana ihtiyacı var?
+
+## Sık kullanılan ilaçlar • Vücuttan nasıl uzaklaşır?
+
+[İbuprofen videosu](https://www.instagram.com/p/Dd0sA46txNT/) konu fikridir. İlaç kartında puansız, isteğe bağlı saha notu göster. İlk ekranda tek soru ve karar olsun. Derinleş içinde metabolizma, atılan madde ve yol, birikme veya hasar riski, doz kontrolü ayrı satırlarda yer alsın. Organlara “yük” puanı verme. Atılım yolu tek başına toksisiteyi veya doz değişikliğini belirlemez.
+
+### İbuprofen • Çocuklarda ateş
+
+**Sor** “Kusma veya ishal oldu mu? Sıvı içebiliyor mu, idrarı azaldı mı?”
+
+**Karar** Sıvı kaybı şüphesinde ibuprofen önermeden önce çocuğun durumunu değerlendir. Sıvı alamama veya belirgin idrar azalmasında gecikmeden tıbbi değerlendirme gerekir.
+
+**Derinleş** Karaciğerde dönüşür. İnaktif metabolitleri ağırlıkla böbrekten atılır. Sıvı kaybında böbreğin kan akımını korumasına yardımcı olan prostaglandinlerin baskılanması akut böbrek hasarı riskini artırabilir. Ayrıca önceki gastrointestinal kanama ve eşzamanlı başka NSAİİ kullanımını sorgula. [Çocuk süspansiyonu SmPC §§4.3–4.5, 5.2](https://www.medicines.org.uk/emc/product/10459/smpc) · [Medsafe mekanizma](https://www.medsafe.govt.nz/profs/PUArticles/June2013NSAIDS.htm)
+
+### Parasetamol • Aynı etken iki kutuda
+
+**Sor** “Bugün kullandığınız ağrı kesici ve soğuk algınlığı ürünlerinin isimleri, miktarları ve saatleri neler?”
+
+**Karar** Aynı etkeni içeren ürünleri birlikte önermeden önce toplamı kontrol et. Doz aşımı şüphesinde belirti beklemeden acil değerlendirmeye yönlendir.
+
+**Derinleş** Karaciğerde büyük ölçüde konjuge edilir. İdrarla çoğunlukla konjugatları atılır. Doz aşımında ciddi karaciğer hasarı gelişebilir. [SmPC §§4.4, 4.9, 5.2](https://www.medicines.org.uk/emc/product/5164/smpc)
+
+### Metformin • Böbrek işlevi değiştiğinde
+
+**Sor** “En son böbrek fonksiyonunuz ne zaman ölçüldü? Yakın zamanda ciddi ishal veya kusma oldu mu?”
+
+**Karar** Böbrek işlevi kötüleştiğinde güncel GFR ve ürün bilgisine göre tedavinin uygunluğunu kontrol et.
+
+**Derinleş** Belirgin metabolizma olmadan idrarla değişmeden atılır. Böbrek işlevi azalınca birikme ve laktik asidoz riski önem kazanır. [SmPC §§4.2–4.4, 5.2](https://www.medicines.org.uk/emc/product/100080/smpc)
+
+### Amoksisilin • Doz aralığı
+
+**Sor** “Bilinen böbrek yetmezliği veya diyaliz var mı?”
+
+**Karar** Varsa reçetedeki dozu ve aralığı böbrek işlevi, yaş, ağırlık ve ürün bilgisiyle karşılaştır. Uyumsuzluğu reçeteyi düzenleyenle netleştir.
+
+**Derinleş** Önemli bölümü idrarla değişmeden atılır. Böbrek işlevi azaldığında klirens düşebilir. Bu örnek tek etkenli amoksisilindir. [SmPC §§4.2, 5.2](https://www.medicines.org.uk/emc/product/10638/smpc)
+
+**Yayın durumu** İlk dört konu editoryal seçimdir. Kullanım sıklığı sıralaması yapılmadı. Birleşik Krallık ürün bilgileriyle hazırlanan taslaklar güncel Türkiye KÜB’ü, ilgili form ve hasta grubu ile eşleştirilip eczacı onayından geçmeden yayımlanmaz. Magnezyum pilotu değişmez.
+
+## İçerik biçimi • Tezgâhın Öteki Tarafı
+
+İçerik amacına göre biçim seçilir. Karar pratiğine vaka, başvuru bilgisine kısa rehber, mesleki deneyime puansız anlatı uygundur. Her içerik yarışmaya dönüştürülmez.
+
+[Sivil Eczacılık İnisiyatifi'nin altı slaytlık paylaşımından](https://www.instagram.com/p/DdmJnwEiNBQ/) esinlenen temalar: ciro ile elde kalan kazanç, nöbet ve tatil mesaisi, hasta ve ekip sorumluluğunu birlikte taşımak, gün boyu kaygı dinlemek, aileye ayrılan zaman ve kendine yer açmak.
+
+Öneri olarak “Eczaneden Bir Not” içinde tek ekranlık kısa sahneler dene. Oturum tamamlandıktan sonra isteyen açar. Okumak veya atlamak puanı ve seriyi etkilemez. Yanıt, görev veya kişisel açıklama istenmez.
+
+### Örnek • Soğuyan çay
+
+Sabah demlediğin çayı öğleden sonra lavaboya döktün. Arada ilk kez insülin kullanacak birinin heyecanını dinledin, nöbet çizelgesini düzelttin, bir annenin aradığı ilacı buldun.
+
+Akşam “Bugün ne yaptın?” diye sorduklarında aklına ilk gelen o soğuk çay oldu.
+
+Belki yarın ekipten biriyle sırayla mola verirsiniz. İkiniz de çayınızı sıcakken içersiniz.
+
+Özgün kurgu. Başlık ve yerleşim deneme önerisidir. Uygulamaya eklenmedi.
+
+## Eczane Yönetimi • Yeni çalışan hangi işlere zaman açar?
+
+[Seri referansı](https://www.instagram.com/p/DdhKYDkiOBh/) • Puansız bir karar notu ve isteğe bağlı hesaplama aracı fikri. Uygulamaya eklenmedi.
+
+**Kısa not** • Yeni ekip arkadaşın teslimat takibini üstlense haftada kaç saat kazanırsın? Bir ay boyunca bu zamanı neye ayıracağını ve sonucunu nasıl gözleyeceğini yaz. Danışmanlık süresi, miat kayıpları, tahsilatlar, tedarikçi iskontoları ve dinlenme ayrı ayrı ele alınabilir.
+
+**Derinleş** • Aylık toplam ek işveren maliyeti, katkı payı oranı, açık gün sayısı ve ortalama sepet kullanıcı tarafından değiştirilebilir. Maliyet kalemlerini iki kez sayma. Yalnız ek satışla maliyeti karşılayan temsili senaryoda 100.000 TL / %20 = 500.000 TL ek aylık satış. 26 günde 250 TL ortalama sepetle ayda 2.000 ek işlem, günlük ortalama 76,9 işlem. Bunlar satış kotası veya piyasa ücreti değildir. Serideki brüt marjı katkı payı yerine kullanmak için başka değişken gider olmadığı varsayılır. Tahsilatın hızlanmasıyla oluşan nakit etkisini ek kâr gibi toplama. Ekip yükü ve hizmet kalitesini ayrıca değerlendir.
+
+## Eczane Yönetimi • Önümüzdeki dört ay
+
+[Seri referansı](https://www.instagram.com/p/Ddeowa2CDI7/) • Eczacının Hesap Makinesi için puansız nakit akışı tahmini fikri. Örnek eczane dört ay da kârlı olmasına rağmen tahmini ay sonu nakdi sırasıyla 240.000, 160.000, −90.000 ve 120.000 TL. Üçüncü aydaki açığı ilk aydan görünür kıl.
+
+Açılış bakiyesine beklenen tahsilatları ekle, ödemeleri çıkar ve kapanışı sonraki aya devret. Kampanyalı alım, 60 günlük vade ve yeni personel maliyetini ayrı ayrı değiştirerek ilk açık tarihini ve ihtiyaç tutarını başlangıç planıyla karşılaştır. Ay içi açık için tarih bazlı hareketler gerekir. Geçmiş gerçekleşmeleri ileriye dönük tahminden ayır. Taslak fikir, uygulamaya eklenmedi.
+
+## Yarışma adayı • Harf Nöbeti
+
+[Cilt bakımı harf turu](https://www.instagram.com/p/DdEloo6DSrg/) fikrinden hareketle isteğe bağlı bir hatırlama oyunu. Ad ve kurallar deneme önerisi. İlk denemede altı harf, 60 saniye veya süresiz alıştırma. Harfleri eczane rafındaki kutular üzerinde göster. Doğru yanıt bir puan. Pas geçilen kutular ikinci turda geri gelir. Sonunda kaçan kavramlar için kısa açıklama ve Derinleş bağlantısı sun. Hız klinik karar puanını etkilemez.
+
+| Harf | Örnek ipucu | Yanıt |
+|---|---|---|
+| D | Cilt bakım ürünleri için eczanede kullanılan, kozmetikle biten kategori adı | Dermokozmetik |
+| E | Birbiriyle karışmayan iki sıvıdan birinin diğerinde damlacıklar hâlinde dağıldığı sistem | Emülsiyon |
+| G | INCI listesinde Glycerin adıyla yazılan maddenin Türkçe adı | Gliserin veya gliserol |
+| M | Pamukla uygulanan, adını misellerden alan temizleme suyu | Misel su veya misel temizleme suyu |
+| P | Bir kozmetik ürünün asitlik veya bazlık derecesini gösteren iki harfli ifade | pH |
+| S | Güneş koruma faktörünün İngilizce kısaltması | SPF |
+
+Türkçe harfleri ve geçerli eş anlamlıları destekle. Tek cevaba indirgenemeyen belirti sorularını vaka formatına taşı. Bu belge bir prototip önerisidir.

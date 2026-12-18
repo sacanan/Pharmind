@@ -34,7 +34,7 @@
     {
       "id": "mgt-c-001",
       "kind": "etkilesim",
-      "text": "Magnezyum ile bazı ilaçlar birbirinin emilimini etkileyebilir; incelenen ürün bilgisi bu ilaçlar için magnezyum ile aralarında belirli bir zaman aralığı bırakılmasını ve hangi ilaçların kullanıldığının bilinmesini ister. Aralık süresi ve ilaç listesi ürüne özgüdür.",
+      "text": "Magnezyum ile bazı ilaçlar birbirinin emilimini etkileyebilir; incelenen ürün bilgisi bu ilaçlar için magnezyum ile aralarında belirli bir zaman aralığı bırakılmasını ve hangi ilaçların kullanıldığının bilinmesini ister. Aralık süresi ve ilaç listesi bu kaynaklarda incelenen ürün için verilmiştir; başka ürün veya ilaç için genellenmesi doğrulanmamıştır.",
       "evidence": "etiket",
       "risk": "yuksek",
       "action": "Danışanın hangi ilaçları kullandığını ve ne zaman aldığını sor; zamanlama aralığını ürünün kendi KÜB/KT veya etiketinden oku; belirsizse eczacı/hekime yönlendir.",
@@ -85,7 +85,7 @@
         { "sourceId": "src-mlp-glukonat", "locator": "'Before taking magnesium gluconate' bölümü (gebelik/emzirme)" }
       ],
       "certainty": "sinirli",
-      "certaintyRationale": "Tek bir ABD hasta bilgi sayfası; yalnızca 'hekime bildir' düzeyinde yönlendirme. Gebelikte güvenlik veya doz hakkında bir bilgi içermez; eczacı kapsam kararı bekleniyor.",
+      "certaintyRationale": "Tek bir ABD hasta bilgi sayfası; yalnızca 'hekime bildir' düzeyinde yönlendirme. Gebelikte güvenlik veya doz hakkında bir bilgi içermez; eczacı kapsam kararı bekleniyor. Şu an hiçbir kartta kullanılmıyor (T3'ten çıkarıldı; soru dışı ayrıntı).",
       "autoCheck": "beklemede"
     },
     {
@@ -98,7 +98,7 @@
         { "sourceId": "src-emc-mg4", "locator": "Belgenin kendisi (tek ürüne ait SmPC); Bölüm 1–2 ürün adı/bileşimi" }
       ],
       "certainty": "sinirli",
-      "certaintyRationale": "Bu bir editoryal ilkedir; kaynak belge yalnızca tek bir ürüne ait olduğunu gösterir, genelleme yapılamayacağını açıkça belirten bir kaynak okunmadı. Eczacı tarafından birebir incelenmeli.",
+      "certaintyRationale": "Kaynaklarca doğrudan desteklenen klinik iddia DEĞİL, editoryal ürün bağlamı uyarısıdır: SmPC yalnızca tek bir ürüne ait olduğunu gösterir; 'aktarılmaz' sonucu bu belgede yazmaz. Eczacı birebir incelemeli; eczacı onaylamazsa karttan (D1) çıkarılmalı; alternatif olarak D1 tamamen kaldırılabilir.",
       "autoCheck": "beklemede"
     }
   ],
@@ -112,13 +112,12 @@
       "prompt": "Danışan 'düzenli ilaç kullanıyorum, magnezyum da alabilir miyim?' diyor. İlk adımın ne olur?",
       "options": [
         "'Doğal bir takviye, sorun olmaz' diyerek onaylarım",
-        "'Magnezyum ilaçla asla birlikte kullanılmaz' derim",
-        "Hangi ilaçları ve hangi saatlerde aldığını sorarım; zamanlamayı ürünün kendi etiketine/KÜB'üne göre kontrol ederim"
+        "İlaçlarını sormadan 'magnezyum ilaçlarla kullanılmaz' deyip geri çeviririm",
+        "Hangi ilaçları ve hangi saatlerde aldığını sorarım; ürünün resmî bilgisini (etiket/KÜB) kontrol eder, gerekirse hekim/eczacıya danışırım"
       ],
       "correctIndex": 2,
-      "explanation": "Magnezyum bazı ilaçların emilimini etkileyebilir ve zaman aralığı ürüne özgüdür; bu yüzden ne 'sorun olmaz' ne de 'asla' denir. Önce ilaç listesi ve saatleri öğrenilir, sonra ürünün kendi bilgisine bakılır; belirsizse eczacı/hekime yönlendirilir. [TASLAK: eczacı incelemesi bekliyor]",
+      "explanation": "Magnezyum bazı ilaçlarla etkileşebilir; hangi ilaç ve ne zaman alındığı bilinmeden ne 'sorun olmaz' ne 'kullanılmaz' denir. Önce ilaçlar ve saatleri öğrenilir, sonra ürünün resmî bilgisine bakılır; gerekirse hekim/eczacıya danışılır. [TASLAK: eczacı incelemesi bekliyor]",
       "source": "Bkz. iddia mgt-c-001: emc SmPC bölüm 4.5; MedlinePlus magnezyum glukonat (erişim 2026-12-16). Taslak; eczacı onayı yok.",
-      "reviewedAt": "2026-12-16",
       "status": "taslak",
       "contentVersion": 1
     },
@@ -127,17 +126,16 @@
       "level": "temel",
       "conceptIds": ["mgt-yan-etki"],
       "claimIds": ["mgt-c-002"],
-      "learningObjective": "Magnezyum sonrası ishal yakınmasında önce ürünü ve alınan miktarı sorgular, yakınma şiddetliyse/geçmiyorsa yönlendirir.",
+      "learningObjective": "Magnezyum sonrası ishal yakınmasında önce ürünü ve alınan miktarı sorgular; gerekirse hekim/eczacıya yönlendirir.",
       "prompt": "Danışan magnezyum takviyesine başladıktan sonra ishal olduğunu söylüyor. Önce neyi netleştirirsin?",
       "options": [
-        "Hangi ürünü, ne kadar ve ne zamandır aldığını; yakınma şiddetliyse veya geçmiyorsa hekime yönlendiririm",
+        "Hangi ürünü, ne kadar ve ne zamandır aldığını sorarım; gerekirse hekim/eczacıya yönlendiririm",
         "Yakınmayı önemsemeden aynı kullanıma devam etmesini söylerim",
-        "Başka bir markaya geçmesini söylerim; ürün farkı kesin çözümdür"
+        "Ürünü ve miktarı sormadan başka bir markaya geçmesini söylerim"
       ],
       "correctIndex": 0,
-      "explanation": "Kaynaklarda magnezyum tuzlarının ishal yapabildiği ve bunun genellikle doza bağlı olduğu belirtilir. Bu yüzden önce ürün ve miktar sorgulanır; şiddetli veya geçmeyen yakınma hekime bildirilir. Markanın kesin çözüm olacağı kanıtsızdır. [TASLAK: eczacı incelemesi bekliyor]",
+      "explanation": "Kaynaklarda magnezyum tuzlarının ishal yapabildiği ve bunun genellikle doza bağlı olduğu belirtilir. Bu yüzden önce ürün ve miktar sorgulanır; gerekirse hekim/eczacıya yönlendirilir. Yönlendirme ölçütü (süre/şiddet) bu kartta verilmez, eczacı belirleyecek. [TASLAK: eczacı incelemesi bekliyor]",
       "source": "Bkz. iddia mgt-c-002: emc SmPC bölüm 4.8; MedlinePlus magnezyum glukonat yan etkiler (erişim 2026-12-16). Taslak; eczacı onayı yok.",
-      "reviewedAt": "2026-12-16",
       "status": "taslak",
       "contentVersion": 1
     },
@@ -145,18 +143,17 @@
       "id": "mgt-t3-ozel-durum",
       "level": "temel",
       "conceptIds": ["mgt-ozel-durum"],
-      "claimIds": ["mgt-c-003", "mgt-c-004"],
-      "learningObjective": "Böbrek hastalığı veya gebelik/emzirme bildiren danışana standart yanıt vermeyip yönlendirir.",
+      "claimIds": ["mgt-c-003"],
+      "learningObjective": "Böbrek hastalığı olan danışana kendi başına magnezyum önermeyip hekim/eczacıya yönlendirir.",
       "prompt": "Danışan 'böbrek hastalığım var' diyor ve magnezyum soruyor. Ne yaparsın?",
       "options": [
         "Sağlıklı yetişkin gibi davranıp ürün öneririm",
         "Kendi başıma öneride bulunmam; durumunu hekim/eczacıyla değerlendirmesi için yönlendiririm",
-        "Yalnızca düşük dozlu bir ürün seçerim"
+        "Ürün adı ve kullanımını anlatıp kararı danışana bırakırım"
       ],
       "correctIndex": 1,
-      "explanation": "Böbrek işlevi bozukken magnezyum düzeyinin yükselmesi olasılığı kaynaklarda belirtilir ve böbrek hastalığı kullanım öncesi hekime bildirilecek durumlar arasındadır. Gebelik/emzirme için de aynı yönlendirme dili geçerlidir. Bu kart bir doz ya da güvenli eşik vermez. [TASLAK: eczacı incelemesi bekliyor]",
-      "source": "Bkz. iddialar mgt-c-003, mgt-c-004: emc SmPC bölüm 4.3 ve 4.8; MedlinePlus magnezyum glukonat (erişim 2026-12-16). Taslak; eczacı onayı yok.",
-      "reviewedAt": "2026-12-16",
+      "explanation": "Böbrek işlevi bozukken magnezyum düzeyinin yükselmesi olasılığı kaynaklarda belirtilir ve böbrek hastalığı kullanım öncesi hekime bildirilecek durumlar arasındadır. Bu kart bir doz ya da güvenli eşik vermez. [TASLAK: eczacı incelemesi bekliyor]",
+      "source": "Bkz. iddia mgt-c-003: emc SmPC bölüm 4.3 ve 4.8 (tek ürün); MedlinePlus magnezyum glukonat (erişim 2026-12-16). Taslak; eczacı onayı yok.",
       "status": "taslak",
       "contentVersion": 1
     },
@@ -170,12 +167,11 @@
       "options": [
         "Aynı aralığı doğrudan aktarırım; magnezyum hep aynıdır",
         "O ürünün kendi KÜB/KT veya etiketine bakarım; İngiliz SmPC'sini yalnızca karşılaştırma için kullanırım",
-        "Hiçbir zaman aralığı gerekmediğini söylerim"
+        "Zaman aralığına bakmadan gerekmediğini varsayarım"
       ],
       "correctIndex": 1,
       "explanation": "Her ürünün bilgisi o ürüne aittir; tuz, içerik ve ülke düzenlemesi farklı olabilir. Süre ve ilaç listesi ürünün kendi resmî belgesinden alınır. [TASLAK: eczacı incelemesi bekliyor]",
-      "source": "Bkz. iddialar mgt-c-001, mgt-c-005: emc SmPC (tek ürün, erişim 2026-12-16). mgt-c-005 editoryal ilkedir; taslak, eczacı onayı yok.",
-      "reviewedAt": "2026-12-16",
+      "source": "Bkz. iddia mgt-c-001 (emc SmPC, tek ürün, erişim 2026-12-16). mgt-c-005 kaynağa dayanan klinik iddia DEĞİL, editoryal ürün bağlamı uyarısıdır. Taslak; eczacı onayı yok.",
       "status": "taslak",
       "contentVersion": 1
     }

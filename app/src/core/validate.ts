@@ -17,10 +17,12 @@ export function validDate(s: unknown): boolean {
 }
 
 /** Her içerikte zorunlu alanlar (CLAUDE.md içerik kuralları): kaynak, gözden geçirme tarihi, durum. */
-function validateCommon(item: { source: string; reviewedAt: string; status: string }): string[] {
+function validateCommon(item: { source: string; reviewedAt?: string; status: string }): string[] {
   const problems: string[] = [];
   if (!filled(item.source)) problems.push('kaynak boş');
-  if (!validDate(item.reviewedAt)) problems.push('gözden geçirme tarihi YYYY-AA-GG değil');
+  // Taslakta tarih isteğe bağlıdır (insan incelemesi yok); yazılmışsa geçerli olmalı. Diğer durumlarda zorunlu.
+  const optional = item.status === 'taslak' && item.reviewedAt === undefined;
+  if (!optional && !validDate(item.reviewedAt)) problems.push('gözden geçirme tarihi YYYY-AA-GG değil');
   if (!STATUSES.includes(item.status as ContentStatus)) problems.push('durum geçersiz');
   return problems;
 }

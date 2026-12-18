@@ -222,8 +222,12 @@ export interface Card {
   learningObjective?: string;
   /** Her içeriğin kaynağı olmalı (CLAUDE.md içerik kuralları). */
   source: string;
-  /** Son gözden geçirme tarihi, YYYY-MM-DD. */
-  reviewedAt: string;
+  /**
+   * Son gözden geçirme tarihi, YYYY-MM-DD. Yalnızca `status:'taslak'` içerikte isteğe bağlıdır
+   * (taslakta insan incelemesi yoktur; tarih yazmak yanlış onay izlenimi verir). 'onaylı' ve 'demo'
+   * içerikte zorunludur; onaylıda `review.on` ile aynı olmalıdır.
+   */
+  reviewedAt?: string;
   status: ContentStatus;
   /** Paket içeriğinde: bu kartın dayandığı iddialar (Claim.id). Eski/demo kartlarda yoktur. */
   claimIds?: string[];
@@ -345,8 +349,12 @@ export interface CaseFollowUp {
    * Onaylı vakaya sonradan eklenen taslak geri dönüş, onaylanana kadar oynanmaz.
    */
   source: string;
-  /** Son gözden geçirme tarihi, YYYY-MM-DD. */
-  reviewedAt: string;
+  /**
+   * Son gözden geçirme tarihi, YYYY-MM-DD. Yalnızca `status:'taslak'` içerikte isteğe bağlıdır
+   * (taslakta insan incelemesi yoktur; tarih yazmak yanlış onay izlenimi verir). 'onaylı' ve 'demo'
+   * içerikte zorunludur; onaylıda `review.on` ile aynı olmalıdır.
+   */
+  reviewedAt?: string;
   status: ContentStatus;
   contentVersion?: number;
   review?: Review;
@@ -366,8 +374,12 @@ export interface PatientCase {
   /** "Hasta geri geldi": yoksa vaka bununla ilgili bir şey göstermez. */
   followUp?: CaseFollowUp;
   source: string;
-  /** Son gözden geçirme tarihi, YYYY-MM-DD. */
-  reviewedAt: string;
+  /**
+   * Son gözden geçirme tarihi, YYYY-MM-DD. Yalnızca `status:'taslak'` içerikte isteğe bağlıdır
+   * (taslakta insan incelemesi yoktur; tarih yazmak yanlış onay izlenimi verir). 'onaylı' ve 'demo'
+   * içerikte zorunludur; onaylıda `review.on` ile aynı olmalıdır.
+   */
+  reviewedAt?: string;
   status: ContentStatus;
   contentVersion?: number;
   review?: Review;

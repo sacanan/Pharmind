@@ -672,7 +672,7 @@ function approvedItemProblems(
 ): string[] {
   const p = reviewMatches(label, item.review, contentHash(item, ctx, caseCtx));
   if (item.review && item.reviewedAt !== item.review.on) {
-    p.push(`${label}: reviewedAt (${item.reviewedAt}) onay tarihiyle (${item.review.on}) aynı olmalı`);
+    p.push(`${label}: reviewedAt (${item.reviewedAt ?? 'yok'}) onay tarihiyle (${item.review.on}) aynı olmalı`);
   }
   if (!Number.isInteger(item.contentVersion) || (item.contentVersion as number) < 1) {
     p.push(`${label}: onaylı içerikte contentVersion (≥1) zorunlu`);
