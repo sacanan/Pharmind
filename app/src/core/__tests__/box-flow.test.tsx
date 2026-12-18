@@ -21,6 +21,12 @@ const mount = (): ReactTestRenderer => {
   return r;
 };
 const all = (r: ReactTestRenderer): string => texts(r.root);
+// Kısa görsel etiket yerine erişilebilir düğme adını sınar.
+const pressFlip = (r: ReactTestRenderer, label: string): void => {
+  const button = r.root.findAll((n) => n.props.accessibilityRole === 'button' && n.props.accessibilityLabel === label && typeof n.props.onPress === 'function')[0];
+  if (!button) throw new Error(`Kutu düğmesi yok: ${label}`);
+  act(() => void button.props.onPress());
+};
 const storageCalls = (): number => Object.values(mockStorage).reduce((n, f) => n + f.mock.calls.length, 0);
 
 describe('Kutuyu Çevir akışı', () => {
@@ -39,13 +45,28 @@ describe('Kutuyu Çevir akışı', () => {
     expect(all(r)).toContain('KURGUSAL DEMO ETİKET');
     expect(all(r)).toContain('A · Gündüz + Gece · 600 TL');
     expect(all(r)).not.toContain('80 mg magnezyum (elementel)');
-    press(r, 'A kutusunu çevir');
+    pressFlip(r, 'A kutusunu çevir');
     expect(all(r)).toContain('80 mg magnezyum (elementel), 2 mg B6');
     expect(all(r)).not.toContain('A · Gündüz + Gece · 600 TL');
-    press(r, 'A kutusunu ön yüze çevir');
+    pressFlip(r, 'A kutusunu ön yüze çevir');
     expect(all(r)).toContain('A · Gündüz + Gece · 600 TL');
-    press(r, 'B kutusunu çevir');
+    pressFlip(r, 'B kutusunu çevir');
     expect(all(r)).toContain('B6 eklenmemiş');
+  });
+
+  it('ön yüzde kutu adedi görünür; sonraki turda etiketler açılıp kapanır ve çevrilmiş yüz korunur', () => {
+    const r = mount();
+    press(r, 'Kutuyu Çevir (kurgusal demo)');
+    expect(all(r)).toMatch(/60\s+tablet/);
+    expect(all(r)).toMatch(/30\s+tablet/);
+    pressFlip(r, 'A kutusunu çevir');
+    press(r, 'İkisi eşit');
+    press(r, 'Devam');
+    expect(all(r)).not.toContain('80 mg magnezyum (elementel)');
+    press(r, 'Etiketleri tekrar incele');
+    expect(all(r)).toContain('80 mg magnezyum (elementel)');
+    press(r, 'Etiketleri gizle');
+    expect(all(r)).not.toContain('80 mg magnezyum (elementel)');
   });
 
   it('üç tur: doğru yanıtlar, geri bildirim, eksik B6 isteme ve toplam; depolama/gezinti yok', () => {

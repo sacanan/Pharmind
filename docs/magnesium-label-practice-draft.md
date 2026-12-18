@@ -6,7 +6,7 @@ Pharmind magnezyum pilotu için yazım taslağı. Tüm etiket ve fiyatlar kurgus
 
 “Gündüz ve gece kutusu daha pahalı ama iki farklı tablet var. Daha çok magnezyum mu almış oluyorum? Bir de evde B kompleksim var.”
 
-İlk ekranda yalnızca danışanın sözü ve kutuların önü görünür. Oyuncu iki kutuyu da çevirebilir.
+İlk turda danışanın sözü, soru ve iki kurgusal kutunun önü görünür. Kutu adedi ön yüzde de yazılır. Oyuncu iki kutuyu bağımsız çevirebilir. Sonraki turlarda etiketler başlangıçta kapalıdır; oyuncu tek eylemle yeniden açabilir ve daha önce çevirdiği yüzler korunur. İlerleme göstergesi yalnızca turu belirtir.
 
 | Kutu önü | Arka etiket | Kutu içeriği |
 |---|---|---|
@@ -52,3 +52,7 @@ Bu iki üründen gelen toplam 2 + 1 + 4 = 7 mg. Hesap sonucu güvenlilik kararı
 ## Editör kontrolü
 
 Gerçek ürün uyarlamasında Türkiye etiketini, porsiyon birimini, formu ve kutu içeriğini doğrula. Klinik iddia eklenecekse kaynak ve eczacı incelemesine gönder. Bu belge uygulama paketine kayıt oluşturmaz.
+
+## Veri kaynağı kararı (18.12.2026)
+
+TEBRP erişimi manuel olarak doğrulandı ancak resmi API/veri aktarım izni henüz doğrulanmadı. Geliştirme TEBRP'ye bağlı değildir: demo etiketler kurgusal kalır. İleride izinli kaynaklardan doğrulanmış gerçek ürün verileri kullanılabilir; eğitim kutuları marka ve gerçek ambalaj görseli taşımaz. Veri kaynağı, erişim tarihi ve elementel/bileşik miktarı ayrımı editör kaydında tutulacaktır. Kişisel TEBRP oturumu veya kimlik bilgileri uygulamaya eklenmez. Bu yaklaşım yayın ya da bilimsel onay oluşturmaz.
