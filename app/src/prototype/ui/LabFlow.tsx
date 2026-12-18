@@ -27,11 +27,12 @@ import type { LabActivity, Outcome } from '../types';
 import { BoxFlow } from './BoxFlow';
 import { ChoiceView } from './ChoiceView';
 import { CounterFlow } from './CounterFlow';
+import { DuelFlow } from './DuelFlow';
 import { MatchView } from './MatchView';
 import { FeedbackPanel, NoticeBar } from './Parts';
 import { ResultView } from './ResultView';
 
-type Stage = 'intro' | 'play' | 'result' | 'closed' | 'box' | 'counter';
+type Stage = 'intro' | 'play' | 'result' | 'closed' | 'box' | 'counter' | 'duel';
 
 interface Pending {
   activityId: string;
@@ -91,6 +92,10 @@ export function LabFlow() {
     return <CounterFlow onExit={() => setStage('intro')} />;
   }
 
+  if (stage === 'duel') {
+    return <DuelFlow onExit={() => setStage('intro')} />;
+  }
+
   if (stage === 'intro') {
     return (
       <Screen>
@@ -112,6 +117,7 @@ export function LabFlow() {
           <Button label="Başla" onPress={() => begin(0)} />
           <Button label="Kutuyu Çevir (kurgusal demo)" variant="secondary" onPress={() => setStage('box')} />
           <Button label="Eczane Tezgâhı" variant="secondary" onPress={() => setStage('counter')} />
+          <Button label="Ürün Düellosu" variant="secondary" onPress={() => setStage('duel')} />
           <Button label="Çık" variant="secondary" onPress={leave} />
         </View>
       </Screen>
