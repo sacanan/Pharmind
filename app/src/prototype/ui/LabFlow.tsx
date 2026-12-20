@@ -29,11 +29,12 @@ import { ChoiceView } from './ChoiceView';
 import { CounterFlow } from './CounterFlow';
 import { DuelFlow } from './DuelFlow';
 import { DermoFlow } from './DermoFlow';
+import { BonusFlow } from './BonusFlow';
 import { MatchView } from './MatchView';
 import { FeedbackPanel, NoticeBar } from './Parts';
 import { ResultView } from './ResultView';
 
-type Stage = 'intro' | 'play' | 'result' | 'closed' | 'box' | 'counter' | 'duel' | 'dermo';
+type Stage = 'intro' | 'play' | 'result' | 'closed' | 'box' | 'counter' | 'duel' | 'dermo' | 'bonus';
 
 interface Pending {
   activityId: string;
@@ -101,6 +102,10 @@ export function LabFlow() {
     return <DermoFlow onExit={() => setStage('intro')} />;
   }
 
+  if (stage === 'bonus') {
+    return <BonusFlow onExit={() => setStage('intro')} />;
+  }
+
   if (stage === 'intro') {
     return (
       <Screen>
@@ -124,6 +129,7 @@ export function LabFlow() {
           <Button label="Eczane Tezgâhı" variant="secondary" onPress={() => setStage('counter')} />
           <Button label="Ürün Düellosu" variant="secondary" onPress={() => setStage('duel')} />
           <Button label="Dermokozmetik Akademisi" variant="secondary" onPress={() => setStage('dermo')} />
+          <Button label="Bonus Bilgiler" variant="secondary" onPress={() => setStage('bonus')} />
           <Button label="Çık" variant="secondary" onPress={leave} />
         </View>
       </Screen>
