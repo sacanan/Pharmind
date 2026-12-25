@@ -34,9 +34,21 @@ describe('Kutuyu Çevir akışı', () => {
 
   it('Lab hub bütün yedi modülü erişilebilir adlarıyla sunar; mini oyun açıklaması korunur', () => {
     const r = mount();
-    for (const label of ['Magnezyum mini oyunları', 'Kutuyu Çevir', 'Ürün Düellosu', 'Dermokozmetik Akademisi', 'Bonus Bilgiler', 'Eczane Tezgâhı', 'Satış Akademisi']) {
-      expect(r.root.findAll((n) => n.props.accessibilityRole === 'button' && n.props.accessibilityLabel === label && typeof n.props.onPress === 'function').length).toBeGreaterThan(0);
+    const sections = [
+      ['Oyna', ['Magnezyum mini oyunları', 'Kutuyu Çevir', 'Ürün Düellosu']],
+      ['Keşfet', ['Dermokozmetik Akademisi', 'Bonus Bilgiler']],
+      ['Ustalaş', ['Eczane Tezgâhı', 'Satış Akademisi']],
+    ] as const;
+    for (const [tab, labels] of sections) {
+      const target = r.root.findAll(n => n.props.accessibilityRole === 'tab' && n.props.accessibilityLabel === tab && typeof n.props.onPress === 'function')[0];
+      expect(target).toBeDefined();
+      act(() => void target.props.onPress());
+      for (const label of labels) {
+        expect(r.root.findAll(n => n.props.accessibilityRole === 'button' && n.props.accessibilityLabel === label && typeof n.props.onPress === 'function').length).toBeGreaterThan(0);
+      }
     }
+    const play = r.root.findAll(n => n.props.accessibilityRole === 'tab' && n.props.accessibilityLabel === 'Oyna' && typeof n.props.onPress === 'function')[0];
+    act(() => void play.props.onPress());
     pressByLabel(r, 'Magnezyum mini oyunları');
     expect(has(r, 'Başla')).toBe(true);
     expect(all(r)).toContain('Beş kısa etkinlik');
