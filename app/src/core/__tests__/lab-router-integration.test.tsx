@@ -85,7 +85,13 @@ const nav = async (fn: () => void): Promise<void> => {
 };
 
 function playLabRound(r: ReactTestRenderer, fromIntro: boolean, guess: boolean): void {
-  if (fromIntro) press(r, 'Başla');
+  if (fromIntro) {
+    const entry = r.root.findAll((n) => typeof n.props.onPress === 'function' && !n.props.disabled && n.props.accessibilityLabel === 'Magnezyum mini oyunları')[0];
+    if (!entry) throw new Error('Lab mini oyun giriş düğmesi bulunamadı');
+    act(() => void entry.props.onPress());
+    expect(screenText(r)).toContain('Mini oyun denemesi');
+    press(r, 'Başla');
+  }
   if (guess) press(r, 'Tahmin ettim (isteğe bağlı)');
   press(r, 'Yanlış');
   press(r, 'Devam');
@@ -131,7 +137,7 @@ describe('/lab doğrudan açılış: gerçek yerleşim, Router ve sağlayıcı',
     const snapshot = JSON.stringify([...mockStore.entries()]);
     const r = await open('/lab');
     expect(pathname()).toBe('/lab');
-    expect(screenText(r)).toContain('Mini oyun denemesi');
+    expect(screenText(r)).toContain('Bugün ne öğrenelim?');
 
     playLabRound(r, true, false);
     expect(screenText(r)).toContain('Tur bitti');
@@ -139,6 +145,8 @@ describe('/lab doğrudan açılış: gerçek yerleşim, Router ve sağlayıcı',
     playLabRound(r, false, true);
     expect(screenText(r)).toContain('Tur bitti');
     press(r, 'Çık');
+    expect(screenText(r)).toContain('Bugün ne öğrenelim?');
+    press(r, 'Lab’ı kapat');
     expect(screenText(r)).toContain('Deneme kapatıldı');
     await flush();
 
@@ -169,7 +177,7 @@ describe('gerçek uygulama → /lab → geri dönüş', () => {
 
     await nav(() => router.push('/lab'));
     expect(pathname()).toBe('/lab');
-    expect(screenText(r)).toContain('Mini oyun denemesi');
+    expect(screenText(r)).toContain('Bugün ne öğrenelim?');
     expect(reads()).toBe(readsAfterBoot);
     const writesBefore = writes();
 
