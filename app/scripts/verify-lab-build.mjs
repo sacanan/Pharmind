@@ -112,7 +112,11 @@ try {
       fail(`${tag} başarısız`);
       continue;
     }
-    const text = allText(out);
+    const rawText = allText(out);
+    // Metro/Terser aynı dizgede ham karakter, \uXXXX ve \xXX kaçışlarını karıştırabilir.
+    // Ham çıktıyı da koru; çözülmüş biçimi ekleyerek hem pozitif hem negatif taramayı güçlendir.
+    const text = rawText + '\n' + rawText.replace(/\\(?:u([0-9a-fA-F]{4})|x([0-9a-fA-F]{2}))/g,
+      (_, unicode, hex) => String.fromCharCode(parseInt(unicode ?? hex, 16)));
     if (lab) {
       for (const s of CORE) if (!present(text, s)) fail(`${tag}: "${s}" pakette YOK`);
     } else {
