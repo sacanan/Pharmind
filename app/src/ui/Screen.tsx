@@ -2,11 +2,13 @@ import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { COLUMN_WIDTH, colors, space } from './theme';
+import { useAppearance } from './appearance';
 
 /** Güvenli alan + sola hizalı tek sütun. Geniş ekranda sütun azami genişlikte kalır. */
 export function Screen({ children }: { children: ReactNode }) {
+  const appearance = useAppearance();
   return (
-    <SafeAreaView style={styles.root}>
+    <SafeAreaView style={[styles.root, appearance && { backgroundColor: appearance.background }]}>
       <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
         <View style={styles.column}>{children}</View>
       </ScrollView>
