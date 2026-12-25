@@ -23,6 +23,8 @@ import {
   type MatchState,
 } from '../engine';
 import { LAB_ACTIVITIES, LAB_SOURCE } from '../lab-content';
+import type { HubModule } from '../lab-hub';
+import { LabHub } from './LabHub';
 import type { LabActivity, Outcome } from '../types';
 import { BoxFlow } from './BoxFlow';
 import { ChoiceView } from './ChoiceView';
@@ -35,7 +37,7 @@ import { MatchView } from './MatchView';
 import { FeedbackPanel, NoticeBar } from './Parts';
 import { ResultView } from './ResultView';
 
-type Stage = 'intro' | 'play' | 'result' | 'closed' | 'box' | 'counter' | 'duel' | 'dermo' | 'bonus' | 'sales';
+type Stage = 'intro' | 'play' | 'result' | 'closed' | 'mini-intro' | Exclude<HubModule, 'mini'>;
 
 interface Pending {
   activityId: string;
@@ -59,6 +61,14 @@ export function LabFlow() {
   const [match, setMatch] = useState<MatchState | null>(null);
 
   const leave = () => setStage('closed');
+  const returnHome = () => {
+    setRound(0);
+    setRun(startRun());
+    setPending(null);
+    setMatch(null);
+    setStage('intro');
+  };
+  const openModule = (id: HubModule) => setStage(id === 'mini' ? 'mini-intro' : id);
 
   const begin = (nextRound: number) => {
     const fresh = startRun();
@@ -88,30 +98,34 @@ export function LabFlow() {
   }
 
   if (stage === 'box') {
-    return <BoxFlow onExit={() => setStage('intro')} />;
+    return <BoxFlow onExit={returnHome} />;
   }
 
   if (stage === 'counter') {
-    return <CounterFlow onExit={() => setStage('intro')} />;
+    return <CounterFlow onExit={returnHome} />;
   }
 
   if (stage === 'duel') {
-    return <DuelFlow onExit={() => setStage('intro')} />;
+    return <DuelFlow onExit={returnHome} />;
   }
 
   if (stage === 'dermo') {
-    return <DermoFlow onExit={() => setStage('intro')} />;
+    return <DermoFlow onExit={returnHome} />;
   }
 
   if (stage === 'bonus') {
-    return <BonusFlow onExit={() => setStage('intro')} />;
+    return <BonusFlow onExit={returnHome} />;
   }
 
   if (stage === 'sales') {
-    return <SalesFlow onExit={() => setStage('intro')} />;
+    return <SalesFlow onExit={returnHome} />;
   }
 
   if (stage === 'intro') {
+    return <LabHub onOpen={openModule} onExit={leave} />;
+  }
+
+  if (stage === 'mini-intro') {
     return (
       <Screen>
         <NoticeBar />
@@ -130,13 +144,7 @@ export function LabFlow() {
         </Text>
         <View style={styles.actions}>
           <Button label="Başla" onPress={() => begin(0)} />
-          <Button label="Kutuyu Çevir (kurgusal demo)" variant="secondary" onPress={() => setStage('box')} />
-          <Button label="Eczane Tezgâhı" variant="secondary" onPress={() => setStage('counter')} />
-          <Button label="Ürün Düellosu" variant="secondary" onPress={() => setStage('duel')} />
-          <Button label="Dermokozmetik Akademisi" variant="secondary" onPress={() => setStage('dermo')} />
-          <Button label="Satış Akademisi" variant="secondary" onPress={() => setStage('sales')} />
-          <Button label="Bonus Bilgiler" variant="secondary" onPress={() => setStage('bonus')} />
-          <Button label="Çık" variant="secondary" onPress={leave} />
+          <Button label="Lab girişine dön" variant="secondary" onPress={returnHome} />
         </View>
       </Screen>
     );
@@ -150,7 +158,7 @@ export function LabFlow() {
           activities={activities}
           run={run}
           onReplay={() => begin(round + 1)}
-          onExit={leave}
+          onExit={returnHome}
         />
       </Screen>
     );
@@ -166,7 +174,7 @@ export function LabFlow() {
           activities={activities}
           run={run}
           onReplay={() => begin(round + 1)}
-          onExit={leave}
+          onExit={returnHome}
         />
       </Screen>
     );
@@ -204,7 +212,7 @@ export function LabFlow() {
             label={`Etkinlikler: ${summary.answered} / ${summary.total} tamamlandı`}
           />
         </View>
-        <Button variant="text" label="Kapat" onPress={leave} />
+        <Button variant="text" label="Kapat" onPress={returnHome} />
       </View>
 
       <View style={styles.block}>

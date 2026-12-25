@@ -22,7 +22,7 @@ const mount = (): ReactTestRenderer => {
 };
 const all = (r: ReactTestRenderer): string => texts(r.root);
 // Kısa görsel etiket yerine erişilebilir düğme adını sınar.
-const pressFlip = (r: ReactTestRenderer, label: string): void => {
+const pressByLabel = (r: ReactTestRenderer, label: string): void => {
   const button = r.root.findAll((n) => n.props.accessibilityRole === 'button' && n.props.accessibilityLabel === label && typeof n.props.onPress === 'function')[0];
   if (!button) throw new Error(`Kutu düğmesi yok: ${label}`);
   act(() => void button.props.onPress());
@@ -32,34 +32,37 @@ const storageCalls = (): number => Object.values(mockStorage).reduce((n, f) => n
 describe('Kutuyu Çevir akışı', () => {
   beforeEach(() => Object.values(mockStorage).forEach((f) => f.mockClear()));
 
-  it('lab girişinde mevcut Başla düğmesi ve yeni demo girişi birlikte durur', () => {
+  it('Lab hub bütün yedi modülü erişilebilir adlarıyla sunar; mini oyun açıklaması korunur', () => {
     const r = mount();
+    for (const label of ['Magnezyum mini oyunları', 'Kutuyu Çevir', 'Ürün Düellosu', 'Dermokozmetik Akademisi', 'Bonus Bilgiler', 'Eczane Tezgâhı', 'Satış Akademisi']) {
+      expect(r.root.findAll((n) => n.props.accessibilityRole === 'button' && n.props.accessibilityLabel === label && typeof n.props.onPress === 'function').length).toBeGreaterThan(0);
+    }
+    pressByLabel(r, 'Magnezyum mini oyunları');
     expect(has(r, 'Başla')).toBe(true);
-    expect(has(r, 'Kutuyu Çevir (kurgusal demo)')).toBe(true);
     expect(all(r)).toContain('Beş kısa etkinlik');
   });
 
   it('kutuyu çevirince arka etiket görünür, geri çevirince ön yüz; demo ibaresi her zaman var', () => {
     const r = mount();
-    press(r, 'Kutuyu Çevir (kurgusal demo)');
+    pressByLabel(r, 'Kutuyu Çevir');
     expect(all(r)).toContain('KURGUSAL DEMO ETİKET');
     expect(all(r)).toContain('A · Gündüz + Gece · 600 TL');
     expect(all(r)).not.toContain('80 mg magnezyum (elementel)');
-    pressFlip(r, 'A kutusunu çevir');
+    pressByLabel(r, 'A kutusunu çevir');
     expect(all(r)).toContain('80 mg magnezyum (elementel), 2 mg B6');
     expect(all(r)).not.toContain('A · Gündüz + Gece · 600 TL');
-    pressFlip(r, 'A kutusunu ön yüze çevir');
+    pressByLabel(r, 'A kutusunu ön yüze çevir');
     expect(all(r)).toContain('A · Gündüz + Gece · 600 TL');
-    pressFlip(r, 'B kutusunu çevir');
+    pressByLabel(r, 'B kutusunu çevir');
     expect(all(r)).toContain('B6 eklenmemiş');
   });
 
   it('ön yüzde kutu adedi görünür; sonraki turda etiketler açılıp kapanır ve çevrilmiş yüz korunur', () => {
     const r = mount();
-    press(r, 'Kutuyu Çevir (kurgusal demo)');
+    pressByLabel(r, 'Kutuyu Çevir');
     expect(all(r)).toMatch(/60\s+tablet/);
     expect(all(r)).toMatch(/30\s+tablet/);
-    pressFlip(r, 'A kutusunu çevir');
+    pressByLabel(r, 'A kutusunu çevir');
     press(r, 'İkisi eşit');
     press(r, 'Devam');
     expect(all(r)).not.toContain('80 mg magnezyum (elementel)');
@@ -71,7 +74,7 @@ describe('Kutuyu Çevir akışı', () => {
 
   it('üç tur: doğru yanıtlar, geri bildirim, eksik B6 isteme ve toplam; depolama/gezinti yok', () => {
     const r = mount();
-    press(r, 'Kutuyu Çevir (kurgusal demo)');
+    pressByLabel(r, 'Kutuyu Çevir');
     press(r, 'İkisi eşit');
     expect(all(r)).toContain('80 + 120 = 200 mg');
     press(r, 'Devam');
@@ -96,7 +99,7 @@ describe('Kutuyu Çevir akışı', () => {
 
   it('yanlış yanıtlar açıklayıcı ipucu verir; cevaplandıktan sonra seçenekler kilitlenir', () => {
     const r = mount();
-    press(r, 'Kutuyu Çevir (kurgusal demo)');
+    pressByLabel(r, 'Kutuyu Çevir');
     press(r, 'B kutusu');
     expect(all(r)).toContain('Yanlış');
     expect(all(r)).toContain('yalnızca gece tabletiyle');
@@ -116,7 +119,7 @@ describe('Kutuyu Çevir akışı', () => {
 
   it('"Tekrar oyna" sıfırlar; "Lab girişine dön" mevcut girişi açar ve beş etkinlik hâlâ oynanabilir', () => {
     const r = mount();
-    press(r, 'Kutuyu Çevir (kurgusal demo)');
+    pressByLabel(r, 'Kutuyu Çevir');
     press(r, 'İkisi eşit');
     press(r, 'Devam');
     press(r, 'A günde 5 TL daha pahalı');
@@ -129,7 +132,8 @@ describe('Kutuyu Çevir akışı', () => {
     press(r, 'Tekrar oyna');
     expect(all(r)).toContain('Tur 1 / 3');
     press(r, 'Kapat');
-    expect(all(r)).toContain('Mini oyun denemesi');
+    expect(all(r)).toContain('Bugün ne öğrenelim?');
+    pressByLabel(r, 'Magnezyum mini oyunları');
     press(r, 'Başla');
     expect(all(r)).toContain('Tüm magnezyum tuzları aynı oranda emilir.');
     expect(storageCalls()).toBe(0);
@@ -137,7 +141,7 @@ describe('Kutuyu Çevir akışı', () => {
 
   it('arayüz bileşenleri erişilebilir: düğmeler rol ve etiket taşır, dokunma hedefi azami değil', () => {
     const r = mount();
-    press(r, 'Kutuyu Çevir (kurgusal demo)');
+    pressByLabel(r, 'Kutuyu Çevir');
     const buttons = r.root.findAll((n: ReactTestInstance) => n.props.accessibilityRole === 'button' && typeof n.props.onPress === 'function');
     expect(buttons.length).toBeGreaterThan(4);
     for (const b of buttons) expect(typeof b.props.accessibilityLabel).toBe('string');

@@ -62,7 +62,7 @@ const matches = (text: string, label: string): boolean =>
 
 function find(r: ReactTestRenderer, label: string): ReactTestInstance {
   const hit = r.root.findAll(
-    (n) => typeof n.props.onPress === 'function' && !n.props.disabled && matches(texts(n), label),
+    (n) => typeof n.props.onPress === 'function' && !n.props.disabled && (n.props.accessibilityLabel === label || matches(texts(n), label)),
   );
   if (!hit.length) throw new Error(`öğe yok: "${label}"\n${texts(r.root)}`);
   return hit[0];
@@ -128,7 +128,12 @@ describe('kök yerleşim (taklitli birim testi; gerçek Router için lab-router-
 
 describe('prototip akışı: baştan sona, depolama ve gezinti izlenerek', () => {
   function playRound(r: ReactTestRenderer, flagFirstGuess = false, fromIntro = true) {
-    if (fromIntro) press(r, 'Başla');
+    if (fromIntro) {
+      expect(texts(r.root)).toContain('Bugün ne öğrenelim?');
+      press(r, 'Magnezyum mini oyunları');
+      expect(texts(r.root)).toContain('Mini oyun denemesi');
+      press(r, 'Başla');
+    }
     // 1 doğru/yanlış
     if (flagFirstGuess) press(r, 'Tahmin ettim (isteğe bağlı)');
     press(r, 'Yanlış');
@@ -164,6 +169,8 @@ describe('prototip akışı: baştan sona, depolama ve gezinti izlenerek', () =>
     expect(texts(r.root)).toContain('Tur bitti');
 
     press(r, 'Çık');
+    expect(texts(r.root)).toContain('Bugün ne öğrenelim?');
+    press(r, 'Lab’ı kapat');
     expect(texts(r.root)).toContain('Deneme kapatıldı');
     expect(texts(r.root)).toContain('gerçek uygulamaya geçiş yoktur');
 
@@ -173,17 +180,20 @@ describe('prototip akışı: baştan sona, depolama ve gezinti izlenerek', () =>
     expect(mockNav.navigate).not.toHaveBeenCalled();
   });
 
-  it('"Kapat" oyun ortasında da demo içinde kalır; kapanış ekranından yeniden açılabilir', () => {
+  it('"Kapat" oyun ortasında Lab girişine döner; Lab kapanıp yeniden açılabilir', () => {
     const r = mount(<LabFlow />);
+    press(r, 'Magnezyum mini oyunları');
     press(r, 'Başla');
     press(r, 'Kapat');
+    expect(texts(r.root)).toContain('Bugün ne öğrenelim?');
+    press(r, 'Lab’ı kapat');
     expect(texts(r.root)).toContain('Deneme kapatıldı');
     expect(has(r, 'Baştan aç')).toBe(true);
     // Kapanış ekranında gerçek uygulamaya götüren hiçbir düğme yok.
     const labels = r.root.findAll((n) => typeof n.props.onPress === 'function').map((n) => texts(n).trim());
     expect([...new Set(labels.filter(Boolean))]).toEqual(['Baştan aç']);
     press(r, 'Baştan aç');
-    expect(texts(r.root)).toContain('Mini oyun denemesi');
+    expect(texts(r.root)).toContain('Bugün ne öğrenelim?');
     expect(storageCalls()).toBe(0);
     expect(mockNav.replace).not.toHaveBeenCalled();
   });
