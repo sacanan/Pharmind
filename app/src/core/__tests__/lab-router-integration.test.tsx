@@ -5,7 +5,8 @@
  */
 import { router } from 'expo-router';
 import { ExpoRoot } from 'expo-router/build/ExpoRoot';
-import { store as routerStore } from 'expo-router/build/global-state/router-store';
+import { navigationRef } from 'expo-router/build/global-state/navigationRef';
+import { getRouteInfoFromState } from 'expo-router/build/global-state/getRouteInfoFromState';
 import { getMockContext } from 'expo-router/build/testing-library/mock-config';
 import type { ReactTestRenderer } from 'react-test-renderer';
 import { BACKUP_KEY, PROGRESS_KEY, serializeProgress } from '../storage';
@@ -65,7 +66,7 @@ declare const process: { env: Record<string, string | undefined> };
 declare const __dirname: string;
 
 const APP_DIR = `${__dirname}/../../app`;
-const pathname = (): string => routerStore.getRouteInfo().pathname;
+const pathname = (): string => getRouteInfoFromState(navigationRef.getRootState()).pathname;
 const calls = (): string[] => mockCalls.map((c) => `${c.op}:${c.key ?? ''}`);
 const reads = (): number => mockCalls.filter((c) => c.op.startsWith('get') || c.op === 'multiGet').length;
 const writes = (): number => mockCalls.filter((c) => !c.op.startsWith('get') && c.op !== 'multiGet').length;
