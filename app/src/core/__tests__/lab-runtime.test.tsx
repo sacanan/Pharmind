@@ -198,6 +198,26 @@ describe('prototip akışı: baştan sona, depolama ve gezinti izlenerek', () =>
     expect(mockNav.replace).not.toHaveBeenCalled();
   });
 
+  it('üç temayı seçip modülden dönünce görünümü korur; hiçbir kayıt yazmaz', () => {
+    const r = mount(<LabFlow />);
+    const selectedTheme = (label: string) => r.root.findAll(n =>
+      n.props.accessibilityRole === 'radio' && n.props.accessibilityLabel === label && n.props.accessibilityState?.checked === true
+    ).length > 0;
+    press(r, 'Tema seç');
+    expect(selectedTheme('Mavi-sarı')).toBe(true);
+    press(r, 'Mercan');
+    press(r, 'Magnezyum mini oyunları');
+    press(r, 'Lab girişine dön');
+    press(r, 'Tema seç');
+    expect(selectedTheme('Mercan')).toBe(true);
+    press(r, 'Koyu yeşil');
+    press(r, 'Tema seç');
+    expect(selectedTheme('Koyu yeşil')).toBe(true);
+    press(r, 'Mavi-sarı');
+    expect(storageCalls()).toBe(0);
+    expect(mockNav.push).not.toHaveBeenCalled();
+  });
+
   it('mevcut ve bozuk ilerleme kayıtları prototipi etkilemez ve kayıtlar okunmaz/yazılmaz', () => {
     mockStorage.getItem.mockImplementation(async () => '{bozuk json');
     const r1 = mount(<LabFlow />);

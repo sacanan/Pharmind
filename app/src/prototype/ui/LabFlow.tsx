@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { Blister } from '../../ui/Blister';
 import { Button } from '../../ui/Button';
 import { Screen } from '../../ui/Screen';
+import { AppearanceContext } from '../../ui/appearance';
 import { space, type } from '../../ui/theme';
 import {
   answerChoice,
@@ -23,7 +24,8 @@ import {
   type MatchState,
 } from '../engine';
 import { LAB_ACTIVITIES, LAB_SOURCE } from '../lab-content';
-import type { HubModule } from '../lab-hub';
+import type { HubModule, HubSection } from '../lab-hub';
+import { DEFAULT_LAB_THEME, getLabTheme, type LabThemeId } from '../lab-themes';
 import { LabHub } from './LabHub';
 import type { LabActivity, Outcome } from '../types';
 import { BoxFlow } from './BoxFlow';
@@ -54,6 +56,22 @@ const MATCH_SEED_BASE = 1234;
  * hiçbir depoya, FSRS'e veya ilerleme kaydına yazılmaz.
  */
 export function LabFlow() {
+  const [themeId, setThemeId] = useState<LabThemeId>(DEFAULT_LAB_THEME);
+  const [section, setSection] = useState<HubSection['title']>('Oyna');
+  return (
+    <AppearanceContext.Provider value={getLabTheme(themeId)}>
+      <LabExperience themeId={themeId} onTheme={setThemeId} section={section} onSection={setSection} />
+    </AppearanceContext.Provider>
+  );
+}
+
+interface ExperienceProps {
+  themeId: LabThemeId;
+  onTheme: (id: LabThemeId) => void;
+  section: HubSection['title'];
+  onSection: (section: HubSection['title']) => void;
+}
+function LabExperience({ themeId, onTheme, section, onSection }: ExperienceProps) {
   const [stage, setStage] = useState<Stage>('intro');
   const [round, setRound] = useState(0);
   const [run, setRun] = useState<LabRun>(startRun);
@@ -122,7 +140,7 @@ export function LabFlow() {
   }
 
   if (stage === 'intro') {
-    return <LabHub onOpen={openModule} onExit={leave} />;
+    return <LabHub themeId={themeId} onTheme={onTheme} section={section} onSection={onSection} onOpen={openModule} onExit={leave} />;
   }
 
   if (stage === 'mini-intro') {
