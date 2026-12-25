@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { TOUCH, colors, fonts } from './theme';
+import { useAppearance } from './appearance';
 
 interface Props {
   label: string;
@@ -14,6 +15,7 @@ interface Props {
 
 export function Button({ label, onPress, variant = 'primary', disabled, grow }: Props) {
   const [focused, setFocused] = useState(false);
+  const appearance = useAppearance();
   return (
     <Pressable
       accessibilityRole="button"
@@ -28,6 +30,9 @@ export function Button({ label, onPress, variant = 'primary', disabled, grow }: 
         variant === 'primary' && styles.primary,
         variant === 'secondary' && styles.secondary,
         variant === 'text' && styles.textOnly,
+        appearance && { borderRadius: appearance.radius },
+        appearance && variant === 'primary' && { backgroundColor: appearance.actionBackground },
+        appearance && variant === 'secondary' && { borderColor: appearance.accentInk },
         grow && styles.grow,
         pressed && styles.pressed,
         disabled && styles.disabled,
@@ -38,6 +43,7 @@ export function Button({ label, onPress, variant = 'primary', disabled, grow }: 
         style={[
           styles.label,
           variant === 'primary' ? styles.labelOnInk : styles.labelOnPaper,
+          appearance && { color: variant === 'primary' ? appearance.actionText : appearance.accentInk },
         ]}
       >
         {label}
