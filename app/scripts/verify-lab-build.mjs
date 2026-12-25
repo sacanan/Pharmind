@@ -44,11 +44,11 @@ const shared = collectLiterals(sharedFiles);
 const excludedShared = [...literals].filter((v) => shared.has(v));
 for (const v of excludedShared) literals.delete(v);
 if (excludedShared.length) console.log(`ortak metin (gerçek uygulamada da var) taramadan çıkarıldı: ${excludedShared.length} → ${excludedShared.map((v) => JSON.stringify(v)).join(', ')}`);
-literals.add('lab-mg-1').add('lab-mg-5').add('Mini oyun denemesi');
+literals.add('lab-mg-1').add('lab-mg-5').add('Mini oyun denemesi').add('Bugün ne öğrenelim?');
 const escapeU = (s) => s.replace(/[^\x20-\x7e]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
 const variants = (s) => [s, escapeU(s), escapeU(s).toUpperCase().replace(/\\U/g, '\\u')];
 const present = (haystack, s) => variants(s).some((v) => haystack.includes(v));
-const CORE = ['Mini oyun denemesi', 'lab-mg-1', 'lab-mg-5', 'Deneme kapatıldı'];
+const CORE = ['Bugün ne öğrenelim?', 'Mini oyun denemesi', 'lab-mg-1', 'lab-mg-5', 'Deneme kapatıldı'];
 
 function allText(dir) {
   return readdirSync(dir, { withFileTypes: true })
@@ -123,9 +123,9 @@ try {
       const server = await serve(out);
       const dom = await dumpDom(`http://127.0.0.1:${server.address().port}/lab`);
       server.close();
-      const shown = dom.includes('Mini oyun denemesi');
+      const shown = dom.includes('Bugün ne öğrenelim?');
       if (lab && !shown) fail(`${tag}: tarayıcıda /lab prototipi göstermiyor`);
-      if (!lab && (shown || dom.includes('TEST i'))) fail(`${tag}: tarayıcıda bayraksız /lab prototipi GÖSTERİYOR`);
+      if (!lab && (shown || dom.includes('Mini oyun denemesi') || dom.includes('TEST i'))) fail(`${tag}: tarayıcıda bayraksız /lab prototipi GÖSTERİYOR`);
       if (dom.length < 200) fail(`${tag}: tarayıcı DOM'u boş (render edilmedi)`);
       console.log(`${tag}: ${literals.size} metin tarandı; tarayıcıda /lab ${shown ? 'prototip' : 'prototip YOK'}`);
     } else {
